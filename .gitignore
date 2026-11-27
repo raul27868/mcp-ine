@@ -1,0 +1,25 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.cloudflared/
+secrets/
+credentials*.json
+config.local.*
+# Runtime
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.sqlite*
+*.db
+*.log
+data/private/
+node_modules/
+dist/
