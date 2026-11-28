@@ -2,7 +2,7 @@
 
 Proyecto experimental independiente (no oficial del INE) para aprender a construir un asistente estadístico con MCP y LLM, evidencias verificables y seguridad desde el diseño.
 
-Estado: F0 — v0.0.1 (documentación inicial; sin servicio desplegado).
+Estado: F1 — v0.1.0, prototipo DEMO pendiente de validación.
 
 ## Documentación
 
@@ -19,4 +19,4 @@ El frontend público en GitHub Pages tendrá un modo DEMO sin costes ni llamadas
 Cloudflare Quick Tunnel permitirá pruebas temporales sin dominio. Instalación inicial con uv, entornos virtuales y systemd, manteniendo la posibilidad de Docker. No se publican secretos ni datos privados de infraestructura. Licencia del código pendiente de revisión de compatibilidad con dependencias; no se presume una licencia abierta hasta elegirla.
 
 ## Estado
-F0 publicada para revisión. F1: prototipo estático en GitHub Pages, pendiente de aprobación. No hay backend operativo ni consumo de servicios de pago.
+F0 aprobada. F1 disponible para revisión en rama f1-demo. [Guía de ejecución y validación](docs/F1_VALIDATION.md). No hay backend operativo ni consumo de servicios de pago.
