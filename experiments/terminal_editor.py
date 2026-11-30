@@ -12,7 +12,7 @@ import tty
 import unicodedata
 
 COMMANDS = ("info", "tools", "schema", "resources", "read", "call",
-            "history", "save", "help", "exit", "last", "session", "next", "prev", "page")
+            "history", "save", "help", "exit", "last", "session", "next", "prev", "page", "stats", "diagnose", "replay")
 # Nunca persistir argumentos, JSON, URI o consultas potencialmente privadas.
 PERSISTABLE = frozenset(("info", "tools", "resources", "history", "save", "help", "exit"))
 MAX_HISTORY = 200

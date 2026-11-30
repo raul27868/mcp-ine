@@ -36,7 +36,7 @@ Cliente experimental MCP Explorer v0.1.0 en `f3-mcp-explorer`. F0/F1 y preparaci
 | F3.5 | Cliente implementado; 26 pruebas unitarias offline registradas en su entrega. No se reejecutan como parte de la consolidación documental |
 | F3.8 | Evaluación manual completada según el responsable; ocho experimentos respaldados por 17 exportaciones, con una discrepancia observada en EXP-007. Correspondencia A–H ratificada y contrastada: ocho pruebas diseñadas, diez ejecuciones; discrepancia del servidor en D conservada |
 | F3.9.1 | Completada y validada por el responsable el 2026-11-30: informe, inventario, peticiones, hallazgos, requisitos y backlog aceptados; commit y push autorizados en f3-mcp-explorer. Análisis offline sin cambiar el explorador |
-| F3.9.2 | F3.9.2A v0.1.1.dev0 aceptada el 2026-11-30 (35/35 offline, 16/16 VPS); B v0.1.1.dev1 aceptada el 2026-11-30 (46/46 offline, 8/8 visuales VPS); C pendiente: [backlog](experiments/F3_EXPLORER_BACKLOG.md) |
+| F3.9.2 | F3.9.2A v0.1.1.dev0 aceptada el 2026-11-30 (35/35 offline, 16/16 VPS); B v0.1.1.dev1 aceptada el 2026-11-30 (46/46 offline, 8/8 visuales VPS); C candidata v0.1.1.dev2 pendiente de validación: [backlog](experiments/F3_EXPLORER_BACKLOG.md) |
 | F3.9.3 | Pendiente: preparar F4 revisando [requisitos verificables](experiments/F3_BACKEND_REQUIREMENTS.md), modelo, presupuestos, controles y criterios de prueba; sin iniciar integración |
 | F4 | Integración OpenRouter no iniciada; requiere autorización específica antes de usar servicios de pago |
 
@@ -45,3 +45,5 @@ Cliente experimental MCP Explorer v0.1.0 en `f3-mcp-explorer`. F0/F1 y preparaci
 ### Pendientes generales originales
 
 Inventario VPS, versión de cloudflared y compatibilidad de autenticación/CORS entre orígenes, cobertura y consumo MCP, modelo y precios OpenRouter, licencia, decisión de dominio. Los límites son hipótesis iniciales, no garantías ni mediciones.
+
+F3.9.2C autorizada e implementada como candidata; no se avanza a F3.9.3 ni F4 sin aceptación.

@@ -2,6 +2,11 @@
 import json
 from dataclasses import dataclass, field
 
+if __package__:
+    from . import response_diagnostics as diagnostics
+else:
+    import response_diagnostics as diagnostics
+
 OPERATIONS = "ine_select_operation"
 TABLES = "ine_select_multiple_tables"
 GROUPS = "ine_select_multiple_table_groups"
@@ -31,33 +36,8 @@ def named(value):
     return obj(value).get("Nombre", value)
 
 
-def decode(value):
-    for _ in range(10):
-        if not isinstance(value, str):
-            break
-        try:
-            value = json.loads(value)
-        except ValueError:
-            break
-    return value
-
-
-def payload_of(result):
-    channels = []
-    structured = result.get("structuredContent")
-    if isinstance(structured, dict):
-        channels.append(decode(structured.get("result", structured)))
-    for block in items(result.get("content")):
-        if obj(block).get("type") == "text":
-            channels.append(decode(block.get("text")))
-    if not channels:
-        raise ValueError("Sin canal JSON interpretable")
-    canonical = lambda v: json.dumps(v, sort_keys=True, ensure_ascii=False, allow_nan=False)
-    if any(canonical(x) != canonical(channels[0]) for x in channels[1:]):
-        raise ValueError("Canales divergentes; no se combinan")
-    if not isinstance(channels[0], dict):
-        raise ValueError("El contenido no es un objeto JSON")
-    return channels[0], len(channels)
+decode = diagnostics.decode
+payload_of = diagnostics.payload_of
 
 
 def walk(value, path="$"):
@@ -96,6 +76,10 @@ def summarize(entry):
     view = Summary([f"Resumen parcial: {show(tool)}",
                     f"Estado MCP: {show(entry.get('status'))} | isError={show(entry.get('isError'))}",
                     f"Duración (s): {show(entry.get('duration_seconds'))}"])
+    diagnosis = diagnostics.diagnose(entry)
+    view.header.append("Diagnóstico: " + diagnosis["classification"])
+    for truncation in diagnosis["truncations"]:
+        view.header.append("Cobertura parcial: " + show(truncation))
     if entry.get("error"):
         view.header.append("Error de comunicación/ejecución: " + show(entry["error"]))
     result = entry.get("result")
@@ -124,6 +108,9 @@ def summarize(entry):
     for path, key, value in fields:
         if key == "required_step" or (key == "next_step" and errors):
             view.header.append(f"{path}: {show(value)}")
+    if errors:
+        view.header.append("Recuperación: prevalece required_step del error específico; "
+                           "no ejecutar next_step automáticamente.")
     view.header.append("Truncamiento servidor: detectado" if truncated else
                        "Truncamiento servidor: no detectado (no garantiza exhaustividad)")
     for path, _ in truncated:

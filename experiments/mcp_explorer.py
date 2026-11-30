@@ -19,11 +19,13 @@ import uuid
 from datetime import datetime, timezone
 
 if __package__:
-    from . import response_view
+    from . import response_view, response_diagnostics, session_stats
 else:
     import response_view
+    import response_diagnostics
+    import session_stats
 
-VERSION = "0.1.1.dev1"
+VERSION = "0.1.1.dev2"
 DEFAULT_RESULTS = Path(__file__).resolve().parent / "results"
 HELP = """info                 Versión, servidor, protocolo, capacidades e instrucciones
 tools                Enumerar herramientas reales
@@ -34,6 +36,11 @@ call NOMBRE JSON     Invocar con un objeto JSON (sin comillas externas)
 history              Llamadas, estado y latencia
 last [full]          Resumen o respuesta original de la última llamada
 session              Identidad y estado de sesión
+stats                Métricas locales de la sesión
+diagnose             Diagnóstico detallado de la última llamada
+replay list          Enumerar llamadas de la sesión
+replay preview N     Revisar argumentos y diagnóstico
+replay N             Mostrar comando para copia manual (no ejecuta)
 next / prev          Navegar por páginas locales
 page N               Ir a página local N
 page size N          Tamaño de página (1–100)
@@ -94,6 +101,15 @@ def parse_command(line):
         if tail not in ("", "full"):
             raise ValueError("Uso: last [full]")
         return command, tail
+    if command == "replay":
+        args = tail.split()
+        if args == ["list"]:
+            return command, ("list", None)
+        if len(args) in (1, 2) and (len(args) == 1 or args[0] == "preview"):
+            number = args[-1]
+            if number.isascii() and number.isdigit() and int(number) > 0:
+                return command, ("preview" if len(args) == 2 else "command", int(number))
+        raise ValueError("Uso: replay list | replay preview N | replay N")
     if command == "page":
         args = tail.split()
         if len(args) == 1 and args[0].isascii() and args[0].isdigit():
@@ -102,7 +118,7 @@ def parse_command(line):
             return command, ("size", int(args[1]))
         raise ValueError("Uso: page N o page size N")
     if command not in {"info", "tools", "resources", "history", "save", "help", "exit",
-                       "session", "next", "prev"}:
+                       "session", "next", "prev", "stats", "diagnose"}:
         raise ValueError(f"Comando desconocido: {command}. Consulte help.")
     if tail:
         raise ValueError(f"{command} no admite argumentos.")
@@ -335,6 +351,22 @@ class Explorer:
         elif command == "page":
             mode, number = value
             self.show(self.pager.resize(number) if mode == "size" else self.pager.move(number))
+        elif command == "stats":
+            self.show(session_stats.stats(self.record))
+        elif command == "diagnose":
+            entry = self.last_call()
+            self.show(response_diagnostics.diagnose(entry) if entry else "Todavía no hay llamadas.")
+        elif command == "replay":
+            mode, number = value
+            if mode == "list":
+                self.show(session_stats.replay_list(self.record))
+            elif mode == "preview":
+                self.show(session_stats.replay_preview(self.record, number))
+            else:
+                recovered = session_stats.replay_command(self.record, number)
+                self.show("Solo copia manual. No se ha ejecutado. Use otra sesión MCP independiente, "
+                          "repita sus prerrequisitos y valide filtros actuales antes de ejecutar.")
+                self.show(recovered)
         elif command == "history":
             self.show([{key: entry[key] for key in ("tool", "at_utc", "status", "duration_seconds")}
                        for entry in self.record["operations"] if entry["method"] == "tools/call"])

@@ -1,6 +1,6 @@
 # F3.9.2 — Backlog propuesto de MCP Explorer v0.1.1
 
-Estado: **F3.9.2A completada y aceptada**; F3.9.2B aceptada v0.1.1.dev1; C no iniciada. [F3.9.1](F3_MCP_EVALUATION.md) está completada y validada por el responsable. La versión de F3.9.2A validada es 0.1.1.dev0. Estas mejoras no incluyen backend, LLM, OpenRouter ni cambios del MCP oficial.
+Estado: **F3.9.2A completada y aceptada**; F3.9.2B aceptada v0.1.1.dev1; C implementada como candidata v0.1.1.dev2, pendiente de validación. [F3.9.1](F3_MCP_EVALUATION.md) está completada y validada por el responsable. La versión de F3.9.2A validada es 0.1.1.dev0. Estas mejoras no incluyen backend, LLM, OpenRouter ni cambios del MCP oficial.
 
 ## Mejoras y criterios propuestos
 
@@ -46,3 +46,7 @@ EX-01–EX-04 implementados como candidata 0.1.1.dev0 con editor estándar Linux
 ## Seguimiento F3.9.2B
 
 Aceptada el 2026-11-30 por el responsable: 46/46 pruebas offline (0,340 s) y 8/8 comprobaciones visuales VPS, sin observaciones. Véase [registro de aceptación](F3_9_2B_VALIDATION.md). EX-09–EX-12 permanecen pendientes de F3.9.2C, incluidos el diagnóstico sistemático y el diseño seguro de replay. Este cierre no inicia C, F3.9.3 ni F4.
+
+## Seguimiento F3.9.2C
+
+EX-09–EX-12 implementados como candidata dev2. EX-10 se limita a enumerar, revisar y mostrar una llamada para copia manual, con advertencia de sesión destino independiente; no hay ejecución, importación de exportaciones ni reintentos automáticos. Pruebas y aceptación pendientes. F3.9.3 y F4 no iniciadas.

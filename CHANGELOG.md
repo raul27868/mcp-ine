@@ -1,5 +1,11 @@
 # Historial
 
+## MCP Explorer v0.1.1.dev2 — F3.9.2C (candidata)
+- Diagnóstico derivado de errores, truncamientos, cobertura y canales; estados exclusivos y señales independientes.
+- stats, diagnose y replay list/preview/N exclusivamente locales; replay N solo muestra un comando para copia manual en otra sesión con prerrequisitos comprobados. No importa ni ejecuta exportaciones.
+- Métricas separadas de llamadas y protocolo, series y observaciones, bytes JSON y latencias. Exportaciones originales intactas.
+- Sin dependencias nuevas. Pruebas y aceptación pendientes; no se inicia F3.9.3 ni F4.
+
 ## MCP Explorer v0.1.1.dev1 — F3.9.2B (aceptada el 2026-11-30)
 - Resumen parcial por herramienta INE, comparación de canales, avisos de error funcional y truncamiento, recuento separado de series y observaciones.
 - last, last full, session, next, prev, page N y page size N (1–100; 20 por defecto). Navegación local, originales intactos.

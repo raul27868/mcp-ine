@@ -1,6 +1,6 @@
 # MCP Explorer — guía de ejecución
 
-**Estado actual:** v0.1.1.dev1, F3.9.2B y F3.9.2A aceptadas. Véase la sección final para las novedades. La guía F3.5 y su nota histórica F3.9.1 se conservan a continuación.
+**Estado actual:** v0.1.1.dev2, F3.9.2C candidata; A y B aceptadas. Véase la sección final para las novedades. La guía F3.5 y su nota histórica F3.9.1 se conservan a continuación.
 
 ## Guía histórica F3.5 (v0.1.0)
 
@@ -128,3 +128,13 @@ El responsable ejecutó python3 -m unittest discover -s tests -v: 35/35 en 0,225
 Las llamadas conocidas muestran un resumen parcial por defecto; last repite el resumen de la última llamada tools/call, last full muestra el resultado MCP íntegro (o el registro del error sin respuesta). session muestra identidad, versiones, protocolo y estado sin repetir initialize. next, prev, page N y page size N navegan filas locales (20 por defecto, 1–100); no cambian la sesión ni generan operaciones. Los encabezados y avisos se repiten en cada página; el tamaño cuenta filas lógicas, no líneas físicas. Una herramienta desconocida o canales divergentes requieren last full. Los errores internos y truncamientos son avisos básicos; no certifican validez estadística. Se muestran unidades literales, sin convertir Tasas genéricamente; datos, categorías, escala, fechas y fuente sin inferir ausencias. Los originales de save se mantienen sin cambios. tools, info y schema conservan su salida anterior.
 
 El responsable comunica 46/46 pruebas offline (python3 -m unittest discover -s tests -v, 0,340 s) y 8/8 comprobaciones visuales VPS, sin observaciones. F3.9.2B aceptada el 2026-11-30. [Registro de aceptación](../docs/experiments/F3_9_2B_VALIDATION.md). El cierre documental no reejecuta pruebas, no accede al VPS ni inicia F3.9.2C.
+
+## F3.9.2C — diagnóstico y métricas (0.1.1.dev2)
+
+stats calcula métricas de la sesión actual sin consultar MCP. diagnose muestra el diagnóstico estructurado de la última llamada. Las clases exclusivas son SUCCESS (sin error explícito y estructura reconocida, no validación estadística), PARTIAL (truncamiento o resultados utilizables junto a errores), BLOCKED (solo bloqueos sin resultados utilizables), FUNCTIONAL_ERROR, MCP_ERROR, COMMUNICATION_ERROR, TIMEOUT, INTERRUPTED y UNEXPECTED_RESPONSE. Los errores y truncamientos también se contabilizan como señales independientes. required_step específico prevalece sobre next_step general; ninguna instrucción se ejecuta automáticamente.
+
+Bytes: tamaño UTF-8 de JSON canónico serializado, no bytes de transporte ni memoria RAM. Se distingue envoltura completa y contenido normalizado; canales equivalentes se cuentan una vez. Latencias de llamadas y auxiliares por separado, sin sumar tiempo humano; series/observaciones acumuladas por llamada, no deduplicadas entre llamadas repetidas. Ausencias de medición se distinguen con contadores.
+
+replay list enumera llamadas tools/call con índices desde 1; replay preview N muestra argumentos y diagnóstico; replay N solo imprime un comando para revisar y copiar manualmente. No carga ficheros, no ejecuta, no modifica historial de operaciones ni inicia otra sesión. Para repetir, utilizar otra sesión MCP independiente, reconstruir prerrequisitos y comprobar IDs/filtros vigentes. No ofrece comando ante resultados inciertos (timeout, cancelación, comunicación, MCP error, respuesta inesperada). No introducir secretos. Se mantienen los originales de save.
+
+Pruebas offline pendientes: python3 -m unittest discover -s tests -v. Validación VPS posterior; no se ha accedido al VPS durante esta implementación.
