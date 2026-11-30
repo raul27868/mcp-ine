@@ -1,6 +1,6 @@
 # MCP Explorer — guía de ejecución
 
-**Estado actual:** v0.1.1.dev2, F3.9.2C candidata; A y B aceptadas. Véase la sección final para las novedades. La guía F3.5 y su nota histórica F3.9.1 se conservan a continuación.
+**Estado actual:** v0.1.1.dev2, F3.9.2A/B/C aceptadas. Véase la sección final para las novedades. La guía F3.5 y su nota histórica F3.9.1 se conservan a continuación.
 
 ## Guía histórica F3.5 (v0.1.0)
 
@@ -137,4 +137,4 @@ Bytes: tamaño UTF-8 de JSON canónico serializado, no bytes de transporte ni me
 
 replay list enumera llamadas tools/call con índices desde 1; replay preview N muestra argumentos y diagnóstico; replay N solo imprime un comando para revisar y copiar manualmente. No carga ficheros, no ejecuta, no modifica historial de operaciones ni inicia otra sesión. Para repetir, utilizar otra sesión MCP independiente, reconstruir prerrequisitos y comprobar IDs/filtros vigentes. No ofrece comando ante resultados inciertos (timeout, cancelación, comunicación, MCP error, respuesta inesperada). No introducir secretos. Se mantienen los originales de save.
 
-Pruebas offline pendientes: python3 -m unittest discover -s tests -v. Validación VPS posterior; no se ha accedido al VPS durante esta implementación.
+El responsable comunica 65/65 pruebas offline (python3 -m unittest discover -s tests -v, 0,229 s) y 8/8 comprobaciones visuales VPS, sin observaciones. EXP-009 completado según evidencia comunicada. F3.9.2C aceptada el 2026-11-30. [Registro de aceptación](../docs/experiments/F3_9_2C_VALIDATION.md). Este cierre no reejecuta pruebas, no accede al VPS ni inicia F3.9.3.

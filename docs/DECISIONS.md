@@ -26,7 +26,7 @@
 | DEC-022 | Cierre humano de F3.9.1 con sus limitaciones y autorización de commit `docs: complete F3.9.1 MCP experimental evaluation` y push únicamente a origin/f3-mcp-explorer | Aceptado por el responsable el 2026-11-30. F3 abierta; F4 sin iniciar; sin merge a main, VPS ni inicio de F3.9.2 |
 | DEC-023 | F3.9.2A: editor de línea propio con biblioteca estándar Linux, sin prompt_toolkit ni cambios del entorno oficial; persistencia opt-in restringida a comandos sin argumentos | Aceptada por el responsable el 2026-11-30, 35/35 offline y 16/16 VPS; sin merge |
 | DEC-024 | F3.9.2B: vistas locales parciales separadas del registro original, comparación de canales, paginación de filas y unidades literales | Aceptada por el responsable el 2026-11-30; 46/46 offline y 8/8 visuales VPS. [Registro](experiments/F3_9_2B_VALIDATION.md). C no iniciada |
-| DEC-025 | F3.9.2C: diagnóstico y métricas derivados; replay restringido a revisión y copia manual, sin ejecución automática ni carga de exportaciones | Candidata autorizada, pendiente de validación |
+| DEC-025 | F3.9.2C: diagnóstico y métricas derivados; replay restringido a revisión y copia manual, sin ejecución automática ni carga de exportaciones | Aceptada por el responsable el 2026-11-30; 65/65 offline, 8/8 visuales VPS y EXP-009. [Registro](experiments/F3_9_2C_VALIDATION.md). F3.9.3 no iniciada |
 
 No se autoriza despliegue remoto ni gasto en F0. Referencias Cloudflare: https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/ y https://developers.cloudflare.com/tunnel/get-started/.
 

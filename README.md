@@ -2,7 +2,7 @@
 
 Proyecto experimental independiente (no oficial del INE) para aprender a construir un asistente estadístico con MCP y LLM, evidencias verificables y seguridad desde el diseño.
 
-Estado: F3.8 — evaluación experimental realizada; F3.9.1 — consolidación documental completada y validada por el responsable el 2026-11-30. F3 sigue abierta; F4 no iniciada. MCP Explorer v0.1.1.dev2 (F3.9.2C candidata) y frontend DEMO v0.1.0.
+Estado: F3.8 — evaluación experimental realizada; F3.9.1 — consolidación documental completada y validada por el responsable el 2026-11-30. F3 sigue abierta; F4 no iniciada. MCP Explorer v0.1.1.dev2 (F3.9.2C aceptada) y frontend DEMO v0.1.0.
 
 ## Documentación
 
@@ -24,6 +24,8 @@ El frontend público en GitHub Pages tendrá un modo DEMO sin costes ni llamadas
 Cloudflare Quick Tunnel permitirá pruebas temporales sin dominio. Instalación inicial con uv, entornos virtuales y systemd, manteniendo la posibilidad de Docker. No se publican secretos ni datos privados de infraestructura. Licencia del código pendiente de revisión de compatibilidad con dependencias; no se presume una licencia abierta hasta elegirla.
 
 ## Estado
-F0 y F1 aprobadas y preparación mínima del VPS validada según el responsable. F3.8 se realizó con MCP Explorer v0.1.0 por stdio y sin LLM. En `f3-mcp-explorer`, F3.9.1 analiza 17 exportaciones privadas: 32 llamadas únicas y ocho experimentos con evidencia histórica, incluida una discrepancia acotada en EXP-007. No se han repetido consultas ni accedido al VPS durante la consolidación. F3.9.2A está completada y aceptada por el responsable (35/35 pruebas offline, 16/16 manuales en VPS); F3.9.2B completada y aceptada por el responsable el 2026-11-30 (46/46 pruebas offline y 8/8 comprobaciones visuales VPS); F3.9.2C implementada como candidata pendiente de validación; F3.9.3 (preparación de F4) sigue pendiente; OpenRouter no está integrado. [Guía del frontend F1](docs/F1_VALIDATION.md). No hay backend operativo ni consumo de servicios de pago según el responsable.
+F0 y F1 aprobadas y preparación mínima del VPS validada según el responsable. F3.8 se realizó con MCP Explorer v0.1.0 por stdio y sin LLM. En `f3-mcp-explorer`, F3.9.1 analiza 17 exportaciones privadas: 32 llamadas únicas y ocho experimentos con evidencia histórica, incluida una discrepancia acotada en EXP-007. No se han repetido consultas ni accedido al VPS durante la consolidación. F3.9.2A está completada y aceptada por el responsable (35/35 pruebas offline, 16/16 manuales en VPS); F3.9.2B completada y aceptada por el responsable el 2026-11-30 (46/46 pruebas offline y 8/8 comprobaciones visuales VPS); F3.9.2C completada y aceptada por el responsable el 2026-11-30 (65/65 pruebas offline, 8/8 comprobaciones visuales VPS, EXP-009); F3.9.3 (preparación de F4) sigue pendiente; OpenRouter no está integrado. [Guía del frontend F1](docs/F1_VALIDATION.md). No hay backend operativo ni consumo de servicios de pago según el responsable.
 
 [Registro de aceptación F3.9.2B](docs/experiments/F3_9_2B_VALIDATION.md).
+
+[Registro de aceptación F3.9.2C](docs/experiments/F3_9_2C_VALIDATION.md).
