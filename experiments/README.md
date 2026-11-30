@@ -1,4 +1,8 @@
-# MCP Explorer v0.1.0 — F3.5
+# MCP Explorer — guía de ejecución
+
+**Estado actual:** candidata v0.1.1.dev0, F3.9.2A pendiente de validación. Véase la sección final para las novedades. La guía F3.5 y su nota histórica F3.9.1 se conservan a continuación.
+
+## Guía histórica F3.5 (v0.1.0)
 
 Nota de seguimiento F3.9.1: esta es la guía original de implementación F3.5. Después, el responsable completó F3.8 en el VPS; la [evaluación consolidada](../docs/experiments/F3_MCP_EVALUATION.md) contrasta sus ocho experimentos con 17 exportaciones locales. Las afirmaciones de pruebas pendientes y ausencia de integración real más abajo describen la entrega original de F3.5, no la disponibilidad posterior de registros reales. No se han reejecutado las pruebas ni consultas reales durante la consolidación documental. La versión del explorador sigue siendo 0.1.0; [v0.1.1 es un backlog pendiente](../docs/experiments/F3_EXPLORER_BACKLOG.md). F3.9.1 quedó completada y validada por el responsable el 2026-11-30. F3 permanece abierta, F4 no iniciada y F3.9.2 sin iniciar.
 
@@ -112,3 +116,9 @@ No hay `uv`, SDK MCP ni repositorio oficial instalado en este entorno local. `--
 - [ ] Salir con `exit`, EOF y Ctrl+C en sesiones separadas, también Ctrl+C durante una consulta segura; comprobar que no quedan procesos MCP huérfanos.
 - [ ] Medir pico RAM/Swap y latencias con las consultas elegidas, anotar versión, commit y condiciones de medición. No extrapolar los mocks a rendimiento real.
 - [ ] Revisar las evidencias privadas y obtener validación explícita del responsable. No avanzar a F3.6, fusionar con main ni publicar resultados automáticamente.
+
+## F3.9.2A — editor de comandos (0.1.1.dev0)
+
+Implementación candidata, pendiente de pruebas y aceptación. En terminal interactivo Linux, el editor usa termios/tty y asyncio sin dependencias nuevas. Flechas, Inicio/Fin, Retroceso/Suprimir y Tab; ejecutar tools primero para descubrir nombres, que se actualizan en cada listado completo. No se consulta MCP al pulsar Tab. La entrada redirigida o --basic-input conserva el lector previo. El pegado entre delimitadores de bracketed paste no ejecuta saltos de línea; no se garantiza esa protección en terminales sin dicho protocolo. El historial completo permanece en memoria durante la sesión. --command-history guarda exclusivamente comandos sin argumentos en ~/.mcp-ine-explorer/commands.txt (0700/0600), nunca JSON, URI ni consultas; --clear-command-history lo borra sin iniciar MCP. No compartir el historial ni introducir secretos. La navegación del scrollback sigue siendo responsabilidad de tmux. Se rechaza al enviar una línea que haya superado 16.384 caracteres, en lugar de ejecutar una versión recortada. El editor trabaja por puntos de código y no garantiza tratamiento avanzado de todos los grafemas Unicode.
+
+Pruebas pendientes: python3 -m unittest discover -s tests -v; comprobar manualmente SSH/tmux, pegado, flechas, Tab y restauración del terminal al salir/cancelar. No se ha accedido al VPS ni al INE.

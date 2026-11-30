@@ -1,6 +1,6 @@
 # F3.9.2 — Backlog propuesto de MCP Explorer v0.1.1
 
-Estado: pendiente, **sin implementación ni inicio de F3.9.2**. [F3.9.1](F3_MCP_EVALUATION.md) está completada y validada por el responsable; este backlog ha sido aceptado como documentación y necesita autorización posterior para implementarse. La versión funcional actual sigue siendo 0.1.0. Estas mejoras no incluyen backend, LLM, OpenRouter ni cambios del MCP oficial.
+Estado: **F3.9.2A implementada como candidata, pendiente de validación**; F3.9.2B/C no iniciadas. [F3.9.1](F3_MCP_EVALUATION.md) está completada y validada por el responsable. La versión validada históricamente es 0.1.0; la candidata de F3.9.2A es 0.1.1.dev0. Estas mejoras no incluyen backend, LLM, OpenRouter ni cambios del MCP oficial.
 
 ## Mejoras y criterios propuestos
 
@@ -33,8 +33,12 @@ El responsable comunica el 2026-11-30 las siguientes validaciones manuales, que 
 - Problemas de interpretación de las flechas en MCP Explorer v0.1.0 y aparición de secuencias de escape como `^[[A`.
 - Descarga de evidencias funcional mediante la utilidad local `ine-download`.
 
-La comunicación del responsable complementa las notas privadas T2 sin modificar los originales. Se distinguen navegación del historial y edición de comandos del explorador, desplazamiento del terminal y modo de copia de tmux. Las alternativas de tmux y descarga sí se comunican como utilizadas; las mejoras EX-01/EX-02/EX-03/EX-13 siguen pendientes de implementación y validación en F3.9.2. La persistencia observada manualmente no sustituye pruebas sistemáticas de ciclo de vida/cierre o concurrencia, aplazadas a F4.
+La comunicación del responsable complementa las notas privadas T2 sin modificar los originales. Se distinguen navegación del historial y edición de comandos del explorador, desplazamiento del terminal y modo de copia de tmux. Las alternativas de tmux y descarga sí se comunican como utilizadas; EX-13 sigue pendiente de implementación; EX-01–EX-03 están pendientes de validación. Las mejoras EX-01–EX-04 tienen ahora una implementación candidata, no validada. La persistencia observada manualmente no sustituye pruebas sistemáticas de ciclo de vida/cierre o concurrencia, aplazadas a F4.
 
 ## Secuencia posterior
 
 Validación humana F3.9.1 → autorización e implementación F3.9.2 → F3.9.3 preparación de F4 → autorización específica de F4. Ninguna flecha constituye aprobación automática. No realizar commits, push o merge sin autorización expresa.
+
+## Seguimiento F3.9.2A
+
+EX-01–EX-04 implementados como candidata 0.1.1.dev0 con editor estándar Linux. EX-03 persiste únicamente comandos sin argumentos para no guardar consultas ni credenciales; historial completo en memoria. Validación automatizada y manual pendientes. EX-05–EX-13 siguen pendientes. No se inicia F3.9.2B/C ni F4.

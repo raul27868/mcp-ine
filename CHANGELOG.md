@@ -1,5 +1,10 @@
 # Historial
 
+## MCP Explorer v0.1.1.dev0 — F3.9.2A (pendiente de validación)
+- Editor asíncrono Linux con biblioteca estándar, historial en memoria, edición, autocompletado de nombres descubiertos y restauración de terminal.
+- Persistencia opt-in limitada a comandos sin argumentos; borrado explícito. Lector básico disponible.
+- Pruebas offline añadidas, aún no ejecutadas; pendiente validación SSH/tmux. Sin cambios del MCP oficial, VPS ni OpenRouter.
+
 ## F3.9.1 — 2026-11-30 — Consolidación documental (Explorer v0.1.0)
 - F3.8 realizada según el responsable; análisis offline de 17 exportaciones privadas, 3 sesiones, 67 operaciones y 32 llamadas estadísticas únicas. Se contrastan ocho experimentos, sin nuevas consultas reales.
 - Informe, peticiones exactas, inventario SHA-256, 36 hallazgos con IDs propios y requisitos verificables del futuro backend. Ratificación posterior: catálogo oficial de 36 hallazgos aceptado sin reconstruir H-001–H-048; etiquetas A–H contrastadas con los JSON.

@@ -18,7 +18,7 @@ import unicodedata
 import uuid
 from datetime import datetime, timezone
 
-VERSION = "0.1.0"
+VERSION = "0.1.1.dev0"
 DEFAULT_RESULTS = Path(__file__).resolve().parent / "results"
 HELP = """info                 Versión, servidor, protocolo, capacidades e instrucciones
 tools                Enumerar herramientas reales
@@ -164,6 +164,7 @@ class Explorer:
         self.session = None
         self.pagination_type = None
         self.capabilities = {}
+        self.tool_names = set()
         self.record = {
             "session_id": str(uuid.uuid4()), "explorer_version": VERSION,
             "started_at_utc": utc_now(), "official_commit": None,
@@ -206,6 +207,7 @@ class Explorer:
         result = await self.operation("initialize", {}, self.session.initialize)
         self.record["initialization"] = result
         self.capabilities = result.get("capabilities", {})
+        self.tool_names.clear()
 
     def require(self, capability):
         if self.capabilities.get(capability) is None:
@@ -214,6 +216,8 @@ class Explorer:
         return True
 
     async def list_all(self, kind):
+        if kind == "tools":
+            self.tool_names.clear()
         if not self.require(kind):
             return []
         method = getattr(self.session, f"list_{kind}")
@@ -231,6 +235,8 @@ class Explorer:
                 values.extend(page[kind])
                 cursor = page.get("nextCursor")
                 if not cursor:
+                    if kind == "tools":
+                        self.tool_names = {v["name"] for v in values if isinstance(v.get("name"), str)}
                     return values
                 if cursor in seen:
                     raise ValueError("El servidor repite un cursor de paginación.")
@@ -300,7 +306,7 @@ class Explorer:
                 self.show(f"Error ({type(exc).__name__}): {exc}")
 
 
-async def run(args, explorer=None, sdk=None, reader=read_line):
+async def run(args, explorer=None, sdk=None, reader=None):
     session_type, params_type, transport, pagination_type, sdk_version = sdk or load_sdk()
     explorer = explorer or Explorer(args.timeout, args.results_dir)
     explorer.pagination_type = pagination_type
@@ -315,11 +321,40 @@ async def run(args, explorer=None, sdk=None, reader=read_line):
             async with session_type(read, write) as session:
                 explorer.session = session
                 await explorer.initialize()
+                if reader is None:
+                    reader = select_reader(args, explorer)
                 await explorer.console(reader)
     finally:
         explorer.session = None
+        explorer.tool_names.clear()
         explorer.record["closed_at_utc"] = utc_now()
     return explorer
+
+
+def editor_module():
+    if __package__:
+        from . import terminal_editor
+    else:
+        import terminal_editor
+    return terminal_editor
+
+
+def select_reader(args, explorer):
+    if not sys.stdin.isatty() or not sys.stdout.isatty() or getattr(args, "basic_input", False):
+        return read_line
+    try:
+        editor = editor_module()
+    except ImportError:
+        explorer.show("Editor avanzado no disponible; entrada básica.")
+        return read_line
+    path = editor.history_path() if getattr(args, "command_history", False) else None
+    try:
+        history = editor.CommandHistory(path)
+    except (OSError, UnicodeError):
+        explorer.show("Historial privado no disponible; se utiliza memoria.")
+        history = editor.CommandHistory()
+    explorer.show("Editor: flechas, Inicio/Fin, Tab. Ejecute tools para descubrir nombres.")
+    return editor.TerminalEditor(history, lambda: explorer.tool_names).read
 
 
 def positive_timeout(value):
@@ -337,9 +372,16 @@ def main():
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
     parser.add_argument("--timeout", type=positive_timeout, default=30.0, help="Segundos por operación MCP")
     parser.add_argument("--check-sdk", action="store_true", help="Comprobar API instalada sin iniciar el servidor")
+    parser.add_argument("--basic-input", action="store_true", help="Usar el lector básico")
+    parser.add_argument("--command-history", action="store_true", help="Persistir solo comandos sin argumentos")
+    parser.add_argument("--clear-command-history", action="store_true", help="Borrar historial privado sin iniciar MCP")
     args = parser.parse_args()
     try:
-        if args.check_sdk:
+        if args.clear_command_history:
+            editor = editor_module()
+            editor.CommandHistory.clear(editor.history_path())
+            print("Historial privado borrado.")
+        elif args.check_sdk:
             *_, version = load_sdk()
             print(f"SDK MCP {version}: API requerida disponible (sin iniciar servidor).")
         else:

@@ -81,7 +81,7 @@ class ExplorerTests(unittest.IsolatedAsyncioTestCase):
         await self.explorer.execute("info")
         info = json.loads(self.output[-1])
         self.assertEqual(info["initialization"], INIT)
-        self.assertEqual(info["explorer_version"], "0.1.0")
+        self.assertEqual(info["explorer_version"], app.VERSION)
 
     async def test_success_full_result_and_latency(self):
         # find_tool no consume el reloj simulado fuera de sus propias operaciones.
@@ -123,6 +123,18 @@ class ExplorerTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(json.loads(self.output[-1])["outputSchema"], TOOL["outputSchema"])
         await self.explorer.execute("read test://recurso")
         self.session.read_resource.assert_awaited_once_with("test://recurso")
+
+    async def test_completion_names_follow_latest_discovery(self):
+        self.assertEqual(self.explorer.tool_names, set())
+        await self.explorer.execute("tools")
+        self.assertEqual(self.explorer.tool_names, {"ficticia"})
+        self.session.list_tools.return_value = Model({"tools": [{"name": "otra"}]})
+        await self.explorer.execute("tools")
+        self.assertEqual(self.explorer.tool_names, {"otra"})
+        self.session.list_tools.side_effect = OSError("fallo ficticio")
+        with self.assertRaises(OSError):
+            await self.explorer.execute("tools")
+        self.assertEqual(self.explorer.tool_names, set())
 
     async def test_no_output_schema(self):
         self.session.list_tools.return_value = Model({"tools": [{k: v for k, v in TOOL.items()
