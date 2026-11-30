@@ -1,6 +1,6 @@
 # MCP Explorer — guía de ejecución
 
-**Estado actual:** v0.1.1.dev1, F3.9.2B candidata; F3.9.2A aceptada. Véase la sección final para las novedades. La guía F3.5 y su nota histórica F3.9.1 se conservan a continuación.
+**Estado actual:** v0.1.1.dev1, F3.9.2B y F3.9.2A aceptadas. Véase la sección final para las novedades. La guía F3.5 y su nota histórica F3.9.1 se conservan a continuación.
 
 ## Guía histórica F3.5 (v0.1.0)
 
@@ -127,4 +127,4 @@ El responsable ejecutó python3 -m unittest discover -s tests -v: 35/35 en 0,225
 
 Las llamadas conocidas muestran un resumen parcial por defecto; last repite el resumen de la última llamada tools/call, last full muestra el resultado MCP íntegro (o el registro del error sin respuesta). session muestra identidad, versiones, protocolo y estado sin repetir initialize. next, prev, page N y page size N navegan filas locales (20 por defecto, 1–100); no cambian la sesión ni generan operaciones. Los encabezados y avisos se repiten en cada página; el tamaño cuenta filas lógicas, no líneas físicas. Una herramienta desconocida o canales divergentes requieren last full. Los errores internos y truncamientos son avisos básicos; no certifican validez estadística. Se muestran unidades literales, sin convertir Tasas genéricamente; datos, categorías, escala, fechas y fuente sin inferir ausencias. Los originales de save se mantienen sin cambios. tools, info y schema conservan su salida anterior.
 
-Pruebas offline pendientes: python3 -m unittest discover -s tests -v. Validación manual posterior en VPS. No se ha realizado acceso remoto ni consultas nuevas durante esta implementación.
+El responsable comunica 46/46 pruebas offline (python3 -m unittest discover -s tests -v, 0,340 s) y 8/8 comprobaciones visuales VPS, sin observaciones. F3.9.2B aceptada el 2026-11-30. [Registro de aceptación](../docs/experiments/F3_9_2B_VALIDATION.md). El cierre documental no reejecuta pruebas, no accede al VPS ni inicia F3.9.2C.
