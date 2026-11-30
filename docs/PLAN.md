@@ -49,3 +49,5 @@ Inventario VPS, versión de cloudflared y compatibilidad de autenticación/CORS 
 F3.9.2C autorizada, implementada y aceptada el 2026-11-30. F3.9.2 completa; [registro de aceptación](experiments/F3_9_2C_VALIDATION.md). Este cierre documental no inicia F3.9.3 ni F4 y no consolida aún la versión estable 0.1.1. F3 sigue abierta.
 
 F3.9.3 aceptada por el responsable el 2026-11-30; autorización de commit documental en f3-mcp-explorer. Pendientes consolidación Explorer 0.1.1 estable, cierre F3 y merge autorizado. F4 no iniciada.
+
+Consolidación estable autorizada: versión Explorer 0.1.1 preparada sin cambios funcionales; [validación final](experiments/F3_RELEASE_VALIDATION.md) pendiente. No cerrar F3, fusionar ni etiquetar hasta superar la puerta de aceptación. F4 requiere autorización independiente.

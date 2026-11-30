@@ -1,5 +1,9 @@
 # Historial
 
+## MCP Explorer v0.1.1 — Consolidación estable (validación final pendiente)
+- Promoción de versión desde 0.1.1.dev2, ya aceptada; no cambia el comportamiento ni añade dependencias.
+- Pendientes reejecución de las 65 pruebas, comprobación breve en VPS y aceptación de cierre F3 antes de merge y etiqueta. F4 no iniciada.
+
 ## F3.9.3 — Diseño aprobado (2026-11-30)
 - Cinco documentos de arquitectura, estados, contratos, contexto y plan F4 aceptados por el responsable (5/5, sin observaciones).
 - Sin cambios de código ni versión; F4 no iniciada. Pendiente consolidación estable y cierre F3.

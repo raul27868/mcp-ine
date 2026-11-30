@@ -25,7 +25,7 @@ else:
     import response_diagnostics
     import session_stats
 
-VERSION = "0.1.1.dev2"
+VERSION = "0.1.1"
 DEFAULT_RESULTS = Path(__file__).resolve().parent / "results"
 HELP = """info                 Versión, servidor, protocolo, capacidades e instrucciones
 tools                Enumerar herramientas reales

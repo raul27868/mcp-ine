@@ -50,3 +50,7 @@ Aceptada el 2026-11-30 por el responsable: 46/46 pruebas offline (0,340 s) y 8/8
 ## Seguimiento F3.9.2C
 
 EX-09–EX-12 implementados y aceptados en dev2. EX-10 se limita a enumerar, revisar y mostrar una llamada para copia manual, con advertencia de sesión destino independiente; no hay ejecución, importación de exportaciones ni reintentos automáticos. Aceptada el 2026-11-30 por el responsable: 65/65 pruebas offline (0,229 s), 8/8 comprobaciones visuales VPS y EXP-009, sin observaciones. Véase [registro de aceptación](F3_9_2C_VALIDATION.md). F3.9.3 y F4 no iniciadas; la versión estable y el cierre de F3 siguen pendientes.
+
+## Consolidación final
+
+F3.9.3 aprobada (5/5). EX-01–EX-13 aceptados; versión 0.1.1 preparada sin cambios funcionales, pendiente de [validación final](F3_RELEASE_VALIDATION.md). No se añade backlog funcional ni se inicia F4.
