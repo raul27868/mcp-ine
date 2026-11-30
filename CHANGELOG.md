@@ -1,5 +1,10 @@
 # Historial
 
+## MCP Explorer v0.1.1.dev1 — F3.9.2B (candidata)
+- Resumen parcial por herramienta INE, comparación de canales, avisos de error funcional y truncamiento, recuento separado de series y observaciones.
+- last, last full, session, next, prev, page N y page size N (1–100; 20 por defecto). Navegación local, originales intactos.
+- Sin dependencias nuevas. Pruebas offline añadidas, ejecución y aceptación pendientes. Sin acceso al VPS ni OpenRouter.
+
 ## MCP Explorer v0.1.1.dev0 — F3.9.2A (aceptada el 2026-11-30)
 - Editor asíncrono Linux con biblioteca estándar, historial en memoria, edición, autocompletado de nombres descubiertos y restauración de terminal.
 - Persistencia opt-in limitada a comandos sin argumentos; borrado explícito. Lector básico disponible.

@@ -1,6 +1,6 @@
 # F3.9.2 — Backlog propuesto de MCP Explorer v0.1.1
 
-Estado: **F3.9.2A completada y aceptada**; F3.9.2B/C no iniciadas. [F3.9.1](F3_MCP_EVALUATION.md) está completada y validada por el responsable. La versión de F3.9.2A validada es 0.1.1.dev0. Estas mejoras no incluyen backend, LLM, OpenRouter ni cambios del MCP oficial.
+Estado: **F3.9.2A completada y aceptada**; F3.9.2B candidata v0.1.1.dev1; C no iniciada. [F3.9.1](F3_MCP_EVALUATION.md) está completada y validada por el responsable. La versión de F3.9.2A validada es 0.1.1.dev0. Estas mejoras no incluyen backend, LLM, OpenRouter ni cambios del MCP oficial.
 
 ## Mejoras y criterios propuestos
 
@@ -33,7 +33,7 @@ El responsable comunica el 2026-11-30 las siguientes validaciones manuales, que 
 - Problemas de interpretación de las flechas en MCP Explorer v0.1.0 y aparición de secuencias de escape como `^[[A`.
 - Descarga de evidencias funcional mediante la utilidad local `ine-download`.
 
-La comunicación del responsable complementa las notas privadas T2 sin modificar los originales. Se distinguen navegación del historial y edición de comandos del explorador, desplazamiento del terminal y modo de copia de tmux. Las alternativas de tmux y descarga sí se comunican como utilizadas; EX-13 sigue pendiente de implementación; EX-01–EX-04 aceptados en F3.9.2A. La persistencia observada manualmente no sustituye pruebas sistemáticas de ciclo de vida/cierre o concurrencia, aplazadas a F4.
+La comunicación del responsable complementa las notas privadas T2 sin modificar los originales. Se distinguen navegación del historial y edición de comandos del explorador, desplazamiento del terminal y modo de copia de tmux. Las alternativas de tmux y descarga sí se comunican como utilizadas; EX-13 implementado como candidato; EX-01–EX-04 aceptados en F3.9.2A. La persistencia observada manualmente no sustituye pruebas sistemáticas de ciclo de vida/cierre o concurrencia, aplazadas a F4.
 
 ## Secuencia posterior
 
@@ -41,4 +41,4 @@ Validación humana F3.9.1 → autorización e implementación F3.9.2 → F3.9.3 
 
 ## Seguimiento F3.9.2A
 
-EX-01–EX-04 implementados como candidata 0.1.1.dev0 con editor estándar Linux. EX-03 persiste únicamente comandos sin argumentos para no guardar consultas ni credenciales; historial completo en memoria. Validación comunicada por el responsable: 35/35 pruebas offline (0,225 s), 16/16 comprobaciones VPS, ninguna incidencia. Aceptada el 2026-11-30. EX-05–EX-13 siguen pendientes. No se inicia F3.9.2B/C ni F4.
+EX-01–EX-04 implementados como candidata 0.1.1.dev0 con editor estándar Linux. EX-03 persiste únicamente comandos sin argumentos para no guardar consultas ni credenciales; historial completo en memoria. Validación comunicada por el responsable: 35/35 pruebas offline (0,225 s), 16/16 comprobaciones VPS, ninguna incidencia. Aceptada el 2026-11-30. EX-05–EX-08 y EX-13 implementados en candidata dev1, pendientes de validación. EX-09–EX-12 quedan para C, con avisos básicos EX-11/12 en B. No se inicia C ni F4.

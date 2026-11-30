@@ -25,6 +25,7 @@
 | DEC-021 | Incorporar persistencia/navegación/descarga como validaciones manuales comunicadas y aplazar pruebas sistemáticas de memoria, concurrencia, ciclo de vida y cierre a F4 | Limitación aceptada por el responsable el 2026-11-30; sin pruebas nuevas en el VPS ni inicio de F4. [Registro](experiments/F3_VALIDATION.md) |
 | DEC-022 | Cierre humano de F3.9.1 con sus limitaciones y autorización de commit `docs: complete F3.9.1 MCP experimental evaluation` y push únicamente a origin/f3-mcp-explorer | Aceptado por el responsable el 2026-11-30. F3 abierta; F4 sin iniciar; sin merge a main, VPS ni inicio de F3.9.2 |
 | DEC-023 | F3.9.2A: editor de línea propio con biblioteca estándar Linux, sin prompt_toolkit ni cambios del entorno oficial; persistencia opt-in restringida a comandos sin argumentos | Aceptada por el responsable el 2026-11-30, 35/35 offline y 16/16 VPS; sin merge |
+| DEC-024 | F3.9.2B: vistas locales parciales separadas del registro original, comparación de canales, paginación de filas y unidades literales | Autorizada; candidata pendiente de validación |
 
 No se autoriza despliegue remoto ni gasto en F0. Referencias Cloudflare: https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/ y https://developers.cloudflare.com/tunnel/get-started/.
 

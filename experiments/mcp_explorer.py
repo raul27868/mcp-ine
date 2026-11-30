@@ -18,7 +18,12 @@ import unicodedata
 import uuid
 from datetime import datetime, timezone
 
-VERSION = "0.1.1.dev0"
+if __package__:
+    from . import response_view
+else:
+    import response_view
+
+VERSION = "0.1.1.dev1"
 DEFAULT_RESULTS = Path(__file__).resolve().parent / "results"
 HELP = """info                 Versión, servidor, protocolo, capacidades e instrucciones
 tools                Enumerar herramientas reales
@@ -27,6 +32,11 @@ resources            Enumerar recursos
 read URI             Leer un recurso
 call NOMBRE JSON     Invocar con un objeto JSON (sin comillas externas)
 history              Llamadas, estado y latencia
+last [full]          Resumen o respuesta original de la última llamada
+session              Identidad y estado de sesión
+next / prev          Navegar por páginas locales
+page N               Ir a página local N
+page size N          Tamaño de página (1–100)
 save                 Guardar una instantánea JSON privada
 help                 Mostrar ayuda
 exit                 Cerrar cliente y servidor"""
@@ -80,7 +90,19 @@ def parse_command(line):
         if not tail or len(tail.split()) != 1:
             raise ValueError(f"Uso: {command} {'NOMBRE' if command == 'schema' else 'URI'}")
         return command, tail
-    if command not in {"info", "tools", "resources", "history", "save", "help", "exit"}:
+    if command == "last":
+        if tail not in ("", "full"):
+            raise ValueError("Uso: last [full]")
+        return command, tail
+    if command == "page":
+        args = tail.split()
+        if len(args) == 1 and args[0].isascii() and args[0].isdigit():
+            return command, ("number", int(args[0]))
+        if len(args) == 2 and args[0] == "size" and args[1].isascii() and args[1].isdigit():
+            return command, ("size", int(args[1]))
+        raise ValueError("Uso: page N o page size N")
+    if command not in {"info", "tools", "resources", "history", "save", "help", "exit",
+                       "session", "next", "prev"}:
         raise ValueError(f"Comando desconocido: {command}. Consulte help.")
     if tail:
         raise ValueError(f"{command} no admite argumentos.")
@@ -165,6 +187,7 @@ class Explorer:
         self.pagination_type = None
         self.capabilities = {}
         self.tool_names = set()
+        self.pager = response_view.Pager()
         self.record = {
             "session_id": str(uuid.uuid4()), "explorer_version": VERSION,
             "started_at_utc": utc_now(), "official_commit": None,
@@ -259,6 +282,19 @@ class Explorer:
             stream.write(json_text(snapshot) + "\n")
         return path
 
+    def last_call(self):
+        return next((e for e in reversed(self.record["operations"])
+                     if e["method"] == "tools/call"), None)
+
+    def show_last(self, full=False):
+        entry = self.last_call()
+        if entry is None:
+            self.show("Todavía no hay llamadas a herramientas.")
+        elif full:
+            self.show(entry["result"] if entry["result"] is not None else entry)
+        else:
+            self.show(self.pager.load(response_view.summarize(entry)))
+
     async def execute(self, line):
         command, value = parse_command(line)
         if command == "exit":
@@ -283,8 +319,22 @@ class Explorer:
         elif command == "call":
             name, arguments = value
             await self.find_tool(name)
-            self.show(await self.operation("tools/call", {"name": name, "arguments": arguments},
-                                           lambda: self.session.call_tool(name, arguments=arguments)))
+            try:
+                await self.operation("tools/call", {"name": name, "arguments": arguments},
+                                     lambda: self.session.call_tool(name, arguments=arguments))
+            except Exception:
+                self.pager.view = None
+                raise
+            self.show_last()
+        elif command == "last":
+            self.show_last(full=value == "full")
+        elif command == "session":
+            self.show(response_view.session_view(self.record, self.session is not None))
+        elif command in {"next", "prev"}:
+            self.show(self.pager.move(self.pager.index + (1 if command == "next" else -1)))
+        elif command == "page":
+            mode, number = value
+            self.show(self.pager.resize(number) if mode == "size" else self.pager.move(number))
         elif command == "history":
             self.show([{key: entry[key] for key in ("tool", "at_utc", "status", "duration_seconds")}
                        for entry in self.record["operations"] if entry["method"] == "tools/call"])
