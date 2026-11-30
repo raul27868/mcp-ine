@@ -1,6 +1,6 @@
 # MCP Explorer — guía de ejecución
 
-**Estado actual:** candidata v0.1.1.dev0, F3.9.2A pendiente de validación. Véase la sección final para las novedades. La guía F3.5 y su nota histórica F3.9.1 se conservan a continuación.
+**Estado actual:** v0.1.1.dev0, F3.9.2A aceptada. Véase la sección final para las novedades. La guía F3.5 y su nota histórica F3.9.1 se conservan a continuación.
 
 ## Guía histórica F3.5 (v0.1.0)
 
@@ -119,6 +119,6 @@ No hay `uv`, SDK MCP ni repositorio oficial instalado en este entorno local. `--
 
 ## F3.9.2A — editor de comandos (0.1.1.dev0)
 
-Implementación candidata, pendiente de pruebas y aceptación. En terminal interactivo Linux, el editor usa termios/tty y asyncio sin dependencias nuevas. Flechas, Inicio/Fin, Retroceso/Suprimir y Tab; ejecutar tools primero para descubrir nombres, que se actualizan en cada listado completo. No se consulta MCP al pulsar Tab. La entrada redirigida o --basic-input conserva el lector previo. El pegado entre delimitadores de bracketed paste no ejecuta saltos de línea; no se garantiza esa protección en terminales sin dicho protocolo. El historial completo permanece en memoria durante la sesión. --command-history guarda exclusivamente comandos sin argumentos en ~/.mcp-ine-explorer/commands.txt (0700/0600), nunca JSON, URI ni consultas; --clear-command-history lo borra sin iniciar MCP. No compartir el historial ni introducir secretos. La navegación del scrollback sigue siendo responsabilidad de tmux. Se rechaza al enviar una línea que haya superado 16.384 caracteres, en lugar de ejecutar una versión recortada. El editor trabaja por puntos de código y no garantiza tratamiento avanzado de todos los grafemas Unicode.
+Implementación aceptada por el responsable el 2026-11-30. En terminal interactivo Linux, el editor usa termios/tty y asyncio sin dependencias nuevas. Flechas, Inicio/Fin, Retroceso/Suprimir y Tab; ejecutar tools primero para descubrir nombres, que se actualizan en cada listado completo. No se consulta MCP al pulsar Tab. La entrada redirigida o --basic-input conserva el lector previo. El pegado entre delimitadores de bracketed paste no ejecuta saltos de línea; no se garantiza esa protección en terminales sin dicho protocolo. El historial completo permanece en memoria durante la sesión. --command-history guarda exclusivamente comandos sin argumentos en ~/.mcp-ine-explorer/commands.txt (0700/0600), nunca JSON, URI ni consultas; --clear-command-history lo borra sin iniciar MCP. No compartir el historial ni introducir secretos. La navegación del scrollback sigue siendo responsabilidad de tmux. Se rechaza al enviar una línea que haya superado 16.384 caracteres, en lugar de ejecutar una versión recortada. El editor trabaja por puntos de código y no garantiza tratamiento avanzado de todos los grafemas Unicode.
 
-Pruebas pendientes: python3 -m unittest discover -s tests -v; comprobar manualmente SSH/tmux, pegado, flechas, Tab y restauración del terminal al salir/cancelar. No se ha accedido al VPS ni al INE.
+El responsable ejecutó python3 -m unittest discover -s tests -v: 35/35 en 0,225 s. Comunicó también 16/16 comprobaciones funcionales VPS sin incidencias, incluida consulta INE y exportación. Véase el registro de aceptación.
