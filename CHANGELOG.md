@@ -1,5 +1,13 @@
 # Historial
 
+## F3.9.1 — 2026-11-30 — Consolidación documental (Explorer v0.1.0)
+- F3.8 realizada según el responsable; análisis offline de 17 exportaciones privadas, 3 sesiones, 67 operaciones y 32 llamadas estadísticas únicas. Se contrastan ocho experimentos, sin nuevas consultas reales.
+- Informe, peticiones exactas, inventario SHA-256, 36 hallazgos con IDs propios y requisitos verificables del futuro backend. Ratificación posterior: catálogo oficial de 36 hallazgos aceptado sin reconstruir H-001–H-048; etiquetas A–H contrastadas con los JSON.
+- Documentados 11 errores funcionales con isError=false, discrepancia acotada del paso 1 en EXP-007, truncamiento EPA y 22,203046 s acumulados en EXP-008; limitaciones de unidad, entorno, cierre y memoria explícitas.
+- Ratificación documental: EXP-007 conserva ocho pruebas diseñadas y diez ejecuciones (C tres veces), sin discrepancias entre correspondencias y JSON; se mantiene la discrepancia del servidor en D. EPA 9,11 % según definición ratificada, preservando Tasas; R-10 impide generalizar a cualquier tasa. Persistencia/navegación y descarga documentadas como validaciones manuales comunicadas; pruebas sistemáticas de memoria/concurrencia/ciclo de vida/cierre aplazadas a F4. F3.9.1 completada y validada por el responsable el 2026-11-30.
+- Backlog v0.1.1 para F3.9.2 y preparación F3.9.3 registradas, sin implementación. Actualizados estado, arquitectura y decisiones; originales y notas locales excluidos de Git.
+- Explorador, frontend, pruebas funcionales y seguridad sin modificaciones; sin acceso al VPS, dependencias nuevas ni OpenRouter. Documentación completada y validada por el responsable el 2026-11-30; commit y push autorizados únicamente en f3-mcp-explorer. F3 abierta, F4 no iniciada y F3.9.2 sin iniciar; sin merge a main.
+
 ## MCP Explorer v0.1.0 — 2026-11-30 — F3.5
 - Cliente experimental Python/asyncio con SDK oficial MCP stdio, un subproceso y una sesión persistente; sin LLM ni servicios de pago.
 - Consola en español: descubrimiento paginado, esquemas, recursos, llamadas JSON, historial y exportación privada explícita.

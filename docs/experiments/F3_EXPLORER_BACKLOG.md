@@ -1,0 +1,40 @@
+# F3.9.2 — Backlog propuesto de MCP Explorer v0.1.1
+
+Estado: pendiente, **sin implementación ni inicio de F3.9.2**. [F3.9.1](F3_MCP_EVALUATION.md) está completada y validada por el responsable; este backlog ha sido aceptado como documentación y necesita autorización posterior para implementarse. La versión funcional actual sigue siendo 0.1.0. Estas mejoras no incluyen backend, LLM, OpenRouter ni cambios del MCP oficial.
+
+## Mejoras y criterios propuestos
+
+| ID | Mejora pendiente | Criterio de aceptación propuesto |
+|---|---|---|
+| EX-01 | Historial de comandos mediante flechas | Arriba/abajo recorre comandos sin transmitir escapes a MCP ni ejecutar una selección automáticamente |
+| EX-02 | Edición con flechas | Izquierda/derecha permite editar Unicode y JSON conservando el contenido enviado |
+| EX-03 | Historial persistente | Opt-in configurable, ubicación privada fuera del árbol publicado, permisos restrictivos, borrado disponible y exclusión Git; no registrar credenciales |
+| EX-04 | Autocompletado de herramientas | Solo usa nombres descubiertos de la sesión vigente; contempla actualización del catálogo y herramienta retirada |
+| EX-05 | Visualización resumida de respuestas | Resumen marcado como parcial, con contadores/error/truncamiento, manteniendo respuesta original completa en exportaciones |
+| EX-06 | `last` | Muestra resumen de última invocación y estado MCP/funcional separados |
+| EX-07 | `last full` | Permite consultar respuesta íntegra en una vista segura, sin ejecutar controles de terminal |
+| EX-08 | `session` | Muestra ID, versiones, commit, protocolo e inicio; distingue ausencias y sesión abierta/cerrada |
+| EX-09 | `stats` | Cuenta llamadas reales por estado/herramienta y suma latencias; no confunde protocolo, canales duplicados, series u observaciones |
+| EX-10 | `replay` | Diseñar antes su política: vista previa, selección explícita y sesión destino independiente; no ejecutar automáticamente exports no confiables ni reintentar acciones de resultado desconocido |
+| EX-11 | Avisos de truncamiento | Señala ruta/tabla afectada, cantidad devuelta y cobertura conocida; no afirma catálogo completo |
+| EX-12 | Detección de errores funcionales | BLOCKED interno con isError=false se muestra como error funcional, sin alterar la respuesta original exportada |
+| EX-13 | Paginación de resultados en consola | Navegación de vista sin perder filas ni recortar exportaciones; distinguir paginación visual de nextCursor MCP y de catálogos truncated |
+
+Evaluar primero biblioteca estándar para edición de línea en Ubuntu. Cualquier dependencia adicional necesitará justificación y decisión de fase, manteniendo la compatibilidad con el entorno oficial; no se instala ninguna en F3.9.1. Conservar siempre la respuesta completa en exportaciones, incluso si la pantalla se resume o pagina.
+
+## Navegación en tmux: evidencia y pendientes
+
+El responsable comunica el 2026-11-30 las siguientes validaciones manuales, que no se deducen de los JSON ni se han vuelto a ejecutar en esta fase:
+
+- Persistencia de la sesión MCP mediante tmux validada, con conservación del identificador tras desconectar y reconectar SSH.
+- Problemas con Ctrl+B seguido de d; alternativa funcional utilizada: `tmux detach-client -s ine`.
+- Recuperación de sesión con `tmux attach -t ine`.
+- Desplazamiento vertical con `tmux copy-mode -t ine` y consulta del historial visual con `tmux capture-pane`.
+- Problemas de interpretación de las flechas en MCP Explorer v0.1.0 y aparición de secuencias de escape como `^[[A`.
+- Descarga de evidencias funcional mediante la utilidad local `ine-download`.
+
+La comunicación del responsable complementa las notas privadas T2 sin modificar los originales. Se distinguen navegación del historial y edición de comandos del explorador, desplazamiento del terminal y modo de copia de tmux. Las alternativas de tmux y descarga sí se comunican como utilizadas; las mejoras EX-01/EX-02/EX-03/EX-13 siguen pendientes de implementación y validación en F3.9.2. La persistencia observada manualmente no sustituye pruebas sistemáticas de ciclo de vida/cierre o concurrencia, aplazadas a F4.
+
+## Secuencia posterior
+
+Validación humana F3.9.1 → autorización e implementación F3.9.2 → F3.9.3 preparación de F4 → autorización específica de F4. Ninguna flecha constituye aprobación automática. No realizar commits, push o merge sin autorización expresa.

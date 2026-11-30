@@ -2,7 +2,7 @@
 
 Proyecto experimental independiente (no oficial del INE) para aprender a construir un asistente estadístico con MCP y LLM, evidencias verificables y seguridad desde el diseño.
 
-Estado: F1 — v0.1.0, prototipo DEMO pendiente de validación.
+Estado: F3.8 — evaluación experimental realizada; F3.9.1 — consolidación documental completada y validada por el responsable el 2026-11-30. F3 sigue abierta; F4 no iniciada. MCP Explorer v0.1.0 y frontend DEMO v0.1.0.
 
 ## Documentación
 
@@ -13,10 +13,15 @@ Estado: F1 — v0.1.0, prototipo DEMO pendiente de validación.
 - [Política de seguridad](SECURITY.md)
 - [Historial](CHANGELOG.md)
 - [Instrucciones para agentes](AGENTS.md)
+- [Cliente experimental MCP Explorer y validación F3.5](experiments/README.md)
+- [Evaluación experimental F3.9.1](docs/experiments/F3_MCP_EVALUATION.md)
+- [Inventario de evidencias](docs/experiments/F3_EVIDENCE_MANIFEST.md)
+- [Hallazgos y requisitos futuros](docs/experiments/F3_FINDINGS.md)
+- [Backlog del explorador F3.9.2](docs/experiments/F3_EXPLORER_BACKLOG.md)
 
 El frontend público en GitHub Pages tendrá un modo DEMO sin costes ni llamadas al VPS y un modo LIVE restringido. El backend utilizará Python, el [MCP oficial del INE](https://github.com/es-ine/mcp) y OpenRouter. El inspector mostrará llamadas reales, fuentes, filtros y cálculos; las simulaciones estarán identificadas.
 
 Cloudflare Quick Tunnel permitirá pruebas temporales sin dominio. Instalación inicial con uv, entornos virtuales y systemd, manteniendo la posibilidad de Docker. No se publican secretos ni datos privados de infraestructura. Licencia del código pendiente de revisión de compatibilidad con dependencias; no se presume una licencia abierta hasta elegirla.
 
 ## Estado
-F0 aprobada. F1 disponible para revisión en rama f1-demo. [Guía de ejecución y validación](docs/F1_VALIDATION.md). No hay backend operativo ni consumo de servicios de pago.
+F0 y F1 aprobadas y preparación mínima del VPS validada según el responsable. F3.8 se realizó con MCP Explorer v0.1.0 por stdio y sin LLM. En `f3-mcp-explorer`, F3.9.1 analiza 17 exportaciones privadas: 32 llamadas únicas y ocho experimentos con evidencia histórica, incluida una discrepancia acotada en EXP-007. No se han repetido consultas ni accedido al VPS durante la consolidación. F3.9.2 (mejoras del explorador) y F3.9.3 (preparación de F4) están pendientes; OpenRouter no está integrado. [Guía del frontend F1](docs/F1_VALIDATION.md). No hay backend operativo ni consumo de servicios de pago según el responsable.

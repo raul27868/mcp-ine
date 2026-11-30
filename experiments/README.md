@@ -1,5 +1,7 @@
 # MCP Explorer v0.1.0 — F3.5
 
+Nota de seguimiento F3.9.1: esta es la guía original de implementación F3.5. Después, el responsable completó F3.8 en el VPS; la [evaluación consolidada](../docs/experiments/F3_MCP_EVALUATION.md) contrasta sus ocho experimentos con 17 exportaciones locales. Las afirmaciones de pruebas pendientes y ausencia de integración real más abajo describen la entrega original de F3.5, no la disponibilidad posterior de registros reales. No se han reejecutado las pruebas ni consultas reales durante la consolidación documental. La versión del explorador sigue siendo 0.1.0; [v0.1.1 es un backlog pendiente](../docs/experiments/F3_EXPLORER_BACKLOG.md). F3.9.1 quedó completada y validada por el responsable el 2026-11-30. F3 permanece abierta, F4 no iniciada y F3.9.2 sin iniciar.
+
 Cliente experimental privado de consola en español. Descubre e invoca herramientas reales del MCP oficial mediante stdio, sin LLM, OpenRouter, backend web ni puertos de escucha. Mantiene un único subproceso y una sesión durante toda la consola. F3.6 queda fuera del alcance.
 
 ## Ejecución en el entorno objetivo

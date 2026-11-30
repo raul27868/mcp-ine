@@ -26,3 +26,8 @@ dist/
 # Registros experimentales privados (publicación solo tras revisión manual)
 experiments/results/*
 !experiments/results/.gitkeep
+# Evidencias y notas locales de la evaluación F3 (no publicar originales)
+/exportaciones/
+/TEMP/
+ine-*.json
+session-*.json

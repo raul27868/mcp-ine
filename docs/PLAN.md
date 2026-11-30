@@ -26,4 +26,22 @@ Cada fase requiere pruebas, CHANGELOG y aprobación explícita antes de avanzar.
 Preguntas: población de España; último paro; IPC cinco años; comparación Madrid/Andalucía; mayores de 65; crecimiento desde 2015; desempleo por sexo; envejecimiento y despoblación (sin inferir causalidad); inflación 2040 (incertidumbre); población de Marte (fuera de alcance). Validar contra tablas originales y guardar fecha, filtros y unidades. Medir exactitud numérica/semántica, trazabilidad, abstención, llamadas MCP/LLM, tokens, coste, latencia y pico RAM. Probar aislamiento de usuarios, fallos y límites; ver modelo de seguridad.
 
 ## Pendientes
+
+### Seguimiento de F3 — 2026-11-30
+
+Cliente experimental MCP Explorer v0.1.0 en `f3-mcp-explorer`. F0/F1 y preparación mínima del VPS validadas según el responsable. La [guía F3.5](../experiments/README.md) conserva las instrucciones originales; el estado posterior se recoge en la [evaluación F3.9.1](experiments/F3_MCP_EVALUATION.md).
+
+| Etapa | Estado y siguiente validación |
+|---|---|
+| F3.5 | Cliente implementado; 26 pruebas unitarias offline registradas en su entrega. No se reejecutan como parte de la consolidación documental |
+| F3.8 | Evaluación manual completada según el responsable; ocho experimentos respaldados por 17 exportaciones, con una discrepancia observada en EXP-007. Correspondencia A–H ratificada y contrastada: ocho pruebas diseñadas, diez ejecuciones; discrepancia del servidor en D conservada |
+| F3.9.1 | Completada y validada por el responsable el 2026-11-30: informe, inventario, peticiones, hallazgos, requisitos y backlog aceptados; commit y push autorizados en f3-mcp-explorer. Análisis offline sin cambiar el explorador |
+| F3.9.2 | Pendiente: [mejoras del explorador v0.1.1](experiments/F3_EXPLORER_BACKLOG.md), sin implementar |
+| F3.9.3 | Pendiente: preparar F4 revisando [requisitos verificables](experiments/F3_BACKEND_REQUIREMENTS.md), modelo, presupuestos, controles y criterios de prueba; sin iniciar integración |
+| F4 | Integración OpenRouter no iniciada; requiere autorización específica antes de usar servicios de pago |
+
+**F3 no se marca como completada.** El responsable adopta los 36 hallazgos oficiales sin reconstruir H-001–H-048 y ratifica EXP-007, la interpretación EPA y las validaciones manuales de persistencia/navegación. Las pruebas sistemáticas de memoria, concurrencia, ciclo de vida y cierre de procesos se aplazan a F4 como limitación aceptada de F3.9.1. El responsable acepta F3.9.1 con sus limitaciones y autoriza exclusivamente su commit y push en `f3-mcp-explorer`. El contraste estadístico externo sigue pendiente y F4 no se inicia. No se autoriza acceso remoto, despliegue, cambios de seguridad o merge a main. F3.9.2 y F3.9.3 requieren autorización posterior; el cierre documental no las inicia.
+
+### Pendientes generales originales
+
 Inventario VPS, versión de cloudflared y compatibilidad de autenticación/CORS entre orígenes, cobertura y consumo MCP, modelo y precios OpenRouter, licencia, decisión de dominio. Los límites son hipótesis iniciales, no garantías ni mediciones.
