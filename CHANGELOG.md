@@ -1,5 +1,9 @@
 # Historial
 
+## F3.9.3 — Diseño aprobado (2026-11-30)
+- Cinco documentos de arquitectura, estados, contratos, contexto y plan F4 aceptados por el responsable (5/5, sin observaciones).
+- Sin cambios de código ni versión; F4 no iniciada. Pendiente consolidación estable y cierre F3.
+
 ## MCP Explorer v0.1.1.dev2 — F3.9.2C (aceptada el 2026-11-30)
 - Diagnóstico derivado de errores, truncamientos, cobertura y canales; estados exclusivos y señales independientes.
 - stats, diagnose y replay list/preview/N exclusivamente locales; replay N solo muestra un comando para copia manual en otra sesión con prerrequisitos comprobados. No importa ni ejecuta exportaciones.

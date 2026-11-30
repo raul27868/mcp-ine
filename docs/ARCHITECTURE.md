@@ -29,3 +29,7 @@ Frontend estático: historial local opcional, chat, gráficos, evidencias y traz
 
 ## Organización futura
 frontend/, backend/{agent,mcp_client,llm,security,analytics,storage}/, deployment/{systemd,cloudflare}/, tests/{unit,integration,security,benchmark}/, .github/workflows/. Publicar solo frontend. Instalación inicial uv + .venv + systemd, dependencias bloqueadas, configuración y datos externos; futura imagen Docker y volúmenes sin reescribir agente. Sin modelos locales, Redis ni bases vectoriales inicialmente.
+
+## Diseño detallado F3.9.3 (aprobado, no implementado)
+
+[Agente controlado](experiments/F3_ORCHESTRATOR_DESIGN.md), [máquina de estados](experiments/F3_STATE_MACHINE.md), [contratos](experiments/F3_LLM_CONTRACTS.md), [contexto](experiments/F3_CONTEXT_STRATEGY.md) y [plan F4](experiments/F4_IMPLEMENTATION_PLAN.md). Mantener los controles de seguridad vigentes. F4 no iniciada.
