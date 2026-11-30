@@ -23,3 +23,6 @@ __pycache__/
 data/private/
 node_modules/
 dist/
+# Registros experimentales privados (publicación solo tras revisión manual)
+experiments/results/*
+!experiments/results/.gitkeep
