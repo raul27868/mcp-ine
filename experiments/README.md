@@ -1,6 +1,6 @@
 # MCP Explorer — guía de ejecución
 
-**Estado actual:** v0.1.1 preparada para validación final; F3.9.2A/B/C aceptadas. Véase la sección final para las novedades. La guía F3.5 y su nota histórica F3.9.1 se conservan a continuación.
+**Estado actual:** v0.1.1 estable aceptada; F3.9.2A/B/C aceptadas. Véase la sección final para las novedades. La guía F3.5 y su nota histórica F3.9.1 se conservan a continuación.
 
 ## Guía histórica F3.5 (v0.1.0)
 
@@ -142,3 +142,7 @@ El responsable comunica 65/65 pruebas offline (python3 -m unittest discover -s t
 ## Consolidación 0.1.1
 
 Solo cambia la constante VERSION respecto a dev2. Ejecutar python3 experiments/mcp_explorer.py --version y python3 -m unittest discover -s tests -v. Comprobación breve en VPS según [validación final](../docs/experiments/F3_RELEASE_VALIDATION.md). No se declara cerrado F3 hasta la aceptación final.
+
+## Aceptación final 0.1.1
+
+Versión estable aceptada el 2026-11-30: 65/65 pruebas automatizadas y 7/7 comprobaciones finales comunicadas por el responsable. F3 cerrada; [registro](../docs/experiments/F3_RELEASE_VALIDATION.md). F4 no iniciada. Las notas previas de validación pendiente son históricas.

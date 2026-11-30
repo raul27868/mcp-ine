@@ -2,7 +2,7 @@
 
 ## Estado experimental y arquitectura prevista
 
-El diagrama siguiente representa la arquitectura futura; FastAPI y OpenRouter todavía no están implementados. En F3.8 el responsable evaluó el trayecto consola MCP Explorer v0.1.0 → subproceso MCP oficial por stdio → API INE, sin LLM. F3.9.1 consolidó las exportaciones históricas offline y quedó completada y validada por el responsable el 2026-11-30, sin nuevas conexiones al VPS ni cambios funcionales. F3 sigue abierta y F4 no iniciada.
+El diagrama siguiente representa la arquitectura futura; FastAPI y OpenRouter todavía no están implementados. En F3.8 el responsable evaluó el trayecto consola MCP Explorer v0.1.0 → subproceso MCP oficial por stdio → API INE, sin LLM. F3.9.1 consolidó las exportaciones históricas offline y quedó completada y validada por el responsable el 2026-11-30, sin nuevas conexiones al VPS ni cambios funcionales. F3 cerrada y aceptada con limitaciones el 2026-11-30; F4 no iniciada.
 
 La [evaluación](experiments/F3_MCP_EVALUATION.md) distingue errores MCP de errores funcionales internos, sesiones, periodos y cobertura parcial. El [diseño de requisitos futuros](experiments/F3_BACKEND_REQUIREMENTS.md) propone que el LLM interprete preguntas y seleccione candidatas, mientras Python impone secuencia, propiedad de contexto, validación de IDs, filtros del mismo objeto FK_Variable/Id, normalización, cálculos y fuentes. La especificación documental está aceptada en F3.9.1; su implementación y validación funcional siguen pendientes en sus fases correspondientes; no sustituyen los controles de seguridad existentes.
 

@@ -54,3 +54,5 @@ EX-09–EX-12 implementados y aceptados en dev2. EX-10 se limita a enumerar, rev
 ## Consolidación final
 
 F3.9.3 aprobada (5/5). EX-01–EX-13 aceptados; versión 0.1.1 preparada sin cambios funcionales, pendiente de [validación final](F3_RELEASE_VALIDATION.md). No se añade backlog funcional ni se inicia F4.
+
+Cierre final 2026-11-30: 0.1.1 estable aceptada, F3 cerrada, sin nuevas funcionalidades. [Validación](F3_RELEASE_VALIDATION.md). F4 no iniciada.

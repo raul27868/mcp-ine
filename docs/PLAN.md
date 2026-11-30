@@ -40,7 +40,7 @@ Cliente experimental MCP Explorer v0.1.0 en `f3-mcp-explorer`. F0/F1 y preparaci
 | F3.9.3 | Diseño completado y aprobado 2026-11-30 (5/5); [orquestador](experiments/F3_ORCHESTRATOR_DESIGN.md), [plan F4](experiments/F4_IMPLEMENTATION_PLAN.md); sin iniciar integración |
 | F4 | Integración OpenRouter no iniciada; requiere autorización específica antes de usar servicios de pago |
 
-**F3 no se marca como completada.** El responsable adopta los 36 hallazgos oficiales sin reconstruir H-001–H-048 y ratifica EXP-007, la interpretación EPA y las validaciones manuales de persistencia/navegación. Las pruebas sistemáticas de memoria, concurrencia, ciclo de vida y cierre de procesos se aplazan a F4 como limitación aceptada de F3.9.1. El responsable acepta F3.9.1 con sus limitaciones y autoriza exclusivamente su commit y push en `f3-mcp-explorer`. El contraste estadístico externo sigue pendiente y F4 no se inicia. No se autoriza acceso remoto, despliegue, cambios de seguridad o merge a main. El cierre documental no inició F3.9.2 ni F3.9.3. Posteriormente el responsable autorizó y aceptó F3.9.2A; F3.9.2B autorizada, implementada y aceptada; este cierre exclusivamente documental no inicia F3.9.2C. C y F3.9.3 requieren sus respectivas validaciones y autorizaciones.
+**Registro histórico del cierre parcial F3.9.1 (no era cierre de F3).** El responsable adopta los 36 hallazgos oficiales sin reconstruir H-001–H-048 y ratifica EXP-007, la interpretación EPA y las validaciones manuales de persistencia/navegación. Las pruebas sistemáticas de memoria, concurrencia, ciclo de vida y cierre de procesos se aplazan a F4 como limitación aceptada de F3.9.1. El responsable acepta F3.9.1 con sus limitaciones y autoriza exclusivamente su commit y push en `f3-mcp-explorer`. El contraste estadístico externo sigue pendiente y F4 no se inicia. No se autoriza acceso remoto, despliegue, cambios de seguridad o merge a main. El cierre documental no inició F3.9.2 ni F3.9.3. Posteriormente el responsable autorizó y aceptó F3.9.2A; F3.9.2B autorizada, implementada y aceptada; este cierre exclusivamente documental no inicia F3.9.2C. C y F3.9.3 requieren sus respectivas validaciones y autorizaciones.
 
 ### Pendientes generales originales
 
@@ -51,3 +51,7 @@ F3.9.2C autorizada, implementada y aceptada el 2026-11-30. F3.9.2 completa; [reg
 F3.9.3 aceptada por el responsable el 2026-11-30; autorización de commit documental en f3-mcp-explorer. Pendientes consolidación Explorer 0.1.1 estable, cierre F3 y merge autorizado. F4 no iniciada.
 
 Consolidación estable autorizada: versión Explorer 0.1.1 preparada sin cambios funcionales; [validación final](experiments/F3_RELEASE_VALIDATION.md) pendiente. No cerrar F3, fusionar ni etiquetar hasta superar la puerta de aceptación. F4 requiere autorización independiente.
+
+## Cierre F3 — 2026-11-30
+
+F3 completada y aceptada por el responsable con 65/65 pruebas automatizadas y 7/7 comprobaciones finales de Explorer 0.1.1, nueve experimentos y diseño F3.9.3 aprobado. [Registro final](experiments/F3_RELEASE_VALIDATION.md). Las restricciones de merge de cierres parciales anteriores quedan sustituidas por la autorización expresa de integración final en main y etiqueta v0.1.1. Las pruebas sistemáticas aplazadas a F4 y el contraste estadístico externo permanecen pendientes. F4 no iniciada ni autorizada por este cierre.
