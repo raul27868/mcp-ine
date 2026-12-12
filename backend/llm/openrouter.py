@@ -12,7 +12,7 @@ HOST = "openrouter.ai"
 PATHS = {"key": "/api/v1/key", "models": "/api/v1/models"}
 MAX_BYTES = 8 * 1024 * 1024
 TIMEOUT = 15
-MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,199}")
+MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/+@~-]{0,511}")
 
 class ProviderError(RuntimeError):
     pass
@@ -99,21 +99,38 @@ def key_summary(payload):
             "account_remaining_usd":None,
             "inference_enabled":False}
 
-def models_summary(payload):
+def models_summary(payload, *, diagnostics=None):
     rows = payload.get("data") if isinstance(payload,dict) else None
     if not isinstance(rows,list) or len(rows)>20000:
         raise ProviderError("Invalid model catalog")
     result = []
-    seen = set()
+    report = {"received": len(rows), "invalid_entries": 0, "invalid_ids": 0,
+              "duplicate_entries": 0, "accepted": 0, "invalid_id_examples": []}
+    counts = {}
+    for row in rows:
+        identifier = row.get("id") if isinstance(row, dict) else None
+        if isinstance(identifier, str) and MODEL_ID.fullmatch(identifier):
+            counts[identifier] = counts.get(identifier, 0) + 1
     for row in rows:
         if not isinstance(row,dict):
-            raise ProviderError("Invalid model entry")
+            report["invalid_entries"] += 1
+            continue
         identifier = row.get("id")
         if not isinstance(identifier,str) or not MODEL_ID.fullmatch(identifier):
-            raise ProviderError("Invalid model ID")
-        if identifier in seen:
-            raise ProviderError("Duplicate model ID")
-        seen.add(identifier)
+            report["invalid_ids"] += 1
+            if len(report["invalid_id_examples"]) < 5:
+                # Report only shape, never raw untrusted strings.
+                report["invalid_id_examples"].append({
+                    "type": type(identifier).__name__,
+                    "length": len(identifier) if isinstance(identifier,str) else None,
+                    "unexpected_codepoints": sorted(set(
+                        "U+%04X" % ord(c) for c in identifier[:512]
+                        if not re.fullmatch(r"[A-Za-z0-9._:/+@~-]",c)
+                    ))[:16] if isinstance(identifier,str) else []})
+            continue
+        if counts[identifier] > 1:
+            report["duplicate_entries"] += 1
+            continue
         params = row.get("supported_parameters")
         if not isinstance(params,list):
             params = []
@@ -136,4 +153,10 @@ def models_summary(payload):
                        "catalog_candidate":bool(text_model and "tools" in params and
                             "structured_outputs" in params and context is not None and
                             context>=17500 and prices["prompt"] is not None and prices["completion"] is not None)})
+    report["accepted"] = len(result)
+    report["partial"] = len(result) != len(rows)
+    if diagnostics is not None:
+        diagnostics.update(report)
+    if rows and not result:
+        raise ProviderError("No usable catalog entries")
     return result

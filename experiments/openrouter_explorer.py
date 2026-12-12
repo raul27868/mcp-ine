@@ -7,7 +7,7 @@ from pathlib import Path
 from backend.config import read_key
 from backend.llm.openrouter import get_json, key_summary, models_summary, ProviderError
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 DEFAULT_KEY = "/opt/mcp-ine/private/openrouter.key"
 HELP = """info | balance | models | refresh | search TEXT | candidates
 model ID | select ID | next | prev | help | exit
@@ -25,19 +25,26 @@ class Explorer:
         self._key = key
         self.catalog = None
         self.fetched_at = None
+        self.catalog_diagnostics = None
         self.selection = None
         self.view = []
         self.page = 0
 
     def load(self, refresh=False):
         if self.catalog is None or refresh:
-            self.catalog = models_summary(get_json("models", self._key))
+            report = {}
+            rows = models_summary(get_json("models", self._key), diagnostics=report)
+            self.catalog = rows
+            self.catalog_diagnostics = report
             self.fetched_at = datetime.now(timezone.utc).isoformat()
             self.selection = None
         return self.catalog
 
     def show(self):
         start = self.page*20
+        if self.catalog_diagnostics and self.catalog_diagnostics["partial"]:
+            print("WARNING: partial catalog")
+            emit(self.catalog_diagnostics)
         print("Catalog entries: "+str(len(self.view))+" | page "+str(self.page+1))
         print("ID | context | tools | structured | USD/M input | USD/M output")
         for model in self.view[start:start+20]:
@@ -57,7 +64,8 @@ class Explorer:
             print(HELP)
         elif cmd == "info" and not arg:
             emit({"version":VERSION,"mode":"read-only","inference_enabled":False,
-                  "catalog_fetched_at":self.fetched_at,"selected_model":self.selection})
+                  "catalog_fetched_at":self.fetched_at,"selected_model":self.selection,
+                  "catalog_diagnostics":self.catalog_diagnostics})
         elif cmd == "balance" and not arg:
             emit(key_summary(get_json("key", self._key)))
         elif cmd in ("models","refresh","search","candidates"):

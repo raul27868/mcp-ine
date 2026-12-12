@@ -53,6 +53,39 @@ class ReadOnlyTests(unittest.TestCase):
         with self.assertRaises(ProviderError):
             models_summary({"data":[self.row(),self.row()]})
 
+    def test_catalog_partial(self):
+        bad = self.row()
+        bad["id"] = "mock/bad\x1b"
+        duplicate = self.row()
+        duplicate["id"] = "mock/duplicate"
+        report = {}
+        rows = models_summary({"data":[self.row(),bad,None,duplicate,duplicate]},
+                              diagnostics=report)
+        self.assertEqual([r["id"] for r in rows],["mock/model"])
+        self.assertEqual(report["received"],5)
+        self.assertEqual(report["invalid_ids"],1)
+        self.assertEqual(report["invalid_entries"],1)
+        self.assertEqual(report["duplicate_entries"],2)
+        self.assertTrue(report["partial"])
+        self.assertNotIn("\x1b",str(report))
+
+    def test_extended_ids(self):
+        for identifier in ("mock/model:free","mock/model:thinking","mock/model+variant","mock/model@revision"):
+            row = self.row()
+            row["id"] = identifier
+            self.assertEqual(models_summary({"data":[row]})[0]["id"],identifier)
+
+    @patch("experiments.openrouter_explorer.get_json")
+    @patch("builtins.print")
+    def test_partial_catalog_cached(self,printer,get):
+        get.return_value={"data":[self.row(),{"id":None}]}
+        e=Explorer("fake")
+        e.command("models")
+        e.command("candidates")
+        self.assertEqual(get.call_count,1)
+        self.assertTrue(e.catalog_diagnostics["partial"])
+        self.assertEqual(len(e.view),1)
+
     @patch("backend.llm.openrouter.http.client.HTTPSConnection")
     def test_allowlist(self,conn):
         with self.assertRaises(ProviderError):

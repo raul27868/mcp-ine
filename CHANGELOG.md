@@ -1,5 +1,8 @@
 # Historial
 
+## OpenRouter Explorer 0.1.1 — F4.2A corrección
+- Ante Invalid model ID comunicado en VPS, ampliar formato seguro y aislar entradas inválidas y duplicadas; diagnóstico explícito de catálogo parcial, sin imprimir cadenas anómalas. No se conoce el ID real causante. Tres pruebas adicionales (113 esperadas), pendientes de ejecución.
+
 ## OpenRouter Explorer 0.1.0 — F4.2A
 - Cliente GET privado de clave y catálogo, búsqueda, paginación, candidatos y selección local. Sin inferencia, persistencia ni clave administrativa; saldo global desconocido.
 - 14 pruebas nuevas, 110 esperadas. Validación pendiente.
