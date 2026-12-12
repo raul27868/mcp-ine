@@ -48,26 +48,55 @@ class Budget:
         finally:
             db.close()
 
-    def reserve(self, maximum, *, authorized=False, provider_remaining=None):
+    def _check(self, db, maximum, remaining, day):
+        if db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
+            raise BudgetDenied("Ledger stopped")
+        if db.execute("SELECT 1 FROM calls WHERE actual IS NULL LIMIT 1").fetchone():
+            raise BudgetDenied("Outstanding reservation")
+        total, daily = db.execute(
+            "SELECT COALESCE(SUM(actual),0), COALESCE(SUM(CASE WHEN day=? THEN actual ELSE 0 END),0) FROM calls",
+            (day,)).fetchone()
+        available = max(0, min(TOTAL-total, DAILY-daily, remaining))
+        if maximum > available:
+            raise BudgetDenied("Budget exhausted")
+        return available
+
+    def _authorize(self, maximum, authorized, provider_remaining):
         maximum = amount(maximum)
         if authorized is not True:
             raise BudgetDenied("Not authorized")
-        remaining = amount(provider_remaining, allow_zero=True)
-        day = datetime.now(timezone.utc).date().isoformat()
+        return maximum, amount(provider_remaining, allow_zero=True)
+
+    def preview(self, maximum, *, authorized=False, provider_remaining=None):
+        maximum, remaining = self._authorize(maximum, authorized, provider_remaining)
         with self.transaction() as db:
-            if db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
-                raise BudgetDenied("Ledger stopped")
-            # Unknown outcome blocks new spending, even across UTC midnight.
-            if db.execute("SELECT 1 FROM calls WHERE actual IS NULL LIMIT 1").fetchone():
-                raise BudgetDenied("Outstanding reservation")
-            total, daily = db.execute(
-                "SELECT COALESCE(SUM(actual),0), COALESCE(SUM(CASE WHEN day=? THEN actual ELSE 0 END),0) FROM calls",
-                (day,)).fetchone()
-            if maximum > min(TOTAL-total, DAILY-daily, remaining):
-                raise BudgetDenied("Budget exhausted")
+            day = datetime.now(timezone.utc).date().isoformat()
+            available = self._check(db, maximum, remaining, day)
+            return {"maximum_nano_usd": maximum, "available_nano_usd": available,
+                    "would_allow": True, "reserved": False}
+
+    def reserve(self, maximum, *, authorized=False, provider_remaining=None):
+        maximum, remaining = self._authorize(maximum, authorized, provider_remaining)
+        with self.transaction() as db:
+            day = datetime.now(timezone.utc).date().isoformat()
+            self._check(db, maximum, remaining, day)
             identifier = uuid4().hex
             db.execute("INSERT INTO calls VALUES (?,?,?,NULL)", (identifier, day, maximum))
             return identifier
+
+    def stop(self):
+        """Persistent manual stop. Does not cancel or discard outstanding calls."""
+        with self.transaction() as db:
+            db.execute("UPDATE control SET stopped=1 WHERE id=1")
+
+    def check_dispatch(self, identifier):
+        """Recheck immediately before a future transport sends a reserved request."""
+        with self.transaction() as db:
+            if db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
+                raise BudgetDenied("Ledger stopped")
+            row = db.execute("SELECT actual FROM calls WHERE id=?", (identifier,)).fetchone()
+            if row is None or row[0] is not None:
+                raise BudgetDenied("No pending reservation")
 
     def reconcile(self, identifier, actual):
         actual = amount(actual, allow_zero=True)

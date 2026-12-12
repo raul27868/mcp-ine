@@ -29,7 +29,8 @@
 | DEC-025 | F3.9.2C: diagnóstico y métricas derivados; replay restringido a revisión y copia manual, sin ejecución automática ni carga de exportaciones | Aceptada por el responsable el 2026-11-30; 65/65 offline, 8/8 visuales VPS y EXP-009. [Registro](experiments/F3_9_2C_VALIDATION.md). F3.9.3 no iniciada |
 | DEC-026 | F3.9.3: agente controlado, estados y referencias por consulta, contexto proyectado, límites y evaluación F4 | Aprobada 5/5 el 2026-11-30; [diseño](experiments/F3_ORCHESTRATOR_DESIGN.md) y [plan](experiments/F4_IMPLEMENTATION_PLAN.md); sin implementación ni inicio F4 |
 | DEC-027 | Consolidar Explorer 0.1.1 desde dev2 sin cambios funcionales; cierre F3 sujeto a validación final y revisión de main | Aceptada 2026-11-30: 65/65 automatizadas y 7/7 finales; cierre F3 y merge/etiqueta autorizados. [Registro final](experiments/F3_RELEASE_VALIDATION.md). F4 no iniciada |
-| DEC-028 | F4.1: lectura de clave privada y ledger SQLite con reserva única pendiente, importes enteros nano-USD, día UTC, bloqueo ante incertidumbre | Implementación parcial candidata 0.4.0.dev1; validación pendiente, sin pago |
+| DEC-028 | F4.1: lectura de clave privada y ledger SQLite con reserva única pendiente, importes enteros nano-USD, día UTC, bloqueo ante incertidumbre | Dev1 validada por el responsable: 77/77 y lectura privada VPS; sin pago |
+| DEC-029 | F4.1 dev2: coste máximo exacto, saldo mínimo clave/cuenta, evidencia máxima 60 s, simulación aislada, stop persistente sin reactivación automática | Implementado offline; validación pendiente. Transporte y comprobación real del proveedor en F4.2 antes de gasto |
 
 No se autoriza despliegue remoto ni gasto en F0. Referencias Cloudflare: https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/ y https://developers.cloudflare.com/tunnel/get-started/.
 

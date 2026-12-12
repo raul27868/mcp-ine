@@ -1,5 +1,10 @@
 # Historial
 
+## Backend 0.4.0.dev2 — F4.1 controles offline
+- Aceptación comunicada de dev1: 77/77 y lectura privada VPS correcta.
+- Coste máximo con aritmética exacta, saldo conservador de clave y cuenta, caducidad de evidencia, dry-run sin reserva, stop persistente y comprobación previa al envío.
+- 19 pruebas nuevas; pendientes de ejecución. Sin cliente HTTP, tarifas reales, consultas de saldo reales ni gasto.
+
 ## Backend 0.4.0.dev1 — F4.1 parcial
 - Lectura privada de clave, reservas SQLite atómicas, conciliación y bloqueo conservador; 12 pruebas nuevas pendientes de ejecución.
 - Sin transporte HTTP ni pago; límites de consulta aún no aplicados.

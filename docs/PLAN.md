@@ -58,3 +58,5 @@ F3 completada y aceptada por el responsable con 65/65 pruebas automatizadas y 7/
 
 ## F4.1 en curso — 2026-12-12
 Preparación inicial confirmada 4/4 por responsable. [Seguridad offline](experiments/F4_1_SECURITY.md), entrega parcial 0.4.0.dev1; pruebas pendientes y controles de transporte/consulta por completar antes de primera llamada real. Sin inicio F4.2.
+
+F4.1 dev2: responsable confirma 77/77 y lectura privada VPS; implementados controles offline de coste, saldo suministrado, dry-run y parada persistente. Pendiente validar 96 pruebas esperadas y simulación. F4.2 requerirá cliente y comprobaciones reales de proveedor antes de autorizar gasto. Sin merge ni acceso VPS del agente.
