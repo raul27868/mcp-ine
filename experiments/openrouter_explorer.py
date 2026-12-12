@@ -11,7 +11,7 @@ from backend.llm.openrouter import get_json, key_summary, models_summary, Provid
 from experiments.openrouter_catalog import estimate, view_rows, export_catalog
 from experiments.terminal_editor import CommandHistory, TerminalEditor, MAX_LINE
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 DEFAULT_KEY = "/opt/mcp-ine/private/openrouter.key"
 COMMANDS = ("info","balance","models","refresh","search","candidates","model","select",
             "next","prev","page","sort","filter","compare","estimate","export","help","exit")
@@ -218,8 +218,8 @@ def main():
         return 1
     print("OpenRouter Explorer "+VERSION+" | READ ONLY")
     print(HELP)
-    editor=TerminalEditor(CommandHistory(),lambda:[m["id"] for m in explorer.catalog or []],complete=complete)
     interactive=sys.stdin.isatty() and sys.stdout.isatty() and not args.basic_input
+    editor=TerminalEditor(CommandHistory(),lambda:[m["id"] for m in explorer.catalog or []],complete=complete) if interactive else None
     while True:
         try:
             line=asyncio.run(editor.read("openrouter> ")) if interactive else input("openrouter> ")

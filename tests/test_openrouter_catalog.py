@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from experiments.openrouter_catalog import estimate,view_rows,export_catalog,alias
 from experiments.openrouter_explorer import Explorer,complete
-from experiments.terminal_editor import Line,CommandHistory
+from experiments.terminal_editor import Line,CommandHistory,TerminalEditor,candidates
 
 def row(identifier="mock/model",p="0.0000003",o="0.0000012",context=32000):
     return {"id":identifier,"context_length":context,"text":True,"tools":True,
@@ -105,3 +105,32 @@ class CatalogTests(unittest.TestCase):
             e.command("export json")
             p=next(Path(d).glob("*.json"))
             self.assertEqual(len(json.loads(p.read_text())["models"]),2)
+
+    def test_terminal_editor_constructor(self):
+        default=TerminalEditor(CommandHistory(),lambda:[])
+        self.assertIs(default.complete,candidates)
+        custom=TerminalEditor(CommandHistory(),lambda:[],complete=complete)
+        self.assertIs(custom.complete,complete)
+
+    @patch("experiments.openrouter_explorer.read_key",return_value="fake")
+    @patch("experiments.openrouter_explorer.get_json")
+    @patch("builtins.input",return_value="exit")
+    @patch("builtins.print")
+    def test_main_basic_startup(self,printer,read,get,key):
+        from experiments.openrouter_explorer import main
+        with patch("sys.argv",["explorer","--basic-input"]):
+            self.assertEqual(main(),0)
+        get.assert_not_called()
+
+    @patch("experiments.openrouter_explorer.read_key",return_value="fake")
+    @patch("experiments.openrouter_explorer.get_json")
+    @patch("experiments.openrouter_explorer.sys.stdin.isatty",return_value=True)
+    @patch("experiments.openrouter_explorer.sys.stdout.isatty",return_value=True)
+    @patch("experiments.terminal_editor.TerminalEditor.read",return_value="exit")
+    @patch("builtins.print")
+    def test_main_interactive_startup(self,printer,read,out,stdin,get,key):
+        from experiments.openrouter_explorer import main
+        with patch("sys.argv",["explorer"]):
+            self.assertEqual(main(),0)
+        read.assert_awaited_once()
+        get.assert_not_called()

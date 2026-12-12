@@ -1,5 +1,9 @@
 # Historial
 
+## OpenRouter Explorer 0.2.1 — corrección de arranque
+- TerminalEditor acepta callback opcional complete y conserva comportamiento MCP por defecto. Modo básico no instancia editor. Corrige TypeError comunicado en VPS.
+- Tres pruebas de regresión de constructor y arranque; 132 pruebas esperadas, pendientes de ejecución.
+
 ## OpenRouter Explorer 0.2.0 — F4.2A análisis de catálogo
 - VPS 0.1.2 recupera 434 modelos según evidencia comunicada; validación completa anterior pendiente.
 - Ordenación, filtros, estimación de tokens, comparación, páginas configurables, exportación privada CSV/JSON y editor compartido con autocompletado específico. Sin inferencia.

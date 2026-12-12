@@ -209,9 +209,10 @@ class Line:
 
 
 class TerminalEditor:
-    def __init__(self, history, tools):
+    def __init__(self, history, tools, complete=candidates):
         self.history = history
         self.tools = tools
+        self.complete = complete
 
     async def read(self, prompt):
         fd = sys.stdin.fileno()
