@@ -62,3 +62,5 @@ Preparación inicial confirmada 4/4 por responsable. [Seguridad offline](experim
 F4.1 dev2: responsable confirma 77/77 y lectura privada VPS; implementados controles offline de coste, saldo suministrado, dry-run y parada persistente. Pendiente validar 96 pruebas esperadas y simulación. F4.2 requerirá cliente y comprobaciones reales de proveedor antes de autorizar gasto. Sin merge ni acceso VPS del agente.
 
 F4.1 offline aceptada el 2026-12-12 por el responsable (96/96, simulaciones local/VPS, estado inicial y versión). Autorizada F4.2A solo lectura; no se autoriza inferencia ni se da por probado transporte de pago.
+
+F4.2A implementada, Explorer 0.1.0 solo lectura, [guía](experiments/F4_2A_OPENROUTER_EXPLORER.md). Pendiente validación offline y VPS. F4.2B/C no iniciadas; saldo global requiere solución de evidencia antes de gasto.

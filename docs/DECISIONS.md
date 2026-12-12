@@ -31,6 +31,7 @@
 | DEC-027 | Consolidar Explorer 0.1.1 desde dev2 sin cambios funcionales; cierre F3 sujeto a validación final y revisión de main | Aceptada 2026-11-30: 65/65 automatizadas y 7/7 finales; cierre F3 y merge/etiqueta autorizados. [Registro final](experiments/F3_RELEASE_VALIDATION.md). F4 no iniciada |
 | DEC-028 | F4.1: lectura de clave privada y ledger SQLite con reserva única pendiente, importes enteros nano-USD, día UTC, bloqueo ante incertidumbre | Dev1 validada por el responsable: 77/77 y lectura privada VPS; sin pago |
 | DEC-029 | F4.1 dev2: coste máximo exacto, saldo mínimo clave/cuenta, evidencia máxima 60 s, simulación aislada, stop persistente sin reactivación automática | Aceptado offline por el responsable el 2026-12-12 (96/96 y comprobaciones VPS/local). Transporte y comprobación real del proveedor en F4.2 antes de gasto |
+| DEC-030 | Explorador OpenRouter GET solo lectura con catálogo temporal y clave de inferencia; no usar /credits con clave de gestión, saldo global desconocido | F4.2A candidata; validación pendiente, sin inferencia |
 
 No se autoriza despliegue remoto ni gasto en F0. Referencias Cloudflare: https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/ y https://developers.cloudflare.com/tunnel/get-started/.
 

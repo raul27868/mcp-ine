@@ -1,5 +1,9 @@
 # Historial
 
+## OpenRouter Explorer 0.1.0 — F4.2A
+- Cliente GET privado de clave y catálogo, búsqueda, paginación, candidatos y selección local. Sin inferencia, persistencia ni clave administrativa; saldo global desconocido.
+- 14 pruebas nuevas, 110 esperadas. Validación pendiente.
+
 ## Aceptación F4.1 — 2026-12-12
 - El responsable comunica validación correcta de las pruebas, simulaciones local/VPS, estado sin gasto/reservas y versión 0.4.0.dev2. Cierre offline aceptado; autoriza F4.2A solo lectura. Sin inferencia.
 
