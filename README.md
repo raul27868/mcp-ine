@@ -2,7 +2,7 @@
 
 Proyecto experimental independiente (no oficial del INE) para aprender a construir un asistente estadístico con MCP y LLM, evidencias verificables y seguridad desde el diseño.
 
-Estado: F3.8 — evaluación experimental realizada; F3.9.1 — consolidación documental completada y validada por el responsable el 2026-11-30. F3 cerrada y aceptada el 2026-11-30; F4.1 en preparación offline (0.4.0.dev2). MCP Explorer v0.1.1 estable y frontend DEMO v0.1.0.
+Estado: F3.8 — evaluación experimental realizada; F3.9.1 — consolidación documental completada y validada por el responsable el 2026-11-30. F3 cerrada y aceptada el 2026-11-30; F4.1 offline aceptada (0.4.0.dev2). MCP Explorer v0.1.1 estable y frontend DEMO v0.1.0.
 
 ## Documentación
 
@@ -32,6 +32,6 @@ F0 y F1 aprobadas y preparación mínima del VPS validada según el responsable.
 
 [Diseño del orquestador F3.9.3](docs/experiments/F3_ORCHESTRATOR_DESIGN.md) · [Plan F4](docs/experiments/F4_IMPLEMENTATION_PLAN.md).
 
-[Validación final y cierre F3](docs/experiments/F3_RELEASE_VALIDATION.md): 0.1.1 aceptada (65/65 pruebas y 7/7 comprobaciones finales); F3 cerrada con las limitaciones documentadas. F4 no iniciada.
+[Validación final y cierre F3](docs/experiments/F3_RELEASE_VALIDATION.md): 0.1.1 aceptada (65/65 pruebas y 7/7 comprobaciones finales); F3 cerrada con las limitaciones documentadas. F4 iniciada posteriormente.
 
-[F4.1 — seguridad privada](docs/experiments/F4_1_SECURITY.md). Controles offline ampliados; 77 pruebas anteriores y lectura VPS aceptadas por el responsable; nueva validación pendiente. Sin llamadas de pago.
+[F4.1 — seguridad privada](docs/experiments/F4_1_SECURITY.md). Controles offline aceptados por el responsable: 96/96, simulaciones local/VPS y estado inicial sin gasto ni reservas. Sin llamadas de pago.

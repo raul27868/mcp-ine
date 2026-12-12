@@ -1,5 +1,8 @@
 # Historial
 
+## Aceptación F4.1 — 2026-12-12
+- El responsable comunica validación correcta de las pruebas, simulaciones local/VPS, estado sin gasto/reservas y versión 0.4.0.dev2. Cierre offline aceptado; autoriza F4.2A solo lectura. Sin inferencia.
+
 ## Backend 0.4.0.dev2 — F4.1 controles offline
 - Aceptación comunicada de dev1: 77/77 y lectura privada VPS correcta.
 - Coste máximo con aritmética exacta, saldo conservador de clave y cuenta, caducidad de evidencia, dry-run sin reserva, stop persistente y comprobación previa al envío.
