@@ -109,9 +109,10 @@ def candidates(line, cursor, tools):
 
 
 class Line:
-    def __init__(self, history, tools):
+    def __init__(self, history, tools, complete=candidates):
         self.history = history
         self.tools = tools
+        self.complete = complete
         self.text = ""
         self.cursor = 0
         self.index = len(history.entries)
@@ -171,7 +172,7 @@ class Line:
                 self.text = self.text[:self.cursor-1] + self.text[self.cursor:]
                 self.cursor -= 1
         elif char == "\t":
-            matches = candidates(self.text, self.cursor, self.tools())
+            matches = self.complete(self.text, self.cursor, self.tools())
             if matches:
                 common = os.path.commonprefix(matches)
                 completed = common + (" " if len(matches) == 1 else "")
@@ -217,7 +218,7 @@ class TerminalEditor:
         original = termios.tcgetattr(fd)
         loop = asyncio.get_running_loop()
         ready = loop.create_future()
-        line = Line(self.history, self.tools)
+        line = Line(self.history, self.tools, self.complete)
         decoder = codecs.getincrementaldecoder(sys.stdin.encoding or "utf-8")(errors="replace")
         output = sys.stdout
 

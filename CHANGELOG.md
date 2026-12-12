@@ -1,5 +1,10 @@
 # Historial
 
+## OpenRouter Explorer 0.2.0 — F4.2A análisis de catálogo
+- VPS 0.1.2 recupera 434 modelos según evidencia comunicada; validación completa anterior pendiente.
+- Ordenación, filtros, estimación de tokens, comparación, páginas configurables, exportación privada CSV/JSON y editor compartido con autocompletado específico. Sin inferencia.
+- 14 pruebas nuevas, 129 esperadas; pendientes de ejecución.
+
 ## OpenRouter Explorer 0.1.2 — F4.2A cobertura
 - Evidencia VPS dev anterior: 434 recibidos, 409 aceptados, 25 IDs descartados, sin duplicados ni entradas inválidas. Cinco ejemplos de longitud normal sin caracteres inesperados apuntan a restricción inicial del patrón.
 - Admitir el mismo alfabeto seguro en todas las posiciones, conservar límites y exclusión de controles; diagnóstico de primer código Unicode. Dos pruebas adicionales (115 esperadas), pendientes de validación.

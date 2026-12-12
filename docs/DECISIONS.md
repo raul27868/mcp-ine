@@ -32,6 +32,7 @@
 | DEC-028 | F4.1: lectura de clave privada y ledger SQLite con reserva única pendiente, importes enteros nano-USD, día UTC, bloqueo ante incertidumbre | Dev1 validada por el responsable: 77/77 y lectura privada VPS; sin pago |
 | DEC-029 | F4.1 dev2: coste máximo exacto, saldo mínimo clave/cuenta, evidencia máxima 60 s, simulación aislada, stop persistente sin reactivación automática | Aceptado offline por el responsable el 2026-12-12 (96/96 y comprobaciones VPS/local). Transporte y comprobación real del proveedor en F4.2 antes de gasto |
 | DEC-030 | Explorador OpenRouter GET solo lectura con catálogo temporal y clave de inferencia; no usar /credits con clave de gestión, saldo global desconocido | F4.2A candidata; validación pendiente, sin inferencia |
+| DEC-031 | Explorer 0.2.0: análisis local, estimación solo tokens, alias señalados por heurística, exportación privada de catálogo aceptado y editor compartido sin historial persistente | Autorizado e implementado; validación pendiente, sin inferencia |
 
 No se autoriza despliegue remoto ni gasto en F0. Referencias Cloudflare: https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/ y https://developers.cloudflare.com/tunnel/get-started/.
 
