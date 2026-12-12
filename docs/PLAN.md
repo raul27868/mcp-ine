@@ -55,3 +55,6 @@ Consolidación estable autorizada: versión Explorer 0.1.1 preparada sin cambios
 ## Cierre F3 — 2026-11-30
 
 F3 completada y aceptada por el responsable con 65/65 pruebas automatizadas y 7/7 comprobaciones finales de Explorer 0.1.1, nueve experimentos y diseño F3.9.3 aprobado. [Registro final](experiments/F3_RELEASE_VALIDATION.md). Las restricciones de merge de cierres parciales anteriores quedan sustituidas por la autorización expresa de integración final en main y etiqueta v0.1.1. Las pruebas sistemáticas aplazadas a F4 y el contraste estadístico externo permanecen pendientes. F4 no iniciada ni autorizada por este cierre.
+
+## F4.1 en curso — 2026-12-12
+Preparación inicial confirmada 4/4 por responsable. [Seguridad offline](experiments/F4_1_SECURITY.md), entrega parcial 0.4.0.dev1; pruebas pendientes y controles de transporte/consulta por completar antes de primera llamada real. Sin inicio F4.2.

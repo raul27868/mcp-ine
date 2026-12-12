@@ -1,0 +1,86 @@
+"""Atomic local reservations, in integer nano-USD. No provider calls."""
+import sqlite3
+import os
+import stat
+from datetime import datetime, timezone
+from uuid import uuid4
+from contextlib import contextmanager
+from pathlib import Path
+from backend.config import private_directory
+
+DAILY = 250_000_000
+TOTAL = 2_000_000_000
+
+class BudgetDenied(RuntimeError):
+    pass
+
+def amount(value, allow_zero=False):
+    if type(value) is not int or value < (0 if allow_zero else 1) or value > 10**15:
+        raise BudgetDenied("Unknown or invalid cost")
+    return value
+
+class Budget:
+    def __init__(self, path):
+        self.path = Path(path)
+        private_directory(self.path.parent)
+        fd = os.open(self.path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+        try:
+            info = os.fstat(fd)
+            if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+                raise BudgetDenied("Unsafe ledger")
+        finally:
+            os.close(fd)
+        with self.transaction() as db:
+            db.execute("CREATE TABLE IF NOT EXISTS calls (id TEXT PRIMARY KEY, day TEXT NOT NULL, reserved INTEGER NOT NULL, actual INTEGER)")
+            db.execute("CREATE TABLE IF NOT EXISTS control (id INTEGER PRIMARY KEY CHECK(id=1), stopped INTEGER NOT NULL)")
+            db.execute("INSERT OR IGNORE INTO control VALUES (1,0)")
+
+    @contextmanager
+    def transaction(self):
+        db = sqlite3.connect(self.path, timeout=5)
+        try:
+            db.execute("BEGIN IMMEDIATE")
+            yield db
+            db.commit()
+        except BaseException:
+            db.rollback()
+            raise
+        finally:
+            db.close()
+
+    def reserve(self, maximum, *, authorized=False, provider_remaining=None):
+        maximum = amount(maximum)
+        if authorized is not True:
+            raise BudgetDenied("Not authorized")
+        remaining = amount(provider_remaining, allow_zero=True)
+        day = datetime.now(timezone.utc).date().isoformat()
+        with self.transaction() as db:
+            if db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
+                raise BudgetDenied("Ledger stopped")
+            # Unknown outcome blocks new spending, even across UTC midnight.
+            if db.execute("SELECT 1 FROM calls WHERE actual IS NULL LIMIT 1").fetchone():
+                raise BudgetDenied("Outstanding reservation")
+            total, daily = db.execute(
+                "SELECT COALESCE(SUM(actual),0), COALESCE(SUM(CASE WHEN day=? THEN actual ELSE 0 END),0) FROM calls",
+                (day,)).fetchone()
+            if maximum > min(TOTAL-total, DAILY-daily, remaining):
+                raise BudgetDenied("Budget exhausted")
+            identifier = uuid4().hex
+            db.execute("INSERT INTO calls VALUES (?,?,?,NULL)", (identifier, day, maximum))
+            return identifier
+
+    def reconcile(self, identifier, actual):
+        actual = amount(actual, allow_zero=True)
+        with self.transaction() as db:
+            row = db.execute("SELECT reserved, actual FROM calls WHERE id=?", (identifier,)).fetchone()
+            if row is None or row[1] is not None:
+                raise BudgetDenied("Unknown or settled reservation")
+            db.execute("UPDATE calls SET actual=? WHERE id=?", (actual, identifier))
+            if actual > row[0]:
+                db.execute("UPDATE control SET stopped=1 WHERE id=1")
+
+    def status(self):
+        with self.transaction() as db:
+            spent, pending = db.execute("SELECT COALESCE(SUM(actual),0), COALESCE(SUM(CASE WHEN actual IS NULL THEN reserved ELSE 0 END),0) FROM calls").fetchone()
+            stopped = bool(db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0])
+            return {"spent_nano_usd":spent,"reserved_nano_usd":pending,"stopped":stopped}

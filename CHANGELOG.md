@@ -1,5 +1,9 @@
 # Historial
 
+## Backend 0.4.0.dev1 — F4.1 parcial
+- Lectura privada de clave, reservas SQLite atómicas, conciliación y bloqueo conservador; 12 pruebas nuevas pendientes de ejecución.
+- Sin transporte HTTP ni pago; límites de consulta aún no aplicados.
+
 ## MCP Explorer v0.1.1 — Consolidación estable aceptada (2026-11-30)
 - Promoción de versión desde 0.1.1.dev2, ya aceptada; no cambia el comportamiento ni añade dependencias.
 - El responsable confirma 65/65 pruebas automatizadas y 7/7 comprobaciones finales; acepta cierre F3 con sus limitaciones y autoriza integración fast-forward en main y etiqueta v0.1.1. F4 no iniciada.
