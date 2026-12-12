@@ -69,6 +69,21 @@ class ReadOnlyTests(unittest.TestCase):
         self.assertTrue(report["partial"])
         self.assertNotIn("\x1b",str(report))
 
+    def test_leading_punctuation(self):
+        for prefix in ("~", "@", "-", "_", "."):
+            row = self.row()
+            row["id"] = prefix + "mock/model"
+            report = {}
+            self.assertEqual(models_summary({"data":[row]}, diagnostics=report)[0]["id"],row["id"])
+            self.assertFalse(report["partial"])
+
+    def test_id_length_and_empty(self):
+        for identifier in ("", "a"*513):
+            row = self.row()
+            row["id"] = identifier
+            with self.assertRaises(ProviderError):
+                models_summary({"data":[row]})
+
     def test_extended_ids(self):
         for identifier in ("mock/model:free","mock/model:thinking","mock/model+variant","mock/model@revision"):
             row = self.row()

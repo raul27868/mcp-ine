@@ -1,5 +1,9 @@
 # Historial
 
+## OpenRouter Explorer 0.1.2 — F4.2A cobertura
+- Evidencia VPS dev anterior: 434 recibidos, 409 aceptados, 25 IDs descartados, sin duplicados ni entradas inválidas. Cinco ejemplos de longitud normal sin caracteres inesperados apuntan a restricción inicial del patrón.
+- Admitir el mismo alfabeto seguro en todas las posiciones, conservar límites y exclusión de controles; diagnóstico de primer código Unicode. Dos pruebas adicionales (115 esperadas), pendientes de validación.
+
 ## OpenRouter Explorer 0.1.1 — F4.2A corrección
 - Ante Invalid model ID comunicado en VPS, ampliar formato seguro y aislar entradas inválidas y duplicadas; diagnóstico explícito de catálogo parcial, sin imprimir cadenas anómalas. No se conoce el ID real causante. Tres pruebas adicionales (113 esperadas), pendientes de ejecución.
 

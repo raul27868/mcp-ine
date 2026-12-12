@@ -7,7 +7,7 @@ from pathlib import Path
 from backend.config import read_key
 from backend.llm.openrouter import get_json, key_summary, models_summary, ProviderError
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 DEFAULT_KEY = "/opt/mcp-ine/private/openrouter.key"
 HELP = """info | balance | models | refresh | search TEXT | candidates
 model ID | select ID | next | prev | help | exit

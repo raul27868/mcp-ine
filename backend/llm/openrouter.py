@@ -12,7 +12,7 @@ HOST = "openrouter.ai"
 PATHS = {"key": "/api/v1/key", "models": "/api/v1/models"}
 MAX_BYTES = 8 * 1024 * 1024
 TIMEOUT = 15
-MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/+@~-]{0,511}")
+MODEL_ID = re.compile(r"[A-Za-z0-9._:/+@~-]{1,512}")
 
 class ProviderError(RuntimeError):
     pass
@@ -123,6 +123,7 @@ def models_summary(payload, *, diagnostics=None):
                 report["invalid_id_examples"].append({
                     "type": type(identifier).__name__,
                     "length": len(identifier) if isinstance(identifier,str) else None,
+                    "first_codepoint": "U+%04X" % ord(identifier[0]) if isinstance(identifier,str) and identifier else None,
                     "unexpected_codepoints": sorted(set(
                         "U+%04X" % ord(c) for c in identifier[:512]
                         if not re.fullmatch(r"[A-Za-z0-9._:/+@~-]",c)
