@@ -33,3 +33,5 @@ frontend/, backend/{agent,mcp_client,llm,security,analytics,storage}/, deploymen
 ## Diseño detallado F3.9.3 (aprobado, no implementado)
 
 [Agente controlado](experiments/F3_ORCHESTRATOR_DESIGN.md), [máquina de estados](experiments/F3_STATE_MACHINE.md), [contratos](experiments/F3_LLM_CONTRACTS.md), [contexto](experiments/F3_CONTEXT_STRATEGY.md) y [plan F4](experiments/F4_IMPLEMENTATION_PLAN.md). Mantener los controles de seguridad vigentes. F4.2 aceptada con limitaciones. F4.3A valida contratos y recepción de propuestas offline; F4.3B implementa contexto por consulta y resolución de referencias en fixtures; F4.3C ensaya un flujo serial ficticio, evidencia de un caso y respuesta determinista. Adaptador y ejecución real, validación estadística general y aislamiento concurrente pendientes.
+
+F4.3 aceptada como prueba offline. F4.4A reutiliza el cliente MCP stdio solo para initialize y tools/list con una ruta de descubrimiento fija, snapshot privado tras cierre y huellas de esquemas; no es aún el adaptador funcional. [Plan](experiments/F4_4_IMPLEMENTATION_PLAN.md).

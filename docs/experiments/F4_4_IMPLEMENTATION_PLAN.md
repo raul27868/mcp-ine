@@ -1,0 +1,25 @@
+# F4.4 — Integración experimental acotada
+
+Objetivo: pasar del flujo F4.3 ficticio a una consulta real trazable por consola, sin habilitar LIVE. Aceptación independiente de cada etapa; no se presupone autorización para llamadas reales de pago.
+
+| Etapa | Alcance | Criterio de aceptación |
+|---|---|---|
+| A | Inventario real de metadatos MCP: initialize, tools/list y cierre | Cinco nombres conocidos, esquemas completos conservados, commit/SDK, sin tools/call, sin LLM, sin ledger |
+| B | Adaptador MCP real con propuestas controladas por Python, una consulta estadística de población y fecha concretas | Argumentos cotejados con esquemas A, IDs descubiertos en sesión, cobertura y filtros, evidencia con unidad/periodo/escala/territorio/fuente; aborto seguro y cierre; presupuesto bloqueado |
+| C | Adaptador LLM y protocolo de coste, inicialmente offline | Contratos de salida, variantes de modelo/ruta, reconciliación tardía y registro duradero, límites acumulados, no repetir POST ambiguo; diseño de reactivación explícito, sin modificar ledger real |
+| D | Ensayo integrado real de una consulta por consola | Autorización separada del responsable, control actualizado de gasto, modelo y proveedor, respuestas validadas, conciliación y bloqueo ante incertidumbre, prueba de trazabilidad y cierre |
+
+B pendiente de revisar inventario A y de autorización de tools/call reales. Como caso candidato (no definitivo) se considera población de Madrid a 1 de enero de 2025, aclarando el ámbito territorial antes de la consulta. No reutilizar IDs ficticios ni asumir estructuras de F4.3. Verificar reglas de periodo/nult y metadatos contra el MCP real. C/D no autorizan reactivar presupuesto: F4.2 dejó limitaciones de coste máximo, identidad exacta y ruta; gestionar expresamente el riesgo y dejar stop activo por defecto. F4.5/F4.6 y LIVE quedan fuera.
+
+## F4.4A — Inventario 0.1.0
+
+Nuevo comando sin consola interactiva reutiliza la sesión stdio de MCP Explorer. Solo permite la ruta fija initialize y todas las páginas tools/list; no realiza tools/call, lectura de recursos, llamada OpenRouter, uso del ledger ni cambios en el MCP oficial. El MCP oficial sí se inicia como proceso local real; no se afirma que su implementación interna no pueda acceder a la red. Con --no-sync no se solicita actualizar dependencias. Se conserva el snapshot original de metadatos en /opt/mcp-ine/private/f4-4a/session-*.json, modo 0600 tras cierre exitoso del proceso. Reporta cinco nombres, huellas SHA-256 canónicas de esquemas y versión SDK/commit; un esquema de salida ausente se representa como null y no demuestra compatibilidad. Si faltan herramientas o esquemas esenciales o el commit, no da inventario listo. El resultado inventory_ready significa inventario disponible para revisar, no validación formal del JSON Schema ni compatibilidad funcional. No ejecutar herramientas ni utilizar datos del catálogo como instrucciones.
+
+Desde el usuario mcp-ine y raíz del repositorio:
+```bash
+python3 -m unittest discover -s tests -q
+/opt/mcp-ine/ine-mcp/.venv/bin/python -m experiments.agent_mcp_inventory
+python3 -m backend.security.cli status
+```
+
+378/378 offline ejecutadas (8 nuevas). En VPS esperamos 378 pruebas, inventory_ready, 5 herramientas requeridas, tools_call_count=0, real_llm_calls=0, ledger_used=false, session_closed=true, schema_compatibility_verified=false y ledger 960/0/stopped=true. Revisar JSON de metadatos privado antes de compartir; no incluir credenciales, datos de cuenta, rutas privadas innecesarias ni evidencias en Git. No confundir la prueba local con la verificación VPS. El responsable debe comunicar resultado y aportar los esquemas reales para decidir B.

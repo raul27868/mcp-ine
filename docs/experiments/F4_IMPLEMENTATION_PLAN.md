@@ -64,3 +64,5 @@ Registrar por caso modelo/configuración, resultados esperados y observados, lla
 
 ## Aceptación documental F3.9.3
 El 2026-11-30 el responsable aprueba 5/5: arquitectura, estados/aislamiento, contratos/referencias, contexto/tokens, presupuesto/modelo/plan F4. Observaciones: ninguna. Autoriza consolidación y commit exclusivamente en f3-mcp-explorer sin iniciar F4. No modifica código, versión del explorador, infraestructura ni dependencias. Pendientes: consolidar Explorer 0.1.1 estable, cierre F3 y merge con autorización correspondiente; autorización independiente de F4.
+
+Actualización 2026-12-15: F4.3 aceptada; [cierre](F4_3_RELEASE_VALIDATION.md). Desglose de F4.4 en A–D y criterios: [plan F4.4](F4_4_IMPLEMENTATION_PLAN.md). A únicamente metadatos MCP; presupuesto permanece detenido.

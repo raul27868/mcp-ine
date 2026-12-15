@@ -146,3 +146,7 @@ Solo cambia la constante VERSION respecto a dev2. Ejecutar python3 experiments/m
 ## Aceptación final 0.1.1
 
 Versión estable aceptada el 2026-11-30: 65/65 pruebas automatizadas y 7/7 comprobaciones finales comunicadas por el responsable. F3 cerrada; [registro](../docs/experiments/F3_RELEASE_VALIDATION.md). F4 no iniciada. Las notas previas de validación pendiente son históricas.
+
+## F4.4A — Inventario de metadatos MCP
+
+Véase [plan F4.4](../docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). Desde la raíz del repo con Python del SDK oficial: `/opt/mcp-ine/ine-mcp/.venv/bin/python -m experiments.agent_mcp_inventory`. No ejecuta tools/call; conserva la sesión de descubrimiento en el directorio privado, tras cierre. Sin LLM ni ledger.

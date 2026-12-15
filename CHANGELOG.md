@@ -1,5 +1,9 @@
 # Historial
 
+## Agent MCP Inventory 0.1.0 — F4.4A
+- F4.3 cerrada: 370/370 VPS, 32/32 escenarios, ledger 960/0/detenido. Inventario MCP fijo initialize/tools/list, snapshot privado después del cierre y hashes de esquemas, sin tools/call ni LLM ni ledger.
+- 8 pruebas nuevas, 378/378 offline. Pendiente VPS y revisión de esquemas; no afirma compatibilidad funcional ni habilita LIVE. [Plan](docs/experiments/F4_4_IMPLEMENTATION_PLAN.md).
+
 ## Agent Offline Flow 0.1.0 — F4.3C
 - B validada: 347/347 VPS, demo y ledger intacto. Flujo serial con LLM/MCP ficticios, contratos y contexto, diagnóstico, validación estricta de observación sintética y respuesta desde evidencia, abstenciones y guardas de límites/cierre.
 - 23 pruebas nuevas: 370/370 offline y 32/32 escenarios esperados. Sin llamadas reales ni ledger; pendiente validación VPS y cierre F4.3. [Guía](docs/experiments/F4_3C_OFFLINE_FLOW.md).
