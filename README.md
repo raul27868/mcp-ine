@@ -2,7 +2,7 @@
 
 Proyecto experimental independiente (no oficial del INE) para aprender a construir un asistente estadístico con MCP y LLM, evidencias verificables y seguridad desde el diseño.
 
-Estado: F3.8 — evaluación experimental realizada; F3.9.1 — consolidación documental completada y validada por el responsable el 2026-11-30. F3 cerrada y aceptada el 2026-11-30; F4.1 offline aceptada; F4.2A Explorer 0.2.1 validada; F4.2B.1 Explorer 0.3.0 aceptada para el modelo ensayado; F4.2B.2 simulador 0.1.0 aceptada; F4.2B.3 Explorer 0.4.0 aceptada; F4.2C.2 protocolo offline aceptado; F4.2 cerrada y aceptada; F4.3A contratos offline en validación. MCP Explorer v0.1.1 estable y frontend DEMO v0.1.0.
+Estado: F3.8 — evaluación experimental realizada; F3.9.1 — consolidación documental completada y validada por el responsable el 2026-11-30. F3 cerrada y aceptada el 2026-11-30; F4.1 offline aceptada; F4.2A Explorer 0.2.1 validada; F4.2B.1 Explorer 0.3.0 aceptada para el modelo ensayado; F4.2B.2 simulador 0.1.0 aceptada; F4.2B.3 Explorer 0.4.0 aceptada; F4.2C.2 protocolo offline aceptado; F4.2 cerrada y aceptada; F4.3A contratos offline validados; F4.3B referencias contextuales en validación. MCP Explorer v0.1.1 estable y frontend DEMO v0.1.0.
 
 ## Documentación
 
@@ -54,4 +54,6 @@ F0 y F1 aprobadas y preparación mínima del VPS validada según el responsable.
 
 [Cierre F4.2](docs/experiments/F4_2_RELEASE_VALIDATION.md). Aceptado el 2026-12-15 con limitaciones documentadas y ledger bloqueado.
 
-[F4.3A — contratos offline](docs/experiments/F4_3A_CONTRACTS.md). 314/314 pruebas offline; seis esquemas y recepción de propuestas, pendiente VPS. Sin ejecución de herramientas, red ni presupuesto.
+[F4.3A — contratos offline](docs/experiments/F4_3A_CONTRACTS.md). 314/314 offline/VPS, demo y ledger intacto; seis esquemas y recepción de propuestas validados. Sin ejecución de herramientas, red ni presupuesto.
+
+[F4.3B — contexto y filtros offline](docs/experiments/F4_3B_CONTEXT.md). 347/347 pruebas offline, pertenencia de referencias y pares FK:Id desde el mismo objeto; sin despacho. Pendiente VPS.

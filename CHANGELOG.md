@@ -1,5 +1,9 @@
 # Historial
 
+## Agent Context 0.1.0 — F4.3B
+- A validada: 314/314 pruebas VPS, demo y ledger intacto. Contexto serial, referencias locales, scope revisado, pertenencia y cobertura, plan de filtros desde FK_Variable e Id del mismo objeto; admisión de evidencia ficticia y referencias de cálculo.
+- 33 pruebas nuevas, 347/347 offline; pendiente VPS. Sin despacho, red, presupuesto ni renderizado de respuesta. [Guía](docs/experiments/F4_3B_CONTEXT.md).
+
 ## Agent Contracts 0.1.0 — F4.3A
 - F4.2 cerrada y aceptada por responsable el 2026-12-15: 272/272 VPS, conciliación confirmada con limitaciones y presupuesto detenido.
 - Seis esquemas estrictos, validación JSON acotada y recepción de propuestas estructuradas o función de propuesta única, sin ejecución. 42 pruebas nuevas, 314/314 offline. Pendiente VPS, referencias contextuales y herramientas ficticias; sin red ni ledger real.

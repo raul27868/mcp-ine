@@ -32,4 +32,4 @@ frontend/, backend/{agent,mcp_client,llm,security,analytics,storage}/, deploymen
 
 ## Diseño detallado F3.9.3 (aprobado, no implementado)
 
-[Agente controlado](experiments/F3_ORCHESTRATOR_DESIGN.md), [máquina de estados](experiments/F3_STATE_MACHINE.md), [contratos](experiments/F3_LLM_CONTRACTS.md), [contexto](experiments/F3_CONTEXT_STRATEGY.md) y [plan F4](experiments/F4_IMPLEMENTATION_PLAN.md). Mantener los controles de seguridad vigentes. F4.2 aceptada con limitaciones. F4.3A implementa contratos y recepción de propuestas offline; resolución de referencias y ejecución de herramientas pendientes.
+[Agente controlado](experiments/F3_ORCHESTRATOR_DESIGN.md), [máquina de estados](experiments/F3_STATE_MACHINE.md), [contratos](experiments/F3_LLM_CONTRACTS.md), [contexto](experiments/F3_CONTEXT_STRATEGY.md) y [plan F4](experiments/F4_IMPLEMENTATION_PLAN.md). Mantener los controles de seguridad vigentes. F4.2 aceptada con limitaciones. F4.3A valida contratos y recepción de propuestas offline; F4.3B implementa contexto por consulta y resolución de referencias en fixtures, sin despacho MCP; ejecución, validación estadística y aislamiento concurrente pendientes.
