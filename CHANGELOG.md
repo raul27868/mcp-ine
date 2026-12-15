@@ -1,5 +1,9 @@
 # Historial
 
+## First Live Probe 0.1.0 — F4.2C.3
+- Responsable valida C.2: 235/235 VPS, simulación y ledger real intacto, autoriza una llamada real y acepta riesgo residual. CLI privada interactiva, comprobación fresca, TLS, marcador y journal privado durables, presupuesto single-use; máximo 3 GET generación ante 404, ningún reintento POST.
+- 24 pruebas nuevas, 259/259 offline; primera ejecución VPS y conciliación real aún pendientes. Sin LIVE público. [Guía](docs/experiments/F4_2C_3_FIRST_REAL_CALL.md).
+
 ## First Call Protocol 0.1.0 — F4.2C.2
 - C.1: 193/193 VPS comunicadas; avance offline autorizado. Protocolo fijo con conexión inyectada, conciliación por ID/coste, reserva single-use y guard de despacho; simulación sin red ni ledger real.
 - 42 pruebas nuevas, 235/235 ejecutadas offline. Sin inferencia, sin autorización de gasto; quedan validación VPS y condiciones C.3. [Guía](docs/experiments/F4_2C_2_FIRST_CALL_PROTOCOL.md).

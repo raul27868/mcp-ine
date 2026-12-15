@@ -36,8 +36,8 @@ class Budget:
             db.execute("INSERT OR IGNORE INTO control VALUES (1,0)")
 
     @contextmanager
-    def transaction(self):
-        db = sqlite3.connect(self.path, timeout=5)
+    def transaction(self, *, timeout=5):
+        db = sqlite3.connect(self.path, timeout=timeout)
         try:
             db.execute("BEGIN IMMEDIATE")
             yield db
@@ -67,11 +67,13 @@ class Budget:
             raise BudgetDenied("Not authorized")
         return maximum, amount(provider_remaining, allow_zero=True)
 
-    def preview(self, maximum, *, authorized=False, provider_remaining=None):
+    def preview(self, maximum, *, authorized=False, provider_remaining=None, single_use=False):
         maximum, remaining = self._authorize(maximum, authorized, provider_remaining)
         with self.transaction() as db:
             day = datetime.now(timezone.utc).date().isoformat()
             available = self._check(db, maximum, remaining, day)
+            if single_use and db.execute("SELECT 1 FROM calls LIMIT 1").fetchone():
+                raise BudgetDenied("Single-use ledger already used")
             return {"maximum_nano_usd": maximum, "available_nano_usd": available,
                     "would_allow": True, "reserved": False}
 
@@ -88,7 +90,8 @@ class Budget:
 
     def stop(self):
         """Persistent manual stop. Does not cancel or discard outstanding calls."""
-        with self.transaction() as db:
+        # A first-call POST holds the dispatch lock for at most its intended 15 s deadline.
+        with self.transaction(timeout=25) as db:
             db.execute("UPDATE control SET stopped=1 WHERE id=1")
 
     def check_dispatch(self, identifier):

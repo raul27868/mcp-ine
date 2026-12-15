@@ -68,6 +68,11 @@ def generation_id(value):
         raise ProviderError("Invalid generation ID")
     return value
 
+class ProbeHTTPError(ProviderError):
+    def __init__(self, status):
+        super().__init__("Unexpected HTTP status")
+        self.status = status
+
 class ProbeProtocol:
     """HTTP framing with an injected connection factory; C.2 has no live factory."""
     def __init__(self, connection_factory, key):
@@ -89,7 +94,7 @@ class ProbeProtocol:
             conn.request(method, path, body=body, headers=headers)
             with conn.getresponse() as response:
                 if response.status != 200:
-                    raise ProviderError("Unexpected HTTP status")
+                    raise ProbeHTTPError(response.status)
                 if response.getheader("Content-Encoding", "identity").lower() != "identity":
                     raise ProviderError("Unexpected encoding")
                 if response.getheader("Content-Type", "").split(";")[0].strip().lower() != "application/json":
