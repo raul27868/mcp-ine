@@ -259,6 +259,20 @@ class QueryContext:
         return {"stage":stage,"next_stage":next_stage,"proposal_validated":True,
                 "references_checked":stage != "interpret","mcp_dispatch_allowed":False}
 
+    def accepted_proposal(self, stage):
+        """Python-only copy of an already accepted proposal."""
+        if type(stage) is not str or stage not in self._proposals:
+            raise ContextError("proposal_unavailable")
+        return deepcopy(self._proposals[stage])
+
+    def selected_sources(self, kind):
+        """Python-only projection of selected IDs from the local registry."""
+        if type(kind) is not str or kind not in self._selected:
+            raise ContextError("selection_unavailable")
+        return [{"ref":x.ref,"parent_ref":x.parent_ref,"source_id":x.source_id,
+                 "trace_ref":x.trace_ref} for x in
+                (self._records[r] for r in self._selected[kind])]
+
     def filter_plan(self):
         if self._stage not in ("filter_plan","load_calculations","respond","response_proposal") or self._plan is None:
             raise ContextError("filter_plan_unavailable")

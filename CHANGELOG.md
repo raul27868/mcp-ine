@@ -1,5 +1,9 @@
 # Historial
 
+## Agent Offline Flow 0.1.0 — F4.3C
+- B validada: 347/347 VPS, demo y ledger intacto. Flujo serial con LLM/MCP ficticios, contratos y contexto, diagnóstico, validación estricta de observación sintética y respuesta desde evidencia, abstenciones y guardas de límites/cierre.
+- 23 pruebas nuevas: 370/370 offline y 32/32 escenarios esperados. Sin llamadas reales ni ledger; pendiente validación VPS y cierre F4.3. [Guía](docs/experiments/F4_3C_OFFLINE_FLOW.md).
+
 ## Agent Context 0.1.0 — F4.3B
 - A validada: 314/314 pruebas VPS, demo y ledger intacto. Contexto serial, referencias locales, scope revisado, pertenencia y cobertura, plan de filtros desde FK_Variable e Id del mismo objeto; admisión de evidencia ficticia y referencias de cálculo.
 - 33 pruebas nuevas, 347/347 offline; pendiente VPS. Sin despacho, red, presupuesto ni renderizado de respuesta. [Guía](docs/experiments/F4_3B_CONTEXT.md).
