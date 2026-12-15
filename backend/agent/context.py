@@ -13,7 +13,7 @@ import unicodedata
 
 from backend.agent.contracts import ContractError, receive
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 MAX_CANDIDATES = 500
 _PREFIX = {"operations":"op", "tables":"table", "groups":"group", "values":"value",
            "evidence":"evidence", "calculations":"calc"}
@@ -264,6 +264,24 @@ class QueryContext:
         if type(stage) is not str or stage not in self._proposals:
             raise ContextError("proposal_unavailable")
         return deepcopy(self._proposals[stage])
+
+    def proposal_view(self):
+        """Bounded-by-caller, data-only view for this scope; never raw IDs or traces."""
+        stage = self.scope().stage
+        kinds = ("evidence", "calculations") if stage == "respond" else (stage,)
+        def view(item):
+            value = {"ref": item.ref, "kind": item.kind, "parent_ref": item.parent_ref,
+                     "label": item.label}
+            if item.kind == "calculations":
+                value["evidence_refs"] = list(item.operands)
+            return value
+        selected = [view(self._records[ref]) for refs in self._selected.values() for ref in refs]
+        candidates = [view(x) for x in self._records.values() if x.kind in kinds]
+        intent = self._proposals.get("interpret")
+        interpretation = None if intent is None else {k: deepcopy(intent[k]) for k in
+            ("indicator", "territory", "period", "dimensions")}
+        return {"stage": stage, "selected": selected, "candidates": candidates,
+                "interpretation": interpretation}
 
     def selected_sources(self, kind):
         """Python-only projection of selected IDs from the local registry."""

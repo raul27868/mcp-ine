@@ -154,3 +154,7 @@ Véase [plan F4.4](../docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). Desde la ra
 ## F4.4B — Consulta real MCP fija
 
 [Guía](../docs/experiments/F4_4B_MCP_POPULATION.md). Ejecutar desde raíz `/opt/mcp-ine/ine-mcp/.venv/bin/python -m experiments.agent_mcp_population --execute` solo para el ensayo de lectura autorizado; no invoca LLM, no modifica presupuesto. 392 pruebas offline; VPS pendiente.
+
+## F4.4C.1 — Adaptador LLM offline
+
+[Guía](../docs/experiments/F4_4C_1_LLM_ADAPTER.md). Ejecutar `python3 -m experiments.agent_llm_adapter --demo` desde raíz, 12 propuestas válidas y 8 rechazos; 414 pruebas offline. Sin red, LLM real, MCP ni ledger.

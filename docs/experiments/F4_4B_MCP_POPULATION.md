@@ -28,3 +28,5 @@ python3 -m backend.security.cli status
 392/392 pruebas offline ejecutadas (14 nuevas). El segundo comando ejecuta realmente hasta cinco consultas MCP de lectura al INE, explícitamente mediante --execute. No invoca LLM. Esperamos status=answered, schema_pins_matched=true, mcp_call_attempts=5, 5 SUCCESS, context_closed/session_closed=true, fuente y filtros comprobados, snapshot privado /opt/mcp-ine/private/f4-4b/session-*.json. Estado real del ledger debe seguir 960/0/stopped=true. Si se abstiene, conservar evidencia, no forzar ni reintentar sin diagnosticar.
 
 Aprobación de B pendiente de resultado VPS y revisión. C no iniciada, D y LIVE no autorizados.
+
+Actualización: responsable comunica 392/392 VPS, cinco SUCCESS, dato definitivo 7.113.886 Personas, schema_pins_matched=true, context_closed/session_closed=true, ledger 960/0/detenido. Acepta cierre B y autoriza C offline. Véase [C.1](F4_4C_1_LLM_ADAPTER.md). Las limitaciones anteriores se mantienen.

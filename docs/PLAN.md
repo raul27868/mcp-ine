@@ -90,3 +90,5 @@ F4.3B validada (347/347 VPS, tres filtros/tres rechazos y ledger intacto). Respo
 F4.3 cerrada y aceptada el 2026-12-15: 370/370 VPS, demo 32/32, evidencia ficticia y ledger intacto. [Cierre](experiments/F4_3_RELEASE_VALIDATION.md). F4.4A preparada: inventario de metadatos sin tools/call ni LLM; 378/378 offline, pendiente VPS. [Plan F4.4](experiments/F4_4_IMPLEMENTATION_PLAN.md). B/C/D pendientes y separadas por aceptación; presupuesto detenido.
 
 F4.4A validada (378/378 VPS, inventario completo, esquemas revisados, ledger intacto). F4.4B prepara un recorrido fijo real MCP, cinco llamadas máximo, propuestas Python, sin LLM ni presupuesto. 392/392 offline, reproducción histórica exacta; pendiente ejecutar VPS. [Guía](experiments/F4_4B_MCP_POPULATION.md). C/D pendientes.
+
+F4.4B cerrada y aceptada por responsable: 392/392 VPS, cinco SUCCESS MCP y 7.113.886 Personas definitivas, ledger 960/0/detenido. Autoriza F4.4C offline. C.1 adaptador de propuestas 0.1.0, 414/414 offline, dos formatos, sin transporte ni ledger; pendiente VPS. [Guía](experiments/F4_4C_1_LLM_ADAPTER.md). C.2/C.3/D pendientes; no reactivar presupuesto.

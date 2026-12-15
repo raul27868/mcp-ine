@@ -1,5 +1,9 @@
 # Historial
 
+## Agent LLM Adapter 0.1.0 — F4.4C.1
+- B cerrada: 392/392 VPS, cinco SUCCESS, población Madrid y cierre, ledger 960/0/detenido. Adaptador de propuestas offline, vistas de contexto 0.1.1, cuerpo JSON sin transporte, salida estructurada o función de propuesta única, pertenencia, identidad declarada, consumo único, límites.
+- 22 nuevas pruebas, 414/414 offline; demo 12 válidas/8 rechazadas. Pendiente VPS. Sin LLM real ni MCP ni ledger; no verifica factura ni ruta exacta. [Guía](docs/experiments/F4_4C_1_LLM_ADAPTER.md).
+
 ## Agent MCP Population 0.1.0 — F4.4B
 - A validada: 378/378 VPS, inventario y hashes de cinco herramientas revisados. Consulta fija de población Comunidad de Madrid 2025-01-01, esquema pin, propuestas Python, IDs descubiertos, filtros trazables y evidencia específica; máximo cinco herramientas, sin LLM ni ledger.
 - 14 nuevas pruebas, 392/392 offline; reproducción exacta histórica sin red. Sin LIVE, pendiente prueba VPS y aceptación B. [Guía](docs/experiments/F4_4B_MCP_POPULATION.md).
