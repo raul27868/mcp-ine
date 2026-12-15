@@ -2,7 +2,7 @@
 
 Proyecto experimental independiente (no oficial del INE) para aprender a construir un asistente estadístico con MCP y LLM, evidencias verificables y seguridad desde el diseño.
 
-Estado: F3.8 — evaluación experimental realizada; F3.9.1 — consolidación documental completada y validada por el responsable el 2026-11-30. F3 cerrada y aceptada el 2026-11-30; F4.1 offline aceptada; F4.2A Explorer 0.2.1 validada; F4.2B.1 Explorer 0.3.0 aceptada para el modelo ensayado; F4.2B.2 simulador 0.1.0 aceptada; F4.2B.3 Explorer 0.4.0 aceptada; F4.2C.2 protocolo offline aceptado; F4.2C.3 primera inferencia ejecutada, recuperación contable pendiente. MCP Explorer v0.1.1 estable y frontend DEMO v0.1.0.
+Estado: F3.8 — evaluación experimental realizada; F3.9.1 — consolidación documental completada y validada por el responsable el 2026-11-30. F3 cerrada y aceptada el 2026-11-30; F4.1 offline aceptada; F4.2A Explorer 0.2.1 validada; F4.2B.1 Explorer 0.3.0 aceptada para el modelo ensayado; F4.2B.2 simulador 0.1.0 aceptada; F4.2B.3 Explorer 0.4.0 aceptada; F4.2C.2 protocolo offline aceptado; F4.2 cerrada y aceptada; F4.3A contratos offline en validación. MCP Explorer v0.1.1 estable y frontend DEMO v0.1.0.
 
 ## Documentación
 
@@ -24,7 +24,7 @@ El frontend público en GitHub Pages tendrá un modo DEMO sin costes ni llamadas
 Cloudflare Quick Tunnel permitirá pruebas temporales sin dominio. Instalación inicial con uv, entornos virtuales y systemd, manteniendo la posibilidad de Docker. No se publican secretos ni datos privados de infraestructura. Licencia del código pendiente de revisión de compatibilidad con dependencias; no se presume una licencia abierta hasta elegirla.
 
 ## Estado
-F0 y F1 aprobadas y preparación mínima del VPS validada según el responsable. F3.8 se realizó con MCP Explorer v0.1.0 por stdio y sin LLM. En `f3-mcp-explorer`, F3.9.1 analiza 17 exportaciones privadas: 32 llamadas únicas y ocho experimentos con evidencia histórica, incluida una discrepancia acotada en EXP-007. No se han repetido consultas ni accedido al VPS durante la consolidación. F3.9.2A está completada y aceptada por el responsable (35/35 pruebas offline, 16/16 manuales en VPS); F3.9.2B completada y aceptada por el responsable el 2026-11-30 (46/46 pruebas offline y 8/8 comprobaciones visuales VPS); F3.9.2C completada y aceptada por el responsable el 2026-11-30 (65/65 pruebas offline, 8/8 comprobaciones visuales VPS, EXP-009); F3.9.3 (preparación de F4) completada y aprobada documentalmente el 2026-11-30 (5/5 bloques); OpenRouter no está integrado. [Guía del frontend F1](docs/F1_VALIDATION.md). No hay backend operativo ni consumo de servicios de pago según el responsable.
+F0 y F1 aprobadas y preparación mínima del VPS validada según el responsable. F3.8 se realizó con MCP Explorer v0.1.0 por stdio y sin LLM. En `f3-mcp-explorer`, F3.9.1 analiza 17 exportaciones privadas: 32 llamadas únicas y ocho experimentos con evidencia histórica, incluida una discrepancia acotada en EXP-007. No se han repetido consultas ni accedido al VPS durante la consolidación. F3.9.2A está completada y aceptada por el responsable (35/35 pruebas offline, 16/16 manuales en VPS); F3.9.2B completada y aceptada por el responsable el 2026-11-30 (46/46 pruebas offline y 8/8 comprobaciones visuales VPS); F3.9.2C completada y aceptada por el responsable el 2026-11-30 (65/65 pruebas offline, 8/8 comprobaciones visuales VPS, EXP-009); F3.9.3 (preparación de F4) completada y aprobada documentalmente el 2026-11-30 (5/5 bloques); OpenRouter cuenta con una primera inferencia privada conciliada; el agente sigue sin integrar. [Guía del frontend F1](docs/F1_VALIDATION.md). No hay backend público operativo; consumo experimental privado de F4.2 conciliado y presupuesto detenido.
 
 [Registro de aceptación F3.9.2B](docs/experiments/F3_9_2B_VALIDATION.md).
 
@@ -50,4 +50,8 @@ F0 y F1 aprobadas y preparación mínima del VPS validada según el responsable.
 
 [F4.2C.3 — primera llamada privada](docs/experiments/F4_2C_3_FIRST_REAL_CALL.md). Autorizada con riesgo residual por el responsable; 259/259 offline/VPS, primera inferencia ejecutada y coste corroborado posteriormente; reserva retenida. Sin LIVE público.
 
-[Recuperación contable C.3](docs/experiments/F4_2C_3_RECONCILIATION.md). 272/272 offline, conciliación VPS pendiente; no se reanuda el presupuesto.
+[Recuperación contable C.3](docs/experiments/F4_2C_3_RECONCILIATION.md). 272/272 offline/VPS, conciliación completada; no se reanuda el presupuesto.
+
+[Cierre F4.2](docs/experiments/F4_2_RELEASE_VALIDATION.md). Aceptado el 2026-12-15 con limitaciones documentadas y ledger bloqueado.
+
+[F4.3A — contratos offline](docs/experiments/F4_3A_CONTRACTS.md). 314/314 pruebas offline; seis esquemas y recepción de propuestas, pendiente VPS. Sin ejecución de herramientas, red ni presupuesto.

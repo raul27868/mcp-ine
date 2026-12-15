@@ -2,7 +2,7 @@
 
 ## Estado experimental y arquitectura prevista
 
-El diagrama siguiente representa la arquitectura futura; FastAPI y OpenRouter todavía no están implementados. En F3.8 el responsable evaluó el trayecto consola MCP Explorer v0.1.0 → subproceso MCP oficial por stdio → API INE, sin LLM. F3.9.1 consolidó las exportaciones históricas offline y quedó completada y validada por el responsable el 2026-11-30, sin nuevas conexiones al VPS ni cambios funcionales. F3 cerrada y aceptada con limitaciones el 2026-11-30; F4.1 offline aceptada el 2026-12-12.
+El diagrama siguiente representa la arquitectura futura; FastAPI y agente integrado todavía no están implementados; F4.2 validó una primera llamada privada de OpenRouter con conciliación y presupuesto detenido. En F3.8 el responsable evaluó el trayecto consola MCP Explorer v0.1.0 → subproceso MCP oficial por stdio → API INE, sin LLM. F3.9.1 consolidó las exportaciones históricas offline y quedó completada y validada por el responsable el 2026-11-30, sin nuevas conexiones al VPS ni cambios funcionales. F3 cerrada y aceptada con limitaciones el 2026-11-30; F4.1 offline aceptada el 2026-12-12.
 
 La [evaluación](experiments/F3_MCP_EVALUATION.md) distingue errores MCP de errores funcionales internos, sesiones, periodos y cobertura parcial. El [diseño de requisitos futuros](experiments/F3_BACKEND_REQUIREMENTS.md) propone que el LLM interprete preguntas y seleccione candidatas, mientras Python impone secuencia, propiedad de contexto, validación de IDs, filtros del mismo objeto FK_Variable/Id, normalización, cálculos y fuentes. La especificación documental está aceptada en F3.9.1; su implementación y validación funcional siguen pendientes en sus fases correspondientes; no sustituyen los controles de seguridad existentes.
 
@@ -32,4 +32,4 @@ frontend/, backend/{agent,mcp_client,llm,security,analytics,storage}/, deploymen
 
 ## Diseño detallado F3.9.3 (aprobado, no implementado)
 
-[Agente controlado](experiments/F3_ORCHESTRATOR_DESIGN.md), [máquina de estados](experiments/F3_STATE_MACHINE.md), [contratos](experiments/F3_LLM_CONTRACTS.md), [contexto](experiments/F3_CONTEXT_STRATEGY.md) y [plan F4](experiments/F4_IMPLEMENTATION_PLAN.md). Mantener los controles de seguridad vigentes. F4.1 aceptada offline; inferencia pendiente.
+[Agente controlado](experiments/F3_ORCHESTRATOR_DESIGN.md), [máquina de estados](experiments/F3_STATE_MACHINE.md), [contratos](experiments/F3_LLM_CONTRACTS.md), [contexto](experiments/F3_CONTEXT_STRATEGY.md) y [plan F4](experiments/F4_IMPLEMENTATION_PLAN.md). Mantener los controles de seguridad vigentes. F4.2 aceptada con limitaciones. F4.3A implementa contratos y recepción de propuestas offline; resolución de referencias y ejecución de herramientas pendientes.

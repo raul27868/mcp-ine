@@ -1,5 +1,9 @@
 # Historial
 
+## Agent Contracts 0.1.0 — F4.3A
+- F4.2 cerrada y aceptada por responsable el 2026-12-15: 272/272 VPS, conciliación confirmada con limitaciones y presupuesto detenido.
+- Seis esquemas estrictos, validación JSON acotada y recepción de propuestas estructuradas o función de propuesta única, sin ejecución. 42 pruebas nuevas, 314/314 offline. Pendiente VPS, referencias contextuales y herramientas ficticias; sin red ni ledger real.
+
 ## First Call Recovery 0.1.0 — F4.2C.3
 - Primera inferencia y 259/259 pruebas VPS comunicadas; GET de generación 404 inicial, coste corroborado posteriormente. CLI de recuperación específica: GET y conciliación con evidencia privada separada; stop permanece activo, nunca POST.
 - 13 pruebas nuevas, 272/272 offline; conciliación VPS pendiente. [Guía](docs/experiments/F4_2C_3_RECONCILIATION.md).
