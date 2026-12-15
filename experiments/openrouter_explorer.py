@@ -1,4 +1,4 @@
-"""Read-only OpenRouter Explorer. Run from repository root as a module."""
+"""OpenRouter Explorer: read-only metadata or explicit offline simulation."""
 import argparse
 import asyncio
 import json
@@ -11,8 +11,9 @@ from backend.llm.openrouter import get_json, key_summary, models_summary, Provid
 from experiments.openrouter_catalog import estimate, view_rows, export_catalog
 from backend.llm.openrouter_endpoints import endpoint_summary
 from experiments.terminal_editor import CommandHistory, TerminalEditor, MAX_LINE
+from experiments import openrouter_session
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 DEFAULT_KEY = "/opt/mcp-ine/private/openrouter.key"
 COMMANDS = ("info","balance","models","refresh","search","candidates","model","select",
             "next","prev","page","sort","filter","compare","estimate","export",
@@ -29,6 +30,7 @@ estimate uses selected model (if any), and sets token assumptions for cost sorti
 Export: all accepted catalog rows, private directory, no key/account information.
 Free = advertised zero input/output prices, not guaranteed free.
 Read-only: no ask, no inference, no budget reservations.
+Use --simulate for offline ask, dry-run, stats and save (no key or network).
 Catalog prices are indicative, not a quote or spending authorization."""
 
 def emit(value):
@@ -254,28 +256,48 @@ def main():
     parser.add_argument("--key-file",default=DEFAULT_KEY,type=Path)
     parser.add_argument("--export-dir",type=Path)
     parser.add_argument("--basic-input",action="store_true")
+    parser.add_argument("--simulate", action="store_true", help="Offline simulation; never reads a key or accesses the network")
     args = parser.parse_args()
-    try:
-        explorer = Explorer(read_key(args.key_file),args.export_dir or args.key_file.parent)
-    except (OSError,ValueError):
-        print("ERROR: private key cannot be read")
-        return 1
-    print("OpenRouter Explorer "+VERSION+" | READ ONLY")
-    print(HELP)
-    interactive=sys.stdin.isatty() and sys.stdout.isatty() and not args.basic_input
-    editor=TerminalEditor(CommandHistory(),lambda:[m["id"] for m in explorer.catalog or []],complete=complete) if interactive else None
-    while True:
+    if args.simulate:
         try:
-            line=asyncio.run(editor.read("openrouter> ")) if interactive else input("openrouter> ")
-            if not explorer.command(line):
+            explorer = openrouter_session.SimulationConsole(
+                args.export_dir or Path(DEFAULT_KEY).parent, VERSION)
+        except (OSError,ValueError):
+            print("ERROR: simulation cannot be initialized")
+            return 1
+        help_text = openrouter_session.HELP
+        prompt, mode, completion = "mock> ", "OFFLINE SIMULATION", openrouter_session.complete
+        models = lambda: []
+    else:
+        try:
+            explorer = Explorer(read_key(args.key_file),args.export_dir or args.key_file.parent)
+        except (OSError,ValueError):
+            print("ERROR: private key cannot be read")
+            return 1
+        help_text = HELP
+        prompt, mode, completion = "openrouter> ", "READ ONLY", complete
+        models = lambda:[m["id"] for m in explorer.catalog or []]
+    try:
+        print("OpenRouter Explorer "+VERSION+" | "+mode)
+        print(help_text)
+        interactive=sys.stdin.isatty() and sys.stdout.isatty() and not args.basic_input
+        history = openrouter_session.SimulationHistory() if args.simulate else CommandHistory()
+        editor=TerminalEditor(history,models,complete=completion) if interactive else None
+        while True:
+            try:
+                line=asyncio.run(editor.read(prompt)) if interactive else input(prompt)
+                if not explorer.command(line):
+                    break
+            except (EOFError,KeyboardInterrupt):
+                print()
                 break
-        except (EOFError,KeyboardInterrupt):
-            print()
-            break
-        except ProviderError as exc:
-            print("ERROR: "+str(exc))
-        except (ValueError,OSError):
-            print("ERROR: invalid arguments or private export unavailable")
+            except ProviderError as exc:
+                print("ERROR: "+str(exc))
+            except (ValueError,OSError):
+                print("ERROR: invalid arguments or private export unavailable")
+    finally:
+        if args.simulate:
+            explorer.close()
     return 0
 
 if __name__=="__main__":

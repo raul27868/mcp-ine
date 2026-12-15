@@ -1,5 +1,10 @@
 # Historial
 
+## OpenRouter Explorer 0.4.0 — F4.2B.3 consola offline
+- Aceptación B.2: 159 pruebas VPS y 15/15 escenarios idénticos.
+- Modo --simulate excluyente del modo GET: ask, scenario, dry-run, stats y save; reservas y parada acumuladas por sesión, sin texto de preguntas en registros/historial.
+- 179/179 pruebas offline (159 previas + 20 nuevas); resultados B.2 conservados; validación VPS pendiente. Sin inferencias reales.
+
 ## OpenRouter Simulator 0.1.0 — F4.2B.2 offline
 - Aceptación B.1 para el modelo ensayado, 15/15 rutas y estimaciones verificadas.
 - 15 escenarios de reserva, conciliación, error con cargo conocido/desconocido, agotamiento, exceso y parada. SQLite temporal aislado, sin clave ni HTTP, Explorer 0.3.0 intacto.

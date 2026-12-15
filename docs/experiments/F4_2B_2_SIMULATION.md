@@ -48,3 +48,5 @@ python3 -m experiments.openrouter_simulator all > /opt/mcp-ine/private/f4-2b2-re
 ```
 
 Validación local del agente: 143/143 previas; 159/159 tras añadir 16 pruebas. Los 15 escenarios se ejecutaron offline. Se probaron redondeo, cargos desconocidos, exceso, parada antes del despacho, persistencia, aislamiento y limpieza temporal, y ausencia de acceso a socket y lectura de clave. Pendiente ejecución por responsable en VPS y aceptación explícita. F4.2B.3, integración de comandos de inferencia y F4.2C real no iniciadas. Antes de inferencia real deben resolverse saldo de cuenta, cotización completa, límites de ruta y uso, y reconciliación de cargos reales, además de aprobación expresa para gasto.
+
+Aceptación 2026-12-15: el responsable confirma 159 pruebas OK en 1,431 s y autoriza B.3. La evidencia privada contiene 15/15 escenarios con igualdad exacta frente a la reproducción offline. Se conserva el comportamiento independiente de B.2; B.3 incorpora otra consola con sesión acumulada y no inicia F4.2C.

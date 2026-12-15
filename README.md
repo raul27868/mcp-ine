@@ -2,7 +2,7 @@
 
 Proyecto experimental independiente (no oficial del INE) para aprender a construir un asistente estadístico con MCP y LLM, evidencias verificables y seguridad desde el diseño.
 
-Estado: F3.8 — evaluación experimental realizada; F3.9.1 — consolidación documental completada y validada por el responsable el 2026-11-30. F3 cerrada y aceptada el 2026-11-30; F4.1 offline aceptada; F4.2A Explorer 0.2.1 validada; F4.2B.1 Explorer 0.3.0 aceptada para el modelo ensayado; F4.2B.2 simulador 0.1.0 pendiente de aceptación. MCP Explorer v0.1.1 estable y frontend DEMO v0.1.0.
+Estado: F3.8 — evaluación experimental realizada; F3.9.1 — consolidación documental completada y validada por el responsable el 2026-11-30. F3 cerrada y aceptada el 2026-11-30; F4.1 offline aceptada; F4.2A Explorer 0.2.1 validada; F4.2B.1 Explorer 0.3.0 aceptada para el modelo ensayado; F4.2B.2 simulador 0.1.0 aceptada; F4.2B.3 Explorer 0.4.0 pendiente de aceptación. MCP Explorer v0.1.1 estable y frontend DEMO v0.1.0.
 
 ## Documentación
 
@@ -40,4 +40,6 @@ F0 y F1 aprobadas y preparación mínima del VPS validada según el responsable.
 
 [F4.2B.1 — proveedores y precios](docs/experiments/F4_2B_1_PROVIDER_METADATA.md). 143 pruebas offline OK; evidencia de consultas GET aceptada para un modelo, sin inferencia.
 
-[F4.2B.2 — simulador de inferencias](docs/experiments/F4_2B_2_SIMULATION.md). 159 pruebas offline OK; sin claves, red ni ledger real. Validación VPS pendiente.
+[F4.2B.2 — simulador de inferencias](docs/experiments/F4_2B_2_SIMULATION.md). 159 pruebas offline/VPS OK y 15/15 escenarios coincidentes; sin claves, red ni ledger real.
+
+[F4.2B.3 — consola simulada](docs/experiments/F4_2B_3_SIMULATION_CONSOLE.md). 179 pruebas offline OK; modo explícito --simulate sin clave ni red. Validación VPS pendiente.
