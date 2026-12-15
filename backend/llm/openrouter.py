@@ -5,6 +5,7 @@ import re
 import ssl
 from decimal import Decimal
 from time import monotonic
+from urllib.parse import quote
 from backend.security.pricing import dollars
 from backend.security.budget import BudgetDenied
 
@@ -28,15 +29,24 @@ def _unique_pairs(pairs):
         result[k] = v
     return result
 
-def get_json(resource, key):
-    if resource not in PATHS:
+# Two bounded path segments only; no URLs, query strings, dot segments or aliases.
+ENDPOINT_MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}/[A-Za-z0-9][A-Za-z0-9._:+@-]{0,255}")
+
+def get_json(resource, key, *, model_id=None):
+    if resource == "endpoints":
+        if not isinstance(model_id, str) or not ENDPOINT_MODEL_ID.fullmatch(model_id):
+            raise ProviderError("Invalid endpoint model ID")
+        path = "/api/v1/models/" + quote(model_id, safe="/:") + "/endpoints"
+    elif resource in PATHS and model_id is None:
+        path = PATHS[resource]
+    else:
         raise ProviderError("Resource not permitted")
     if not isinstance(key, str) or not key or len(key)>4096 or any(not 33<=ord(c)<=126 for c in key):
         raise ProviderError("Invalid credential format")
     conn = http.client.HTTPSConnection(HOST, timeout=TIMEOUT, context=ssl.create_default_context())
     deadline = monotonic()+TIMEOUT
     try:
-        conn.request("GET", PATHS[resource], headers={"Authorization": "Bearer "+key,
+        conn.request("GET", path, headers={"Authorization": "Bearer "+key,
                      "Accept":"application/json","Accept-Encoding":"identity"})
         with conn.getresponse() as response:
             if response.status != 200:
@@ -161,3 +171,4 @@ def models_summary(payload, *, diagnostics=None):
     if rows and not result:
         raise ProviderError("No usable catalog entries")
     return result
+

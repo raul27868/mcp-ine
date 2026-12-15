@@ -36,3 +36,5 @@
 
 No se autoriza despliegue remoto ni gasto en F0. Referencias Cloudflare: https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/ y https://developers.cloudflare.com/tunnel/get-started/.
 
+
+- DEC-032 — F4.2B.1: metadatos frescos GET por modelo exacto; catálogo y rutas no son cotización ni garantía de disponibilidad; saldo de cuenta desconocido, dry-run solo diagnóstico sin reserva. Autorizada e implementada, 143 pruebas offline OK, aceptación VPS pendiente. Sin clave administrativa ni POST.

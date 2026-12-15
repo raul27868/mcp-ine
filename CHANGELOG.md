@@ -1,5 +1,9 @@
 # Historial
 
+## OpenRouter Explorer 0.3.0 — F4.2B.1 proveedores
+- GET acotado de endpoints por ID exacto; metadatos por ruta, precios, crédito de clave y dry-run diagnóstico sin reserva. No inferencia, no saldo global verificado.
+- 143/143 pruebas offline (132 previas + 11 nuevas); validación real en VPS pendiente.
+
 ## OpenRouter Explorer 0.2.1 — corrección de arranque
 - TerminalEditor acepta callback opcional complete y conserva comportamiento MCP por defecto. Modo básico no instancia editor. Corrige TypeError comunicado en VPS.
 - Tres pruebas de regresión de constructor y arranque; 132 pruebas esperadas, pendientes de ejecución.

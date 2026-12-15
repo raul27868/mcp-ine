@@ -9,17 +9,21 @@ from pathlib import Path
 from backend.config import read_key
 from backend.llm.openrouter import get_json, key_summary, models_summary, ProviderError, MODEL_ID
 from experiments.openrouter_catalog import estimate, view_rows, export_catalog
+from backend.llm.openrouter_endpoints import endpoint_summary
 from experiments.terminal_editor import CommandHistory, TerminalEditor, MAX_LINE
 
-VERSION = "0.2.1"
+VERSION = "0.3.0"
 DEFAULT_KEY = "/opt/mcp-ine/private/openrouter.key"
 COMMANDS = ("info","balance","models","refresh","search","candidates","model","select",
-            "next","prev","page","sort","filter","compare","estimate","export","help","exit")
+            "next","prev","page","sort","filter","compare","estimate","export",
+            "providers","provider","pricing","credit","dry-run","help","exit")
 HELP = """info | balance | models | refresh | search TEXT | candidates
 model ID | select ID | compare ID1 ID2 ...
 sort cost|context|catalog | filter free|paid|unknown|all
 filter stable|aliases-all | page N | page size N | next | prev
 estimate INPUT OUTPUT [CALLS] | export csv|json | help | exit
+providers [MODEL_ID] | provider TAG | pricing | credit | dry-run
+Provider commands use selected model by default; fresh metadata, no routing or dispatch.
 models resets filters/order; search and candidates combine with current filters.
 estimate uses selected model (if any), and sets token assumptions for cost sorting.
 Export: all accepted catalog rows, private directory, no key/account information.
@@ -39,7 +43,7 @@ def complete(line,cursor,models):
     if not any(c.isspace() for c in line):
         return [c for c in COMMANDS if c.startswith(line)]
     cmd,_,tail=line.partition(" ")
-    if cmd in ("model","select","compare"):
+    if cmd in ("model","select","compare","providers"):
         head,sep,last=tail.rpartition(" ")
         prefix=cmd+" "+(head+sep if sep else "")
         return [prefix+m for m in sorted(models) if MODEL_ID.fullmatch(m) and m.startswith(last)]
@@ -104,6 +108,25 @@ class Explorer:
             raise ValueError("Model not found")
         return row
 
+    def routes(self, identifier=None):
+        identifier = identifier or self.selection
+        if not identifier:
+            raise ValueError("Select a model first")
+        self.find(identifier)
+        return endpoint_summary(get_json("endpoints", self._key, model_id=identifier), identifier)
+
+    def route_prices(self, report):
+        # Only prompt/completion, no implied maximum or zero additional charges.
+        return [{**route, "estimate": estimate(
+                    {"id": report["model_id"], "pricing": route["pricing"],
+                     "context_length": route["context_length"]}, self.i, self.o)}
+                for route in report["endpoints"]]
+
+    def credit(self):
+        return {"fetched_at": datetime.now(timezone.utc).isoformat(),
+                **key_summary(get_json("key", self._key)),
+                "account_credit_verified": False, "spending_authorized": False}
+
     def command(self,line):
         if len(line)>MAX_LINE:
             raise ValueError("Command too long")
@@ -123,6 +146,27 @@ class Explorer:
                   "non_alias_only":self.stable,"candidates_only":self.candidates_only})
         elif cmd == "balance" and not arg:
             emit(key_summary(get_json("key", self._key)))
+        elif cmd=="credit" and not arg:
+            emit(self.credit())
+        elif cmd=="providers":
+            emit(self.routes(arg or None))
+        elif cmd=="provider" and arg:
+            report=self.routes()
+            route=next((r for r in report["endpoints"] if r["tag"]==arg),None)
+            if route is None:
+                raise ValueError("Provider tag not found or ambiguous")
+            emit({**report, "displayed":1, "endpoints":[route]})
+        elif cmd=="pricing" and not arg:
+            report=self.routes()
+            emit({**report,"endpoints":self.route_prices(report)})
+        elif cmd=="dry-run" and not arg:
+            report=self.routes()
+            emit({"mode":"read-only metadata preview","model_id":report["model_id"],
+                  "routes":{**report,"endpoints":self.route_prices(report)},
+                  "credit":self.credit(),"inference_enabled":False,
+                  "spending_authorized":False,"reservation_created":False,
+                  "blocked_reasons":["account_credit_unverified","maximum_cost_unverified",
+                                     "inference_disabled"]})
         elif cmd in ("models","refresh","search","candidates"):
             if (cmd=="search" and not arg) or (cmd!="search" and arg):
                 print("Invalid arguments")
@@ -236,3 +280,4 @@ def main():
 
 if __name__=="__main__":
     raise SystemExit(main())
+

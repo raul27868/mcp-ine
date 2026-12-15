@@ -66,3 +66,5 @@ F4.1 offline aceptada el 2026-12-12 por el responsable (96/96, simulaciones loca
 F4.2A implementada, Explorer 0.1.0 solo lectura, [guía](experiments/F4_2A_OPENROUTER_EXPLORER.md). Pendiente validación offline y VPS. F4.2B/C no iniciadas; saldo global requiere solución de evidencia antes de gasto.
 
 F4.2A ampliación autorizada: 0.1.2 recupera 434 filas en VPS según responsable; 0.2.0 añade análisis local y exportación privada. Validación acumulada pendiente (129 pruebas esperadas y comandos). No iniciar F4.2B/C ni gasto.
+
+F4.2A aceptada funcionalmente por el responsable (Explorer 0.2.1, 132 pruebas comunicadas en VPS y exportación de catálogo); 132/132 reproducidas offline. F4.2B.1 autorizada el 2026-12-15 e implementada en 0.3.0, 143/143 offline. [Validación de rutas](experiments/F4_2B_1_PROVIDER_METADATA.md). Pendiente comprobación en VPS; sin inicio de F4.2B.2 ni inferencia.
