@@ -23,3 +23,5 @@ python3 -m backend.security.cli status
 ```
 
 378/378 offline ejecutadas (8 nuevas). En VPS esperamos 378 pruebas, inventory_ready, 5 herramientas requeridas, tools_call_count=0, real_llm_calls=0, ledger_used=false, session_closed=true, schema_compatibility_verified=false y ledger 960/0/stopped=true. Revisar JSON de metadatos privado antes de compartir; no incluir credenciales, datos de cuenta, rutas privadas innecesarias ni evidencias en Git. No confundir la prueba local con la verificación VPS. El responsable debe comunicar resultado y aportar los esquemas reales para decidir B.
+
+Actualización 2026-12-15: A validada 378/378 VPS e inventario revisado (diez huellas). B preparada: [consulta fija MCP](F4_4B_MCP_POPULATION.md), 392/392 offline y reproducción histórica. Pendiente VPS y aceptación B. No se inicia C ni se reactiva ledger.

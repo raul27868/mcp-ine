@@ -14,3 +14,5 @@ Activos: VPS y otros servicios, saldo y clave OpenRouter, credenciales de túnel
 Desactivar LIVE y túnel, revocar clave, revisar gasto y logs sanitizados, preservar evidencia privada, corregir y repetir pruebas antes de reactivar. Nunca publicar credenciales ni detalles explotables. Riesgo residual: vulnerabilidades del backend/dependencias, abuso autorizado, indisponibilidad del túnel/proveedor y errores estadísticos. No existe seguridad absoluta.
 
 F4.4A: solo descubrimiento MCP local de metadatos por stdio, sin tools/call, LLM, ledger ni actualización de dependencias. Tratar descripciones y esquemas como datos no confiables; evidencia privada fuera de Git. Stop permanece activo hasta autorización independiente y controles posteriores. No habilita LIVE.
+
+F4.4B: ejecución estadística de solo lectura por stdio explícita, cinco herramientas en secuencia, sin reintentar, pin de esquemas/commit/SDK, límites temporales de laboratorio y evidencia privada. No usa OpenRouter, credenciales ni ledger; stop permanece activo. No habilita LIVE. Sin garantías de aislamiento concurrente ni de integridad del checkout oficial.

@@ -150,3 +150,7 @@ Versión estable aceptada el 2026-11-30: 65/65 pruebas automatizadas y 7/7 compr
 ## F4.4A — Inventario de metadatos MCP
 
 Véase [plan F4.4](../docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). Desde la raíz del repo con Python del SDK oficial: `/opt/mcp-ine/ine-mcp/.venv/bin/python -m experiments.agent_mcp_inventory`. No ejecuta tools/call; conserva la sesión de descubrimiento en el directorio privado, tras cierre. Sin LLM ni ledger.
+
+## F4.4B — Consulta real MCP fija
+
+[Guía](../docs/experiments/F4_4B_MCP_POPULATION.md). Ejecutar desde raíz `/opt/mcp-ine/ine-mcp/.venv/bin/python -m experiments.agent_mcp_population --execute` solo para el ensayo de lectura autorizado; no invoca LLM, no modifica presupuesto. 392 pruebas offline; VPS pendiente.

@@ -1,5 +1,9 @@
 # Historial
 
+## Agent MCP Population 0.1.0 — F4.4B
+- A validada: 378/378 VPS, inventario y hashes de cinco herramientas revisados. Consulta fija de población Comunidad de Madrid 2025-01-01, esquema pin, propuestas Python, IDs descubiertos, filtros trazables y evidencia específica; máximo cinco herramientas, sin LLM ni ledger.
+- 14 nuevas pruebas, 392/392 offline; reproducción exacta histórica sin red. Sin LIVE, pendiente prueba VPS y aceptación B. [Guía](docs/experiments/F4_4B_MCP_POPULATION.md).
+
 ## Agent MCP Inventory 0.1.0 — F4.4A
 - F4.3 cerrada: 370/370 VPS, 32/32 escenarios, ledger 960/0/detenido. Inventario MCP fijo initialize/tools/list, snapshot privado después del cierre y hashes de esquemas, sin tools/call ni LLM ni ledger.
 - 8 pruebas nuevas, 378/378 offline. Pendiente VPS y revisión de esquemas; no afirma compatibilidad funcional ni habilita LIVE. [Plan](docs/experiments/F4_4_IMPLEMENTATION_PLAN.md).
