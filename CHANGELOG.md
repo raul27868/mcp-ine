@@ -1,5 +1,9 @@
 # Historial
 
+## First Call Recovery 0.1.0 — F4.2C.3
+- Primera inferencia y 259/259 pruebas VPS comunicadas; GET de generación 404 inicial, coste corroborado posteriormente. CLI de recuperación específica: GET y conciliación con evidencia privada separada; stop permanece activo, nunca POST.
+- 13 pruebas nuevas, 272/272 offline; conciliación VPS pendiente. [Guía](docs/experiments/F4_2C_3_RECONCILIATION.md).
+
 ## First Live Probe 0.1.0 — F4.2C.3
 - Responsable valida C.2: 235/235 VPS, simulación y ledger real intacto, autoriza una llamada real y acepta riesgo residual. CLI privada interactiva, comprobación fresca, TLS, marcador y journal privado durables, presupuesto single-use; máximo 3 GET generación ante 404, ningún reintento POST.
 - 24 pruebas nuevas, 259/259 offline; primera ejecución VPS y conciliación real aún pendientes. Sin LIVE público. [Guía](docs/experiments/F4_2C_3_FIRST_REAL_CALL.md).
