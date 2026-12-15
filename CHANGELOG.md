@@ -1,5 +1,10 @@
 # Historial
 
+## OpenRouter Simulator 0.1.0 — F4.2B.2 offline
+- Aceptación B.1 para el modelo ensayado, 15/15 rutas y estimaciones verificadas.
+- 15 escenarios de reserva, conciliación, error con cargo conocido/desconocido, agotamiento, exceso y parada. SQLite temporal aislado, sin clave ni HTTP, Explorer 0.3.0 intacto.
+- 159/159 pruebas offline (143 previas + 16 nuevas); validación VPS pendiente. Sin inferencia real ni inicio B.3/C.
+
 ## OpenRouter Explorer 0.3.0 — F4.2B.1 proveedores
 - GET acotado de endpoints por ID exacto; metadatos por ruta, precios, crédito de clave y dry-run diagnóstico sin reserva. No inferencia, no saldo global verificado.
 - 143/143 pruebas offline (132 previas + 11 nuevas); validación real en VPS pendiente.

@@ -38,3 +38,5 @@ No se autoriza despliegue remoto ni gasto en F0. Referencias Cloudflare: https:/
 
 
 - DEC-032 — F4.2B.1: metadatos frescos GET por modelo exacto; catálogo y rutas no son cotización ni garantía de disponibilidad; saldo de cuenta desconocido, dry-run solo diagnóstico sin reserva. Autorizada e implementada, 143 pruebas offline OK, aceptación VPS pendiente. Sin clave administrativa ni POST.
+
+- DEC-033 — F4.2B.1 aceptada para el modelo ensayado; B.2 autorizada el 2026-12-15. Simulador independiente con fixtures explícitos, SQLite temporal por escenario, coste conocido conciliado e incertidumbre con reserva retenida y parada. 159/159 pruebas offline; validación VPS pendiente. Sin clave, red, ledger real ni cambio de Explorer. Despacho real no autorizado.

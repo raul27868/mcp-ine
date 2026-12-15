@@ -40,3 +40,5 @@ Documentación oficial: https://openrouter.ai/docs/api/api-reference/endpoints/l
 ## Validación
 
 Replica local de fuentes de la rama: 132 pruebas previas OK; 143 pruebas totales OK tras los cambios (11 adicionales, mocks sin red). El responsable comunicó 132 pruebas en VPS y confirmó arranque de 0.2.1; falta validar 0.3.0 y respuesta real de endpoints. No se ha accedido al VPS ni realizado inferencia. F4.2B.2 queda pendiente de aceptación.
+
+Aceptación 2026-12-15: el responsable confirma avance a B.2 tras revisar la evidencia suministrada. Para el modelo ensayado se observaron 15/15 rutas aceptadas, 14 candidatas, estimaciones correctas 15/15 y bloqueo del dry-run. No se generaliza a otros modelos ni a inferencia real. No se ha recibido confirmación separada de las 143 pruebas en VPS; sí se ejecutaron offline. Saldo global y máximo real desconocidos.
