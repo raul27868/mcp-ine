@@ -2,7 +2,7 @@
 
 Proyecto experimental independiente (no oficial del INE) para aprender a construir un asistente estadístico con MCP y LLM, evidencias verificables y seguridad desde el diseño.
 
-Estado: F3.8 — evaluación experimental realizada; F3.9.1 — consolidación documental completada y validada por el responsable el 2026-11-30. F3 cerrada y aceptada el 2026-11-30; F4.1 offline aceptada; F4.2A Explorer 0.2.1 validada; F4.2B.1 Explorer 0.3.0 aceptada para el modelo ensayado; F4.2B.2 simulador 0.1.0 aceptada; F4.2B.3 Explorer 0.4.0 aceptada; F4.2C.2 protocolo offline aceptado; F4.2 cerrada y aceptada; F4.3A contratos offline validados; F4.3B referencias contextuales validadas; F4.3 cerrada y aceptada; F4.4A inventario validado; F4.4B cerrada y aceptada; F4.4C.1 adaptador LLM offline preparado, pendiente VPS. MCP Explorer v0.1.1 estable y frontend DEMO v0.1.0.
+Estado: F3.8 — evaluación experimental realizada; F3.9.1 — consolidación documental completada y validada por el responsable el 2026-11-30. F3 cerrada y aceptada el 2026-11-30; F4.1 offline aceptada; F4.2A Explorer 0.2.1 validada; F4.2B.1 Explorer 0.3.0 aceptada para el modelo ensayado; F4.2B.2 simulador 0.1.0 aceptada; F4.2B.3 Explorer 0.4.0 aceptada; F4.2C.2 protocolo offline aceptado; F4.2 cerrada y aceptada; F4.3A contratos offline validados; F4.3B referencias contextuales validadas; F4.3 cerrada y aceptada; F4.4A inventario validado; F4.4B cerrada y aceptada; F4.4C.1 validada; F4.4C.2 control económico offline preparado, pendiente VPS. MCP Explorer v0.1.1 estable y frontend DEMO v0.1.0.
 
 ## Documentación
 
@@ -60,4 +60,4 @@ F0 y F1 aprobadas y preparación mínima del VPS validada según el responsable.
 
 [F4.3C — flujo completo ficticio](docs/experiments/F4_3C_OFFLINE_FLOW.md). 370/370 offline y 32/32 escenarios esperados; sin red, presupuesto ni herramientas reales. VPS validado y F4.3 cerrada; [cierre](docs/experiments/F4_3_RELEASE_VALIDATION.md).
 
-[F4.4 — integración acotada](docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). A validada (378/378 VPS y cinco esquemas). [B: consulta MCP fija](docs/experiments/F4_4B_MCP_POPULATION.md), 392/392 VPS y consulta real validada, sin LLM ni ledger. [C.1: adaptador LLM offline](docs/experiments/F4_4C_1_LLM_ADAPTER.md), 414/414 offline, pendiente VPS; presupuesto bloqueado.
+[F4.4 — integración acotada](docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). A validada (378/378 VPS y cinco esquemas). [B: consulta MCP fija](docs/experiments/F4_4B_MCP_POPULATION.md), 392/392 VPS y consulta real validada, sin LLM ni ledger. [C.1: adaptador LLM offline](docs/experiments/F4_4C_1_LLM_ADAPTER.md), 414/414 VPS validada. [C.2: control económico offline](docs/experiments/F4_4C_2_QUERY_BUDGET.md), 441/441 offline; presupuesto real bloqueado.

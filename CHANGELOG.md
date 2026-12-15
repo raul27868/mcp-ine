@@ -1,5 +1,9 @@
 # Historial
 
+## Agent Query Budget 0.1.0 — F4.4C.2
+- C.1 validada 414/414 VPS, demo y ledger intacto. Control multicall simulado en SQLite temporal, reserva/diario atómicos, tope acumulado, marcador único, coste corroborado exacto, stop y recuperación sin reanudación.
+- 27 nuevas pruebas, 441/441 offline; cuatro casos (consulta completa, retraso, POST ambiguo, exceso). Pendiente VPS. No red ni ledger real, no prueba de coste máximo de factura. [Guía](docs/experiments/F4_4C_2_QUERY_BUDGET.md).
+
 ## Agent LLM Adapter 0.1.0 — F4.4C.1
 - B cerrada: 392/392 VPS, cinco SUCCESS, población Madrid y cierre, ledger 960/0/detenido. Adaptador de propuestas offline, vistas de contexto 0.1.1, cuerpo JSON sin transporte, salida estructurada o función de propuesta única, pertenencia, identidad declarada, consumo único, límites.
 - 22 nuevas pruebas, 414/414 offline; demo 12 válidas/8 rechazadas. Pendiente VPS. Sin LLM real ni MCP ni ledger; no verifica factura ni ruta exacta. [Guía](docs/experiments/F4_4C_1_LLM_ADAPTER.md).

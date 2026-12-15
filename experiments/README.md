@@ -158,3 +158,7 @@ Véase [plan F4.4](../docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). Desde la ra
 ## F4.4C.1 — Adaptador LLM offline
 
 [Guía](../docs/experiments/F4_4C_1_LLM_ADAPTER.md). Ejecutar `python3 -m experiments.agent_llm_adapter --demo` desde raíz, 12 propuestas válidas y 8 rechazos; 414 pruebas offline. Sin red, LLM real, MCP ni ledger.
+
+## F4.4C.2 — Control económico offline
+
+[Guía](../docs/experiments/F4_4C_2_QUERY_BUDGET.md). `python3 -m experiments.agent_query_budget --demo` desde raíz, 441 pruebas offline. Cuatro casos simulados en una base temporal independiente; no usa ledger real ni red.

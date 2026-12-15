@@ -32,3 +32,5 @@ python3 -m backend.security.cli status
 ```
 
 414/414 offline (22 nuevas). Demo: 12 propuestas ficticias válidas (6 etapas x 2 formatos), 8 respuestas rechazadas (modelo/proveedor incorrectos, múltiples choices, truncada, refusal, límite de tokens, función ajena, canal mixto), cierre en escenarios negativos. Pruebas adicionales de scope/replay, referencia ajena, padres, límites, privacidad de campos y JSON. No se realizan llamadas de red, MCP o LLM, ni se abre ledger. Presupuesto real debe continuar 960/0/stopped=true. Pendiente VPS y aceptación C.1; C.2/C.3/D no implementadas ni autorizadas para ejecución de pago.
+
+Actualización: responsable comunica 414/414 VPS, 12 válidas/8 rechazos esperados y ledger 960/0/detenido. C.1 validada. Se prepara [C.2](F4_4C_2_QUERY_BUDGET.md) bajo autorización offline existente.
