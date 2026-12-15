@@ -53,3 +53,5 @@ Resultado esperado: las 2 primeras llamadas ficticias gastan 6.200.000 nano-USD;
 ## Estado
 
 159/159 pruebas previas, 179/179 tras 20 nuevas, y resultados B.2 reproducidos idénticos después de refactorizar el núcleo para compartir ledger temporal por sesión. Ensayo de consola básico de extremo a extremo con guardado y permisos verificados localmente. Falta validación en VPS, y prueba interactiva manual en su terminal. F4.2C no iniciada: siguen pendientes evidencia fiable del saldo global, límite real de coste completo, restricciones de routing y conciliación real; tampoco se ha probado el contrato de inferencia de OpenRouter ni la atomicidad del despacho ante parada concurrente. Requiere autorización explícita aparte.
+
+Aceptación 2026-12-15: 179/179 pruebas VPS (2,528 s), exportación privada analizada y 4/4 intentos esperados. El gasto ficticio conocido 0,0062 y reserva pendiente 0,0056 USD concuerdan; parada persistente durante la sesión, sin otro despacho. F4.2C autorizada en preparación, sin autorización de importe de pago.

@@ -1,5 +1,10 @@
 # Historial
 
+## First-call readiness 0.1.0 — F4.2C.1
+- B.3 aceptada: 179/179 pruebas VPS y 4/4 intentos.
+- Diagnóstico GET fijo de clave y ruta candidata; distingue campos de precio ausentes/null/inválidos, comprueba tope, caducidad, coincidencia de ruta y caps propuestos. Saldo global y máximo completo no verificados, despacho siempre bloqueado.
+- 193/193 pruebas offline (179 previas + 14 nuevas). Pendientes diagnóstico VPS, aceptación de método de evidencia, implementación de transporte y autorización explícita de pago.
+
 ## OpenRouter Explorer 0.4.0 — F4.2B.3 consola offline
 - Aceptación B.2: 159 pruebas VPS y 15/15 escenarios idénticos.
 - Modo --simulate excluyente del modo GET: ask, scenario, dry-run, stats y save; reservas y parada acumuladas por sesión, sin texto de preguntas en registros/historial.
