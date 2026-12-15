@@ -75,11 +75,13 @@ class Budget:
             return {"maximum_nano_usd": maximum, "available_nano_usd": available,
                     "would_allow": True, "reserved": False}
 
-    def reserve(self, maximum, *, authorized=False, provider_remaining=None):
+    def reserve(self, maximum, *, authorized=False, provider_remaining=None, single_use=False):
         maximum, remaining = self._authorize(maximum, authorized, provider_remaining)
         with self.transaction() as db:
             day = datetime.now(timezone.utc).date().isoformat()
             self._check(db, maximum, remaining, day)
+            if single_use and db.execute("SELECT 1 FROM calls LIMIT 1").fetchone():
+                raise BudgetDenied("Single-use ledger already used")
             identifier = uuid4().hex
             db.execute("INSERT INTO calls VALUES (?,?,?,NULL)", (identifier, day, maximum))
             return identifier
@@ -98,6 +100,19 @@ class Budget:
             if row is None or row[0] is not None:
                 raise BudgetDenied("No pending reservation")
 
+    @contextmanager
+    def dispatch_guard(self, identifier):
+        """Serialize dispatch with stop; reservation must already be durable.
+        Stop cannot cancel an in-flight call and waits for this transaction.
+        """
+        with self.transaction() as db:
+            if db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
+                raise BudgetDenied("Ledger stopped")
+            row = db.execute("SELECT actual FROM calls WHERE id=?", (identifier,)).fetchone()
+            if row is None or row[0] is not None:
+                raise BudgetDenied("No pending reservation")
+            yield
+
     def reconcile(self, identifier, actual):
         actual = amount(actual, allow_zero=True)
         with self.transaction() as db:
@@ -113,3 +128,4 @@ class Budget:
             spent, pending = db.execute("SELECT COALESCE(SUM(actual),0), COALESCE(SUM(CASE WHEN actual IS NULL THEN reserved ELSE 0 END),0) FROM calls").fetchone()
             stopped = bool(db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0])
             return {"spent_nano_usd":spent,"reserved_nano_usd":pending,"stopped":stopped}
+

@@ -1,5 +1,9 @@
 # Historial
 
+## First Call Protocol 0.1.0 — F4.2C.2
+- C.1: 193/193 VPS comunicadas; avance offline autorizado. Protocolo fijo con conexión inyectada, conciliación por ID/coste, reserva single-use y guard de despacho; simulación sin red ni ledger real.
+- 42 pruebas nuevas, 235/235 ejecutadas offline. Sin inferencia, sin autorización de gasto; quedan validación VPS y condiciones C.3. [Guía](docs/experiments/F4_2C_2_FIRST_CALL_PROTOCOL.md).
+
 ## First-call readiness 0.1.0 — F4.2C.1
 - B.3 aceptada: 179/179 pruebas VPS y 4/4 intentos.
 - Diagnóstico GET fijo de clave y ruta candidata; distingue campos de precio ausentes/null/inválidos, comprueba tope, caducidad, coincidencia de ruta y caps propuestos. Saldo global y máximo completo no verificados, despacho siempre bloqueado.
