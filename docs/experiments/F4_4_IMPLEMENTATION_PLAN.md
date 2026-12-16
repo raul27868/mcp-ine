@@ -41,3 +41,5 @@ Actualización 2026-12-16: C.3C aceptada (490/490 VPS, 6/6 escenarios y ledger r
 Actualización 2026-12-16: D.1 aceptada (512/512 VPS y 18/18). D.2A [ensayo de integración productiva sobre copia y revisión GET](F4_4D_2A_PRODUCTION_REHEARSAL.md), 532/532 offline y 8/8 controles. D.2B queda para validar y preparar integración/permiso productivos separados; D.3 ejecución requiere nueva autorización. No se aplica migración real ni se activa presupuesto en A.
 
 Actualización 2026-12-16: D.2A aceptada (532/532 VPS, 8/8 controles). D.2B [gate productivo](F4_4D_2B_PRODUCTION_GATE.md) preparado, 547/547 offline y 3/3 escenarios, pendiente VPS y migración local explícita sin gasto (stop global y scope detenidos). D.3 requiere runner, autorización nueva, evidencia fresca, recuperación real y evaluación; LIVE no habilitado.
+
+Actualización 2026-12-16: D.2B aceptada por responsable (547/547 VPS, migración v1 verificadas, scope fresh detenido, 960/0). D.3 [primera consulta integrada privada](F4_4D_3_FIRST_QUERY.md) preparada, 565/565 offline y 4/4 escenarios. Ejecución solo con autorización local nueva; recuperación terminal y evaluación pendientes en VPS; sin LIVE.

@@ -76,3 +76,5 @@ No se autoriza despliegue remoto ni gasto en F0. Referencias Cloudflare: https:/
 - DEC-050 — Responsable acepta D.1 (512/512 VPS y 18/18 escenarios, ledger 960/0/detenido). D.2A 0.1.0 autorizada para ensayo de copia de solo lectura y metadatos GET, 532/532 offline, 8/8 comprobaciones. Stop de ámbito y protección contra conciliación legada ensayados en clones. D.2B integración/permiso productivos y D.3 ejecución separadas y pendientes; sin migración real ni gasto.
 
 - DEC-051 — Responsable acepta D.2A y autoriza preparar D.2B (532/532 VPS y 8/8 controles según validación comunicada). D.2B 0.1.0: gate de una consulta, migración confirmada sin gasto, TLS y MCP con punto de inyección, 547/547 offline, 3/3 casos; VPS pendiente. D.3 exige nueva autorización y comprobaciones actualizadas; no se habilita inferencia.
+
+- DEC-052 — Responsable confirma y cierra D.2B (547/547 VPS, scope fresh detenido v1, 960/0/stop). Autoriza preparar D.3 0.1.0, 565/565 offline, 4/4 escenarios. Consentimiento terminal específico de una consulta y riesgo residual, mismo candidato y clave, recuperación terminal GET, no repetición ni LIVE. Ejecución y evaluación reales pendientes.

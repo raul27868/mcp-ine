@@ -1,5 +1,10 @@
 # Historial
 
+## Agent first query 0.1.0 — F4.4D.3 — 2026-12-16
+- D.2B aceptada: 547/547 VPS y migración detenida confirmada por responsable.
+- Runner privado fijo, consentimiento TTY, metadata y POST con misma clave en memoria, MCP pinneado, cierre irreversible y recuperación terminal GET. Resumen privado exclusivo.
+- 565/565 offline (18 nuevas), 4/4 casos. Validación y autorización de ejecución VPS pendientes; sin consumo real por el asistente ni LIVE.
+
 ## Agent production gate 0.1.0 — F4.4D.2B — 2026-12-16
 - D.2A aceptada por el responsable (532/532 VPS, 8/8 controles).
 - Migración aditiva detenida con backup exclusivo y confirmación local, inspección de solo lectura, gate temporal y driver común D.1 con inyección MCP B; sin runner de pago.

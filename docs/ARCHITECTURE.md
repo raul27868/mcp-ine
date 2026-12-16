@@ -53,3 +53,5 @@ F4.4D.1: framing HTTP con fábrica inyectada, hash de bytes finales y diario dur
 F4.4D.2A: backup privado de fuente legado SQLite de solo lectura, migración/ensayo en clones, stop administrativo revoca ámbito y conciliación legada deniega filas del journal; fábrica TLS futura usada exclusivamente para GET de metadatos. [Guía](experiments/F4_4D_2A_PRODUCTION_REHEARSAL.md). Sin permiso, driver ni migración productivos.
 
 F4.4D.2B: migración productiva aditiva con backup privado e inspección de solo lectura, scope detenido, driver compartido D.1 y punto de inyección en MCP B, política de permiso temporal. No runner real D.3 ni ejecución de pago. [Guía](experiments/F4_4D_2B_PRODUCTION_GATE.md).
+
+F4.4D.3: ejecutor de consola fijo que enlaza metadata autenticada y driver TLS con flujo MCP pinneado, permiso temporal y ledger migrado; resumen privado y recuperación terminal por GET. Sin generalización de preguntas, servicio web ni LIVE. [Guía](experiments/F4_4D_3_FIRST_QUERY.md); validación real pendiente.

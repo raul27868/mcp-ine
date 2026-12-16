@@ -1,7 +1,8 @@
 """D.2B: migration and production-shaped one-query gate.
 
 CLI can inspect/migrate the stopped ledger, or run offline fixtures. No live
-inference CLI. D.3 must supply fresh evidence and explicit owner authorization.
+inference CLI in this module. D.3 supplies fresh evidence and explicit owner
+authorization via agent_first_query.
 """
 import argparse
 import asyncio
@@ -27,7 +28,7 @@ from experiments import agent_wire_integration as integration
 from experiments import agent_mcp_population as population
 from experiments import agent_live_readiness as readiness
 
-VERSION="0.1.0"
+VERSION="0.1.1"
 PRIVATE=review.PRIVATE
 DATABASE="budget.sqlite"
 BACKUP="budget-f4-4d2-backup.sqlite"
@@ -174,9 +175,9 @@ class ProductionDriver(integration.StageDriver):
         return StageHTTP(factory=self.factory,key=self.key,deadline=self.deadline,digest=digest,pause=self.pause),self.permit.quote
 
 
-# D.3 must bind fresh authenticated metadata to the very same key, perform
-# the manual workspace checks and collect new consent before connecting this
-# driver to population.execute(proposal_handler=...). No such runner in D.2B.
+# D.3 binds fresh authenticated metadata to the same key and explicit owner
+# consent in the separate agent_first_query module. This module remains
+# migration/inspection/offline only.
 
 
 def _fixture_payloads():

@@ -186,3 +186,7 @@ Véase [plan F4.4](../docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). Desde la ra
 ## F4.4D.2B — Gate productivo
 
 [Guía](../docs/experiments/F4_4D_2B_PRODUCTION_GATE.md). `python3 -m experiments.agent_production_gate --demo` (offline), `--inspect` (solo lectura), `--migrate` (migración local explícita y sin gasto, backup privado, no repetir si falla). 547 pruebas offline y 3/3 escenarios. No comando de inferencia real.
+
+## F4.4D.3 — Primera consulta integrada privada
+
+[Guía](../docs/experiments/F4_4D_3_FIRST_QUERY.md). `python3 -m experiments.agent_first_query --demo` (offline), `--inspect` (ledger solo lectura). `--execute` únicamente con Python del SDK oficial, terminal del responsable y nueva autorización; `--recover` solo conciliación terminal GET. 565/565 offline, 4/4 casos. No repetir ejecución, no LIVE.
