@@ -15,7 +15,7 @@ from experiments.agent_contracts import envelope
 from experiments.agent_mcp_inventory import REQUIRED, summarize
 from experiments.response_diagnostics import OPERATIONS, TABLES, GROUPS, VALUES, DATA, diagnose, payload_of
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 COMMIT = "36cba9cd601a14de1853b8f3fa6a58d87f646609"
 SDK = "2.3.0"
 OP_NAME = "Estadística Continua de Población"
@@ -115,7 +115,7 @@ def validate_data(payload, operation, table, filters, selected):
             "table_id": table["source_id"], "source": url, "filters": filters}
 
 
-async def flow(call, report):
+async def flow(call, report, *, proposal_handler=None):
     """Call only via a trusted dispatcher. Fixed question; no LLM-generated text."""
     ctx = QueryContext("python-owner", "population-madrid")
     async def get(tool, params):
@@ -125,8 +125,14 @@ async def flow(call, report):
         report["trace"].append({"tool": tool, "classification": classification})
         require(classification == "SUCCESS", classification)
         return payload_of(entry["result"])[0]
+    def propose(stage, proposal):
+        if proposal_handler is None:
+            accept(ctx,stage,proposal)
+        else:
+            require(ctx.stage==stage,"stage_mismatch")
+            proposal_handler(ctx,stage,"structured",json.dumps(envelope(stage,proposal,"structured")))
     try:
-        accept(ctx, "interpret", {"intent":"query", "indicator":["Población residente"], "territory":[TERRITORY],
+        propose("interpret", {"intent":"query", "indicator":["Población residente"], "territory":[TERRITORY],
                "period":[{"kind":"date", "value":PERIOD, "scope":"Población residente"}],
                "dimensions":["Todas las edades","Total"], "operation_queries":[OP_NAME,"ECP","población residente","población","residentes","demografía","cifras de población"],
                "reason":"Consulta fija"})
@@ -135,7 +141,7 @@ async def flow(call, report):
         candidate = select(payload["operations"], OP_NAME, Codigo="ECP")
         op = one(ctx.load_operations(project([candidate],"operations"),complete=True))
         terms = ["población residente","comunidades autónomas","población por comunidad autónoma"]
-        accept(ctx,"operations",{"selected_operations":[{"candidate_ref":op["ref"],"reason":"Nombre y código exactos","table_queries":terms}]})
+        propose("operations",{"selected_operations":[{"candidate_ref":op["ref"],"reason":"Nombre y código exactos","table_queries":terms}]})
         operation = one(ctx.selected_sources("operations"))
         payload = await get(TABLES, {"operations":[{"operation_id":operation["source_id"],"queries":terms}],"top_n":100,"det":0})
         group = one(payload["results_by_operation"])
@@ -143,7 +149,7 @@ async def flow(call, report):
         require(group["truncated"] is False and group["matches"] == len(group["tables"]), "incomplete_tables")
         candidate = select(group["tables"], TABLE_NAME, Codigo="CCAA_SDET")
         tab = one(ctx.load_tables(project([candidate],"tables",op["ref"]),complete=True))
-        accept(ctx,"tables",{"selected_tables":[{"table_ref":tab["ref"],"reason":"Código territorial exacto"}]})
+        propose("tables",{"selected_tables":[{"table_ref":tab["ref"],"reason":"Código territorial exacto"}]})
         table = one(ctx.selected_sources("tables"))
         payload = await get(GROUPS, {"requests":[{"table_id":table["source_id"]}]})
         group = one(payload["results_by_table"])
@@ -152,7 +158,7 @@ async def flow(call, report):
         groups = ctx.load_groups(project(group["selected_variables"],"groups",tab["ref"]),complete=True)
         require(len(groups) == 3 and {x["label"] for x in groups} == set(GROUP_CHOICES), "unexpected_groups")
         by_ref = {x["ref"]: x["label"] for x in groups}
-        accept(ctx,"groups",{"selected_groups":[{"table_ref":tab["ref"],"group_ref":x["ref"],
+        propose("groups",{"selected_groups":[{"table_ref":tab["ref"],"group_ref":x["ref"],
                 "value_queries":GROUP_CHOICES[x["label"]][1] or [],"reason":"Dimensión requerida"} for x in groups]})
         selected_groups = ctx.selected_sources("groups")
         requests = []
@@ -173,7 +179,7 @@ async def flow(call, report):
             expected_labels[str(choice["FK_Variable"])+":"+str(choice["Id"])] = choice["Nombre"]
         for item in ctx.load_values(rows,complete=True):
             choices.append({"group_ref":item["parent_ref"],"value_ref":item["ref"]})
-        accept(ctx,"values",{"selections":[{"table_ref":tab["ref"],"selected_values":choices,"reason":"Una categoría por dimensión"}]})
+        propose("values",{"selections":[{"table_ref":tab["ref"],"selected_values":choices,"reason":"Una categoría por dimensión"}]})
         plan = one(ctx.filter_plan()["tables"])
         filters = plan["tv"]
         require(len(filters) == 3 and set(filters) == set(expected_labels), "filter_plan")
@@ -181,7 +187,7 @@ async def flow(call, report):
         evidence = validate_data(payload, operation, table, filters, expected_labels)
         refs = ctx.load_evidence([{"table_ref":tab["ref"],"trace_ref":"mcp-data","label":"Población residente validada"}],validated=True)
         ctx.load_calculations([],validated=True)
-        accept(ctx,"respond",{"evidence_refs":[one(refs)["ref"]],"calculation_refs":[],"explanation":"Dato validado","limitations":[]})
+        propose("respond",{"evidence_refs":[one(refs)["ref"]],"calculation_refs":[],"explanation":"Dato validado","limitations":[]})
         report.update(status="answered",reason=None,evidence=evidence,response=f"Comunidad de Madrid, {PERIOD}: {evidence['value']} personas. Fuente: {evidence['source']}.")
     except (Stop, ContractError, KeyError, TypeError, ValueError, IndexError, OverflowError) as exc:
         report["reason"] = exc.code if isinstance(exc, ContractError) else str(exc) if isinstance(exc, Stop) else "invalid_response"

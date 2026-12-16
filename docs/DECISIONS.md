@@ -64,3 +64,5 @@ No se autoriza despliegue remoto ni gasto en F0. Referencias Cloudflare: https:/
 - DEC-044 — B cerrada por responsable: 392/392 VPS, cinco SUCCESS, dato de población coincidente con F3, schema pins y cierre, ledger 960/0/detenido. Autoriza C offline. C.1 0.1.0 adaptador de propuestas con vistas por scope, dos formatos, identidad declarada, consumo único y límites locales; 414/414 offline, 12 válidas/8 rechazadas, VPS pendiente. C.2/C.3/D pendientes; no se autoriza inferencia real ni reactivar presupuesto.
 
 - DEC-045 — C.1 validada (414/414 VPS, 12 válidas/8 rechazos, ledger 960/0/detenido). C.2 0.1.0 simula control económico multicall, topes acumulados de laboratorio, diario atómico en SQLite temporal, marcador único, incertidumbre y conciliación tardía sin reanudar. 441/441 offline; VPS pendiente. No migra ledger real, C.3/D pendientes; no autorización de gasto.
+
+- DEC-046 — C.2 validada (441/441 VPS, cuatro escenarios y ledger 960/0/detenido). C.3A 0.1.0 integra offline C.1/C.2/F4.3 y prueba forma B sintética; 451/451 offline, 39/39 escenarios. Pendiente VPS. C.3B preflight y diseño real separados, no autorizada inferencia ni reactivar presupuesto.

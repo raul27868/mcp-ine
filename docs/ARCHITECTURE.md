@@ -41,3 +41,5 @@ F4.4B: experimento de consola limitado a una pregunta de población; pines de es
 F4.4C.1: adaptador offline de propuestas Chat Completions, vistas de datos por scope (Context 0.1.1), cuerpo inmutable y consumo único, sin despacho ni conexión. Dos vías excluyentes, validación de identidad declarada, estructura, referencias y límites locales; no verifica ruta exacta ni costes. [Guía](experiments/F4_4C_1_LLM_ADAPTER.md).
 
 F4.4C.2: máquina de estados de contabilidad de consulta exclusivamente en SQLite temporal, reserva/diario y liquidación atómicos, cotas acumuladas, recuperación simulada sin reanudación. No está conectada al adaptador C.1, transporte ni ledger real. [Guía](experiments/F4_4C_2_QUERY_BUDGET.md).
+
+F4.4C.3A: integración de propuestas C.1, contabilidad C.2 y F4.3C offline, punto de inyección Python local en flujos, pruebas de forma oficial B sintética, retorno solo tras liquidación, cierre ante error y stop al final. No cliente inferencia ni ledger real. [Guía](experiments/F4_4C_3_INTEGRATED_OFFLINE.md).

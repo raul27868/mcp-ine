@@ -22,7 +22,7 @@ from backend.security.preflight import Quote, bounds, MAX_EVIDENCE_AGE
 from backend.security.pricing import dollars, ceil_fraction, NANO
 from experiments.agent_llm_adapter import ROUTE
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 QUERY_CAP = 10_000_000  # 0.01 USD, fixture only, NOT approval of real spend
 QUERY_INPUT_CAP = 60_000
 QUERY_OUTPUT_CAP = 9_000
@@ -154,14 +154,16 @@ class OfflineQueryBudget:
             # Fraction text retains exact cost, not a pre-rounded approximation.
             p,c,t=(count(usage.get(k)) for k in ("prompt_tokens","completion_tokens","total_tokens"))
             identity=(completion.get("model")==ROUTE.reported_model and completion.get("provider")==ROUTE.reported_provider)
-            sem=(semantic_valid is True and "error" not in completion and p is not None and c is not None and t==p+c)
+            usage_ok=("error" not in completion and p is not None and c is not None and t==p+c)
+            sem=None if semantic_valid is None and usage_ok else int(semantic_valid is True and usage_ok)
             with self.budget.transaction() as db:
                 row=self._row(db,rid)
                 require(row["state"]=="attempted" and row["actual"] is None,"not_awaiting_completion")
                 require(not db.execute("SELECT 1 FROM journal WHERE gen=?",(gen,)).fetchone(),"duplicate_generation")
                 db.execute("""UPDATE journal SET state='completion_recorded',gen=?,cost_fraction=?,
                     reported_prompt=?,reported_completion=?,identity_ok=?,semantic_ok=?,completion_at=? WHERE id=?""",
-                    (gen,str(cost),p,c,int(identity),int(sem),utc(),rid))
+                    (gen,str(cost),p,c,int(identity),sem,utc(),rid))
+            return {"semantic_pending":sem is None}
         except (BudgetDenied,ValueError,TypeError):
             # Invalid completion for an attempted request leaves reservation and stop.
             # Do not alter another or already settled call.
@@ -170,6 +172,15 @@ class OfflineQueryBudget:
             except BudgetDenied:
                 pass
             raise BudgetDenied("completion_not_recorded") from None
+
+    def record_semantic(self,rid,valid):
+        """One-time result of local proposal validation, after completion anchor."""
+        require(type(valid) is bool,"invalid_semantic_flag")
+        with self.budget.transaction() as db:
+            row=self._row(db,rid)
+            require(row["state"]=="completion_recorded" and row["actual"] is None
+                    and row["semantic_ok"] is None,"semantic_not_pending")
+            db.execute("UPDATE journal SET semantic_ok=? WHERE id=?",(int(valid),rid))
 
     def _settle(self,rid,payload,*,recovery):
         with self.budget.transaction() as db:

@@ -12,7 +12,7 @@ from experiments.agent_contracts import envelope
 from experiments.agent_context import row
 from experiments.response_diagnostics import OPERATIONS, TABLES, GROUPS, VALUES, DATA, diagnose, payload_of
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 QUESTION = "Población del Territorio ficticio el 1 de enero de 2025"
 PERIOD = "2025-01-01"
 REGION = "Territorio ficticio"
@@ -226,7 +226,7 @@ def validate_evidence(payload, plan, interpretation):
             "period":record["Fecha"],"value":record["Valor"],"unit":series["unit"],"scale":series["scale"],
             "quality":record["TipoDato"],"source_ref":SOURCE,"filters":list(series["tv"])}
 
-def run_case(scenario, *, limits=None, clock=monotonic):
+def run_case(scenario, *, limits=None, clock=monotonic, proposal_handler=None):
     if scenario not in SCENARIOS:
         raise FlowError("unknown_scenario")
     limits=limits or Limits(llm=2 if scenario=="llm_limit" else MAX_LLM_CALLS,
@@ -252,7 +252,11 @@ def run_case(scenario, *, limits=None, clock=monotonic):
         result["llm_fixture_calls"]+=1
         mode,raw=llm.propose(stage,deepcopy(projected))
         time_check()
-        ctx.accept(scope,raw,mode=mode)
+        if proposal_handler is None:
+            ctx.accept(scope,raw,mode=mode)
+        else:
+            proposal_handler(ctx,stage,mode,raw)
+            time_check()
         result["trace"].append({"stage":stage,"proposal":"accepted"})
     def get(tool,args,stage):
         time_check()

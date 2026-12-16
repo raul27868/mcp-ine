@@ -162,3 +162,7 @@ Véase [plan F4.4](../docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). Desde la ra
 ## F4.4C.2 — Control económico offline
 
 [Guía](../docs/experiments/F4_4C_2_QUERY_BUDGET.md). `python3 -m experiments.agent_query_budget --demo` desde raíz, 441 pruebas offline. Cuatro casos simulados en una base temporal independiente; no usa ledger real ni red.
+
+## F4.4C.3A — Integración offline
+
+[Guía](../docs/experiments/F4_4C_3_INTEGRATED_OFFLINE.md). `python3 -m experiments.agent_integrated_offline --demo`, 451 pruebas, 39 escenarios; solo datos y costes ficticios. `--case success` detalle. D bloqueada.

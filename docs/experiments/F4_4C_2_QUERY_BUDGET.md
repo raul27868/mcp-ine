@@ -31,3 +31,5 @@ python3 -m backend.security.cli status
 ```
 
 441/441 offline (27 nuevas). Demo: consulta completa seis liquidaciones, 360000 nano-USD sintéticos y cero reserva; retraso de generation: stop y 410000 reservados, después 60000 liquidados y stop; POST ambiguo: reserva 410000 y stop, no recuperación automática; exceso de reserva: 500000 contabilizados y stop. Pruebas de límites acumulados, exactitud sub-nano, crédito repetido, reserva/diario, marcador único, temporalidad, BYOK, identidad, costes y uso desconocidos, recuperación no repetible. real_llm_calls=0, real_mcp_calls=0, network_calls=0, real_ledger_used=false. Ledger real debe continuar 960/0/stopped=true. Pendiente VPS y aceptación C.2 antes de C.3.
+
+Actualización 2026-12-16: C.2 validada (441/441 VPS, cuatro casos y ledger real intacto). C.3A integra las propuestas y el control simulado; C.2 0.1.1 añade semántica pendiente/registro único. [Guía](F4_4C_3_INTEGRATED_OFFLINE.md). No modifica ledger real.

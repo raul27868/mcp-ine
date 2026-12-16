@@ -29,3 +29,5 @@ Actualización 2026-12-15: A validada 378/378 VPS e inventario revisado (diez hu
 Actualización 2026-12-15: B aceptada (392/392 VPS, cinco SUCCESS y 7.113.886 Personas, ledger detenido). C se divide en C.1 adaptación de propuestas, C.2 presupuesto/conciliación offline y C.3 preflight/autorización para D. C.1 preparada (414/414 offline, 12 válidas/8 rechazadas), pendiente VPS; [guía](F4_4C_1_LLM_ADAPTER.md). No se inicia C.2/C.3/D ni se reactiva ledger.
 
 Actualización 2026-12-15: C.1 validada (414/414 VPS, demo y ledger intacto). C.2 [control económico offline](F4_4C_2_QUERY_BUDGET.md) preparada, 441/441 offline, cuatro casos reproducibles. Pendiente VPS y aceptación C.2; C.3/D y reactivación real pendientes.
+
+Actualización 2026-12-16: C.2 validada (441/441 VPS, cuatro casos). C.3A [integración offline](F4_4C_3_INTEGRATED_OFFLINE.md) preparada, 451/451 offline y 39/39 casos; pendiente VPS. Se distingue C.3B revisión de metadatos de solo lectura y diseño durable previo a D. Sin autorización de gasto, ledger real bloqueado.

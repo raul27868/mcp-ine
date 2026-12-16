@@ -1,5 +1,9 @@
 # Historial
 
+## Agent Integrated Offline 0.1.0 — F4.4C.3A
+- C.2 validada 441/441 VPS, cuatro casos y ledger intacto. Integración offline de propuesta, contabilidad y MCP ficticio; ancla de completion antes de semántica (Query Budget 0.1.1), puntos de inyección Python (Flow y MCP Population 0.1.1), sin liberar propuesta antes de conciliación. CLI anteriores mantienen comportamiento.
+- 10 nuevas pruebas, 451/451 offline y 39/39 escenarios; sin red ni ledger real, C.3B y D pendientes. [Guía](docs/experiments/F4_4C_3_INTEGRATED_OFFLINE.md).
+
 ## Agent Query Budget 0.1.0 — F4.4C.2
 - C.1 validada 414/414 VPS, demo y ledger intacto. Control multicall simulado en SQLite temporal, reserva/diario atómicos, tope acumulado, marcador único, coste corroborado exacto, stop y recuperación sin reanudación.
 - 27 nuevas pruebas, 441/441 offline; cuatro casos (consulta completa, retraso, POST ambiguo, exceso). Pendiente VPS. No red ni ledger real, no prueba de coste máximo de factura. [Guía](docs/experiments/F4_4C_2_QUERY_BUDGET.md).
