@@ -13,7 +13,7 @@ import unicodedata
 from backend.agent.contracts import ContractError, response_format, tool_definition, TOOL_NAMES
 from backend.security.limits import MAX_INPUT_TOKENS, MAX_OUTPUT_TOKENS, MAX_LLM_CALLS, MAX_QUERY_SECONDS, MAX_QUESTION_CHARS
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 MAX_REQUEST_BYTES = 16_000  # independent byte budget, not token estimation
 MAX_RESPONSE_BYTES = 128 * 1024
 SYSTEM = (
@@ -94,14 +94,19 @@ def _parse(raw):
         raise AdapterError("invalid_provider_json") from None
 
 
-def build_body(stage, mode, route, question, view):
+def build_body(stage, mode, route, question, view, *, prompt_profile=None):
     """Pure body builder, caps full serialized request including schema."""
     require(mode in ("structured","tool"), "unknown_mode")
+    system=SYSTEM
+    if prompt_profile is not None:
+        from backend.agent.semantic_prompts import PROFILE, instructions
+        require(prompt_profile==PROFILE,"unknown_prompt_profile")
+        system=instructions(stage,SYSTEM)
     body = {"model":route.requested_model,"stream":False,"max_tokens":MAX_OUTPUT_TOKENS,
             "reasoning":{"enabled":False},
             "provider":{"only":[route.provider_route],"order":[route.provider_route],
                         "allow_fallbacks":False,"require_parameters":True},
-            "messages":[{"role":"system","content":SYSTEM},
+            "messages":[{"role":"system","content":system},
                         {"role":"user","content":_json_text({"question":question,"context":view})}]}
     if mode=="structured":
         body["response_format"]=response_format(stage)
@@ -152,10 +157,12 @@ def parse_completion(raw, *, stage, mode, route):
 
 class ProposalSession:
     """Offline one-owner sequential adapter. Fails closed on rejected response."""
-    def __init__(self, context, question, route, *, clock=monotonic):
+    def __init__(self, context, question, route, *, clock=monotonic, prompt_profile=None):
         require(type(route) is RouteSpec,"invalid_route_spec")
         require(type(question) is str and 1<=len(question)<=MAX_QUESTION_CHARS and question==question.strip()
                 and not any(unicodedata.category(x) in ("Cc","Cf","Cs") for x in question),"invalid_question")
+        self.prompt_profile=prompt_profile
+        self.last_shape=None
         self.ctx=context
         self.question=question
         self.route=route
@@ -177,7 +184,7 @@ class ProposalSession:
             require(self.prepared_count<MAX_LLM_CALLS,"proposal_call_limit")
             scope=self.ctx.scope()
             view=self.ctx.proposal_view()
-            body=build_body(scope.stage,mode,self.route,self.question,view)
+            body=build_body(scope.stage,mode,self.route,self.question,view,prompt_profile=self.prompt_profile)
             self.pending=Prepared(scope,mode,body)
             self.prepared_count+=1
             return self.pending
@@ -188,6 +195,7 @@ class ProposalSession:
     def consume(self, prepared, raw):
         try:
             require(not self.closed and self.pending is not None and prepared is self.pending,"stale_preparation")
+            self.last_shape=None
             self.pending=None  # consume once, including malformed or ambiguous result
             self._time()
             require(prepared.scope==self.ctx.scope(),"stale_preparation")
@@ -195,6 +203,9 @@ class ProposalSession:
             require(metadata["generation_id"] not in self.seen_generations,"duplicate_generation_id")
             self.seen_generations.add(metadata["generation_id"])
             self._time()
+            if self.prompt_profile is not None:
+                from backend.agent.semantic_diagnostics import shape
+                self.last_shape=shape(prepared.scope.stage,projected,prepared.mode)
             outcome=self.ctx.accept(prepared.scope,projected,mode=prepared.mode)
             return {**outcome,**metadata,"proposal_only":True,"billing_authorized":False}
         except ContractError:

@@ -114,6 +114,7 @@ def comparable(value):
 
 class StageDriver:
     route=CANDIDATE
+    prompt_profile=None
     def __init__(self,lease):
         self.lease=lease
         self.adapter=None
@@ -124,7 +125,7 @@ class StageDriver:
 
     def __call__(self,ctx,stage,mode,raw):
         if self.adapter is None:
-            self.adapter=ProposalSession(ctx,population.QUESTION,self.route)
+            self.adapter=ProposalSession(ctx,population.QUESTION,self.route,prompt_profile=self.prompt_profile)
         if self.adapter.ctx is not ctx or mode!="structured":
             raise AdapterError("scope_or_mode")
         prepared=self.adapter.prepare(mode)
@@ -160,10 +161,11 @@ class StageDriver:
         try:
             self.adapter.consume(prepared,received)
             expected=json.loads(json.loads(raw)["content"])
-            if comparable(ctx.accepted_proposal(stage))!=comparable(expected):
-                raise AdapterError("fixed_query_policy")
+            self.check_fixed(stage,ctx.accepted_proposal(stage),expected,trace)
         except ContractError as exc:
             semantic_error=exc
+        if self.prompt_profile is not None:
+            trace["proposal_shape"]=self.adapter.last_shape or {"shape_status":"not_projected"}
         trace["proposal_validation_code"]=semantic_error.code if semantic_error is not None else "accepted"
         try:
             if anchor["semantic_pending"]:
@@ -191,6 +193,10 @@ class StageDriver:
             if semantic_error is not None: raise semantic_error
             raise AdapterError("economic_gate")
         trace["downstream_released"]=True
+
+    def check_fixed(self,stage,actual,expected,trace):
+        if comparable(actual)!=comparable(expected):
+            raise AdapterError("fixed_query_policy")
 
     def lookup_failed(self,rid):
         pass
