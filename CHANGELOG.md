@@ -1,5 +1,9 @@
 # Historial
 
+## Agent third query 0.1.0 — F4.4D.3.5 — 2026-12-17
+- D.3.4 aceptada por el responsable (637 pruebas y 18 escenarios VPS, ledger detenido 67968/0 según confirmación). D.3.5: tercer scope privado preparado con migración v3/backup exclusivo y archivo del segundo diario, conservación y comprobación de los dos históricos, perfil semantic-v1, canonicalización Python de términos aprobados, consentimiento fresco independiente. 657/657 pruebas offline (20 nuevas) y 18/18 escenarios semánticos. Pendiente VPS y autorización terminal; sin migración real por el asistente, gasto ni LIVE.
+- Comparador fijo 0.1.1 devuelve solo términos canónicos del conjunto Python hacia MCP; nueva inspección de los dos diarios archivados, veto de generaciones anteriores, recuperación exclusivamente terminal. Métodos anteriores siguen rechazando versión posterior.
+
 ## Agent semantic refinement 0.1.0 — F4.4D.3.4 — 2026-12-17
 - D.3.3 ejecutada por el responsable: un POST interpret, abstención query_fields_missing antes de MCP, conciliación automática 33.216 nano-USD, acumulado 67.968, reserva 0, scope v2 closed/stopped. D.3.4 autorizada offline, perfil semantic-v1, diagnóstico de forma sin contenido bruto y equivalencias acotadas de la consulta fija; 637/637 pruebas (22 nuevas) y 18/18 escenarios ficticios. Pendiente VPS. No se habilita el perfil real, no se migra ni se crea otro permiso.
 - LLM Adapter 0.1.2: perfil opcional, prompt por etapa, diagnóstico proyectado; política histórica de comparación y transporte económico intacta. Sin cambios de scope, schema o reglas de autorización.

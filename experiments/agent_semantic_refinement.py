@@ -75,6 +75,7 @@ def mutate(stage, proposal, case):
 class Driver(integration.StageDriver):
     route=adapted.ROUTE
     prompt_profile=PROFILE
+    canonical_operation_queries=staticmethod(policy.canonical_operation_queries)
 
     def __init__(self,lease,case):
         super().__init__(lease)

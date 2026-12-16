@@ -132,11 +132,18 @@ async def flow(call, report, *, proposal_handler=None):
             require(ctx.stage==stage,"stage_mismatch")
             proposal_handler(ctx,stage,"structured",json.dumps(envelope(stage,proposal,"structured")))
     try:
+        operation_terms=[OP_NAME,"ECP","población residente","población","residentes","demografía","cifras de población"]
         propose("interpret", {"intent":"query", "indicator":["Población residente"], "territory":[TERRITORY],
                "period":[{"kind":"date", "value":PERIOD, "scope":"Población residente"}],
-               "dimensions":["Todas las edades","Total"], "operation_queries":[OP_NAME,"ECP","población residente","población","residentes","demografía","cifras de población"],
+               "dimensions":["Todas las edades","Total"], "operation_queries":operation_terms,
                "reason":"Consulta fija"})
-        payload = await get(OPERATIONS, {"queries":ctx.accepted_proposal("interpret")["operation_queries"]})
+        queries=ctx.accepted_proposal("interpret")["operation_queries"]
+        canonical=getattr(proposal_handler,"canonical_operation_queries",None)
+        if canonical is not None:
+            queries=canonical(queries,operation_terms)
+            require(type(queries) is list and bool(queries) and all(type(q) is str and q in operation_terms for q in queries)
+                    and len(queries)==len(set(queries)),"noncanonical_operation_queries")
+        payload = await get(OPERATIONS, {"queries":queries})
         require(payload["truncated"] is False and payload["matches"] == len(payload["operations"]), "incomplete_operations")
         candidate = select(payload["operations"], OP_NAME, Codigo="ECP")
         op = one(ctx.load_operations(project([candidate],"operations"),complete=True))

@@ -5,9 +5,10 @@ of independent selections and approved search-term subsets are considered.
 The ordinary real driver keeps its original exact comparison.
 """
 import unicodedata
-from backend.agent.contracts import schema
+from backend.agent.contracts import schema, ContractError
 
-VERSION="0.1.0"
+VERSION="0.1.1"
+PRECISE=("Estadística Continua de Población","ECP","población residente")
 
 
 def norm(value):
@@ -26,6 +27,14 @@ def _terms(actual, expected, *, precise=()):
     e={norm(t) for t in expected}
     return (len(a)==len(set(a)) and set(a)<=e and bool(a)==bool(e) and
             (not precise or bool(set(a)&{norm(t) for t in precise})))
+
+
+def canonical_operation_queries(actual, expected):
+    """Only Python-owned reviewed terms leave the process, never model text."""
+    if not _terms(actual,expected,precise=PRECISE):
+        raise ContractError("fixed_query_policy")
+    selected={norm(term) for term in actual}
+    return [term for term in expected if norm(term) in selected]
 
 
 def _alias_single(actual, accepted):
@@ -52,7 +61,7 @@ def differences(stage, actual, expected):
         dims=["total" if v in ("ambos sexos","total ambos sexos","total de sexos") else v for v in dims]
         if sorted(dims)!=sorted(map(norm,expected["dimensions"])): failures.append("dimensions")
         if not _terms(actual["operation_queries"],expected["operation_queries"],
-                      precise=("Estadística Continua de Población","ECP","población residente")):
+                      precise=PRECISE):
             failures.append("operation_queries")
     elif stage in ("operations","groups"):
         name,keys,terms=("selected_operations",("candidate_ref",),"table_queries") if stage=="operations" else (
