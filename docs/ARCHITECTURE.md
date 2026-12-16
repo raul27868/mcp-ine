@@ -45,3 +45,5 @@ F4.4C.2: máquina de estados de contabilidad de consulta exclusivamente en SQLit
 F4.4C.3A: integración de propuestas C.1, contabilidad C.2 y F4.3C offline, punto de inyección Python local en flujos, pruebas de forma oficial B sintética, retorno solo tras liquidación, cierre ante error y stop al final. No cliente inferencia ni ledger real. [Guía](experiments/F4_4C_3_INTEGRATED_OFFLINE.md).
 
 F4.4C.3B: comprobador de metadatos separado, tres GET allowlisted, sin transporte de generación ni ledger; informe de candidato, precios/límites y bloqueos. [Diseño durable pendiente](experiments/F4_4C_3B_READINESS.md).
+
+F4.4C.3C: SQLite backup y migración aditiva versionada de una base histórica sintética, ámbito separado de permiso individual, lock Linux de proceso, journal C.2 reutilizado, parada terminal y recuperación solo contable. [Guía](experiments/F4_4C_3C_DURABLE_QUERY.md). No transporte, integración de producción ni apertura LIVE.

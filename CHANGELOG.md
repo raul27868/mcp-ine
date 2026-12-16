@@ -1,5 +1,9 @@
 # Historial
 
+## Agent Durable Query 0.1.0 — F4.4C.3C
+- C.3B aceptada tras 468/468 VPS y revisión de tres GET sin gasto; limitaciones documentadas.
+- Migración y diario de consulta en copia sintética, ámbito de autorización único, exclusión y recuperación terminal. C.2 0.1.2 extrae inicialización y hooks de admisión/parada para reutilización offline. 490/490 pruebas (22 nuevas), 6/6 escenarios, pendiente VPS. Sin migración, ledger ni transporte real.
+
 ## Agent Live Readiness 0.1.0 — F4.4C.3B
 - C.3A validada 451/451 VPS, 39/39 casos, ledger real bloqueado.
 - Preflight de metadatos GET, demo offline, revisión de tarifas y límites; nunca autoriza inferencia. Diseño durable pendiente. 468/468 pruebas offline (17 nuevas); pendiente informe VPS.

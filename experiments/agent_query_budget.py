@@ -22,7 +22,7 @@ from backend.security.preflight import Quote, bounds, MAX_EVIDENCE_AGE
 from backend.security.pricing import dollars, ceil_fraction, NANO
 from experiments.agent_llm_adapter import ROUTE
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 QUERY_CAP = 10_000_000  # 0.01 USD, fixture only, NOT approval of real spend
 QUERY_INPUT_CAP = 60_000
 QUERY_OUTPUT_CAP = 9_000
@@ -43,6 +43,19 @@ def count(value):
     return value if type(value) is int and 0 <= value <= 10**9 else None
 
 
+def initialize_journal(db):
+    db.execute("CREATE TABLE query_policy (id INTEGER PRIMARY KEY, credit_floor INTEGER)")
+    db.execute("INSERT INTO query_policy VALUES (1,NULL)")
+    db.execute("""CREATE TABLE journal (
+        id TEXT PRIMARY KEY, stage TEXT NOT NULL UNIQUE, request_hash TEXT NOT NULL,
+        state TEXT NOT NULL, input_bound INTEGER NOT NULL, output_bound INTEGER NOT NULL,
+        created TEXT NOT NULL, quote_time TEXT NOT NULL, attempted TEXT, completion_at TEXT,
+        gen TEXT UNIQUE, cost_fraction TEXT, reported_prompt INTEGER, reported_completion INTEGER,
+        identity_ok INTEGER, semantic_ok INTEGER,
+        accounted_prompt INTEGER, accounted_completion INTEGER,
+        issues TEXT, settled_at TEXT)""")
+
+
 class OfflineQueryBudget:
     """Owns its temporary directory. No API accepts a real ledger path."""
     def __init__(self, *, cap=QUERY_CAP, input_cap=QUERY_INPUT_CAP, output_cap=QUERY_OUTPUT_CAP, clock=monotonic):
@@ -55,16 +68,7 @@ class OfflineQueryBudget:
         self.clock=clock
         self.started=clock()
         with self.budget.transaction() as db:
-            db.execute("CREATE TABLE query_policy (id INTEGER PRIMARY KEY, credit_floor INTEGER)")
-            db.execute("INSERT INTO query_policy VALUES (1,NULL)")
-            db.execute("""CREATE TABLE journal (
-                id TEXT PRIMARY KEY, stage TEXT NOT NULL UNIQUE, request_hash TEXT NOT NULL,
-                state TEXT NOT NULL, input_bound INTEGER NOT NULL, output_bound INTEGER NOT NULL,
-                created TEXT NOT NULL, quote_time TEXT NOT NULL, attempted TEXT, completion_at TEXT,
-                gen TEXT UNIQUE, cost_fraction TEXT, reported_prompt INTEGER, reported_completion INTEGER,
-                identity_ok INTEGER, semantic_ok INTEGER,
-                accounted_prompt INTEGER, accounted_completion INTEGER,
-                issues TEXT, settled_at TEXT)""")
+            initialize_journal(db)
 
     def __enter__(self):
         return self
@@ -78,6 +82,12 @@ class OfflineQueryBudget:
     @staticmethod
     def _stop(db):
         db.execute("UPDATE control SET stopped=1 WHERE id=1")
+
+    def _stopped(self, db):
+        return bool(db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0])
+
+    def _admit(self, db, maximum, remaining, day):
+        self.budget._check(db, maximum, remaining, day)
 
     @staticmethod
     def _row(db,rid):
@@ -106,7 +116,7 @@ class OfflineQueryBudget:
             # Do not refresh away prior spend with a repeated quote.
             available=max(0,min(remaining,floor-spent))
             day=datetime.now(timezone.utc).date().isoformat()
-            self.budget._check(db,maximum,available,day)  # same admission policy as existing Budget
+            self._admit(db,maximum,available,day)
             rid=uuid4().hex
             db.execute("INSERT INTO calls VALUES (?,?,?,NULL)",(rid,day,maximum))
             db.execute("""INSERT INTO journal(id,stage,request_hash,state,input_bound,output_bound,created,quote_time)
@@ -120,7 +130,7 @@ class OfflineQueryBudget:
             require(row["state"]=="reserved" and row["actual"] is None,"attempt_already_started")
             age=datetime.now(timezone.utc)-datetime.fromisoformat(row["quote_time"])
             reason=None
-            if db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]!=0:
+            if self._stopped(db):
                 reason="ledger_stopped"
             elif not self._time_ok():
                 reason="query_timeout"
@@ -186,7 +196,7 @@ class OfflineQueryBudget:
         with self.budget.transaction() as db:
             row=self._row(db,rid)
             require(row["actual"] is None and row["gen"] is not None and row["cost_fraction"] is not None,"no_corroboration_anchor")
-            stopped=bool(db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0])
+            stopped=self._stopped(db)
             require((recovery and stopped and row["state"]=="uncertain") or
                     (not recovery and row["state"]=="completion_recorded"),"invalid_settlement_state")
             data=payload.get("data") if type(payload) is dict else None

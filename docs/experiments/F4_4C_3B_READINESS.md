@@ -28,3 +28,7 @@ La demo usa exclusivamente datos ficticios. El modo read-only realiza tres GET d
 4. Comprobación manual en workspace correcto de saldo, límite sin renovación, ausencia de BYOK en toda la lista, autorrecarga, plugins/presets de pago y uso concurrente. Si no se puede demostrar un máximo total, informar explícitamente el riesgo residual y pedir autorización separada o mantener D bloqueada.
 
 La lista es diseño, no implementación ni prueba de seguridad real. No realizar inferencia real ni reactivar presupuesto en C.3B.
+
+## Cierre por el responsable — 2026-12-16
+
+468/468 VPS, demo correcta; 3 GET, 15/15 rutas, una coincidencia, slug canónico coincide con ID fechado histórico. Contexto 1048576, máximo salida 65536, máximo entrada no declarado. Tarifas extra no declaradas, caché no nula, saldo global sin verificar. Escenario token-only acumulado 2736005 nano-USD, no máximo de factura. Ledger 960/0/detenido, cero POST/reservas. C.3B aceptada con limitaciones; siguiente [C.3C ensayo durable offline](F4_4C_3C_DURABLE_QUERY.md), D sigue bloqueada.

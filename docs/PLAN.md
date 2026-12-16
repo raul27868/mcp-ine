@@ -98,3 +98,5 @@ F4.4C.1 validada por el responsable (414/414 VPS, 12 propuestas válidas/8 recha
 F4.4C.2 validada por el responsable (441/441 VPS, cuatro casos y ledger 960/0/detenido). C.3A 0.1.0 enlaza adaptador, contabilidad temporal y MCP ficticio; 451/451 offline, 39/39 escenarios (siete económicos), sin red. [Guía](experiments/F4_4C_3_INTEGRATED_OFFLINE.md). C.3B preflight/diseño de activación pendiente, D no autorizada; stop real activo.
 
 F4.4C.3A validada (451/451 VPS, 39/39 escenarios, ledger 960/0/detenido). C.3B 0.1.0 prepara [revisión de solo lectura](experiments/F4_4C_3B_READINESS.md), 468/468 offline. Pendiente informe de metadatos VPS y materialización del diseño durable; D no autorizada.
+
+F4.4C.3B cerrada y aceptada (468/468 VPS, tres GET únicamente, ledger 960/0/detenido, límite de entrada y tarifas extra incompletos). F4.4C.3C [ensayo durable](experiments/F4_4C_3C_DURABLE_QUERY.md) 0.1.0, 490/490 offline, seis escenarios. No migra ni usa el ledger real; D pendiente de nueva autorización e integración real.

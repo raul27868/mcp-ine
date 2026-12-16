@@ -170,3 +170,7 @@ Véase [plan F4.4](../docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). Desde la ra
 ## F4.4C.3B — Revisión de preparación
 
 [Guía](../docs/experiments/F4_4C_3B_READINESS.md). `python3 -m experiments.agent_live_readiness --demo` (offline), `python3 -m experiments.agent_live_readiness --read-only` (solo tres GET de metadatos). 468 pruebas offline. Sin inferencia, reservas ni acceso al ledger; D bloqueada.
+
+## F4.4C.3C — Control persistente offline
+
+[Guía](../docs/experiments/F4_4C_3C_DURABLE_QUERY.md). `python3 -m experiments.agent_durable_query --demo` desde raíz, Linux, 490 pruebas offline y seis escenarios. Usa copia histórica sintética, sin red ni ledger real. D bloqueada.
