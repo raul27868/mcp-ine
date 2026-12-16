@@ -13,7 +13,7 @@ import unicodedata
 from backend.agent.contracts import ContractError, response_format, tool_definition, TOOL_NAMES
 from backend.security.limits import MAX_INPUT_TOKENS, MAX_OUTPUT_TOKENS, MAX_LLM_CALLS, MAX_QUERY_SECONDS, MAX_QUESTION_CHARS
 
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 MAX_REQUEST_BYTES = 16_000  # independent byte budget, not token estimation
 MAX_RESPONSE_BYTES = 128 * 1024
 SYSTEM = (
@@ -177,6 +177,15 @@ class ProposalSession:
         elapsed=self.clock()-self.started
         require(0<=elapsed<MAX_QUERY_SECONDS,"query_time_limit")
 
+    def _body(self,stage,mode,view):
+        return build_body(stage,mode,self.route,self.question,view,prompt_profile=self.prompt_profile)
+
+    def _accept_projected(self,prepared,projected):
+        if self.prompt_profile is not None:
+            from backend.agent.semantic_diagnostics import shape
+            self.last_shape=shape(prepared.scope.stage,projected,prepared.mode)
+        return self.ctx.accept(prepared.scope,projected,mode=prepared.mode)
+
     def prepare(self, mode):
         try:
             require(not self.closed and self.pending is None,"adapter_not_ready")
@@ -184,7 +193,7 @@ class ProposalSession:
             require(self.prepared_count<MAX_LLM_CALLS,"proposal_call_limit")
             scope=self.ctx.scope()
             view=self.ctx.proposal_view()
-            body=build_body(scope.stage,mode,self.route,self.question,view,prompt_profile=self.prompt_profile)
+            body=self._body(scope.stage,mode,view)
             self.pending=Prepared(scope,mode,body)
             self.prepared_count+=1
             return self.pending
@@ -203,10 +212,7 @@ class ProposalSession:
             require(metadata["generation_id"] not in self.seen_generations,"duplicate_generation_id")
             self.seen_generations.add(metadata["generation_id"])
             self._time()
-            if self.prompt_profile is not None:
-                from backend.agent.semantic_diagnostics import shape
-                self.last_shape=shape(prepared.scope.stage,projected,prepared.mode)
-            outcome=self.ctx.accept(prepared.scope,projected,mode=prepared.mode)
+            outcome=self._accept_projected(prepared,projected)
             return {**outcome,**metadata,"proposal_only":True,"billing_authorized":False}
         except ContractError:
             self.close()

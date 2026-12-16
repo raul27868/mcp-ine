@@ -23,6 +23,8 @@ TABLE_NAME = "Población residente por fecha, sexo y edad"
 TERRITORY = "Madrid, Comunidad de"
 PERIOD = "2025-01-01"
 DATE = "20250101:20250101"
+OPERATION_TERMS = (OP_NAME,"ECP","población residente","población","residentes","demografía","cifras de población")
+TABLE_TERMS = ("población residente","comunidades autónomas","población por comunidad autónoma")
 QUESTION = "¿Cuál era la población residente en la Comunidad de Madrid el 1 de enero de 2025?"
 GROUP_CHOICES = {
     "Edad simple": ("Todas las edades", ["total", "todas las edades"]),
@@ -132,7 +134,7 @@ async def flow(call, report, *, proposal_handler=None):
             require(ctx.stage==stage,"stage_mismatch")
             proposal_handler(ctx,stage,"structured",json.dumps(envelope(stage,proposal,"structured")))
     try:
-        operation_terms=[OP_NAME,"ECP","población residente","población","residentes","demografía","cifras de población"]
+        operation_terms=list(OPERATION_TERMS)
         propose("interpret", {"intent":"query", "indicator":["Población residente"], "territory":[TERRITORY],
                "period":[{"kind":"date", "value":PERIOD, "scope":"Población residente"}],
                "dimensions":["Todas las edades","Total"], "operation_queries":operation_terms,
@@ -147,7 +149,7 @@ async def flow(call, report, *, proposal_handler=None):
         require(payload["truncated"] is False and payload["matches"] == len(payload["operations"]), "incomplete_operations")
         candidate = select(payload["operations"], OP_NAME, Codigo="ECP")
         op = one(ctx.load_operations(project([candidate],"operations"),complete=True))
-        terms = ["población residente","comunidades autónomas","población por comunidad autónoma"]
+        terms = list(TABLE_TERMS)
         propose("operations",{"selected_operations":[{"candidate_ref":op["ref"],"reason":"Nombre y código exactos","table_queries":terms}]})
         operation = one(ctx.selected_sources("operations"))
         payload = await get(TABLES, {"operations":[{"operation_id":operation["source_id"],"queries":terms}],"top_n":100,"det":0})

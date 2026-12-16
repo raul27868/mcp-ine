@@ -1,5 +1,9 @@
 # Historial
 
+## Agent delegated flow 0.1.0 — F4.4D.3.6 — 2026-12-17
+- D.3.5 ejecutada por responsable: interpret completo, rechazo fixed_query_policy en dimensions y operation_queries, cero MCP, coste 43.992 nano-USD, conciliación automática, total 111.960, reserva cero y scope v3 cerrado/detenido. D.3.6 autorizada offline: perfil delegated-v1 separa intención/agregación y referencias LLM de búsquedas/dimensiones canónicas Python; mantiene validadores de contexto, semántica y economía y diagnóstico sin texto bruto. 680/680 offline (23 nuevas) y 23/23 escenarios. Pendiente VPS; sin permiso nuevo, migración, gasto ni LIVE.
+- LLM Adapter 0.1.3: puntos de extensión; comportamiento legado intacto. Los tres esquemas de propuesta acotados solo en fixture, compilación validada al contrato anterior, no texto de búsqueda originado en modelo.
+
 ## Agent third query 0.1.0 — F4.4D.3.5 — 2026-12-17
 - D.3.4 aceptada por el responsable (637 pruebas y 18 escenarios VPS, ledger detenido 67968/0 según confirmación). D.3.5: tercer scope privado preparado con migración v3/backup exclusivo y archivo del segundo diario, conservación y comprobación de los dos históricos, perfil semantic-v1, canonicalización Python de términos aprobados, consentimiento fresco independiente. 657/657 pruebas offline (20 nuevas) y 18/18 escenarios semánticos. Pendiente VPS y autorización terminal; sin migración real por el asistente, gasto ni LIVE.
 - Comparador fijo 0.1.1 devuelve solo términos canónicos del conjunto Python hacia MCP; nueva inspección de los dos diarios archivados, veto de generaciones anteriores, recuperación exclusivamente terminal. Métodos anteriores siguen rechazando versión posterior.

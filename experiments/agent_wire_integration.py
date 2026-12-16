@@ -123,9 +123,12 @@ class StageDriver:
         self.deadline=monotonic()+MAX_QUERY_SECONDS
         self.recovery=None
 
+    def _new_adapter(self,ctx):
+        return ProposalSession(ctx,population.QUESTION,self.route,prompt_profile=self.prompt_profile)
+
     def __call__(self,ctx,stage,mode,raw):
         if self.adapter is None:
-            self.adapter=ProposalSession(ctx,population.QUESTION,self.route,prompt_profile=self.prompt_profile)
+            self.adapter=self._new_adapter(ctx)
         if self.adapter.ctx is not ctx or mode!="structured":
             raise AdapterError("scope_or_mode")
         prepared=self.adapter.prepare(mode)
