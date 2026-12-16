@@ -212,7 +212,7 @@ class Driver:
         if self.adapter is not None: self.adapter.close()
 
 
-async def _run(case):
+async def _run(case, *, fixture_factory=None):
     data=records()
     calls=[]
     async def call(tool,args):
@@ -221,7 +221,7 @@ async def _run(case):
         return {"tool":tool,"status":"ok","isError":False,"result":{
             "structuredContent":{"result":json.dumps(payload)},"content":[{"type":"text","text":json.dumps(payload)}]}}
     report=population.new_report()
-    with Fixture(route_kind="candidate-labels") as f:
+    with (fixture_factory() if fixture_factory is not None else Fixture(route_kind="candidate-labels")) as f:
         with f.lease(grant=True) as lease:
             driver=Driver(lease,case)
             try:

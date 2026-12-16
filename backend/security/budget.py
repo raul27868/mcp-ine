@@ -2,6 +2,7 @@
 import sqlite3
 import os
 import stat
+import json
 from datetime import datetime, timezone
 from uuid import uuid4
 from contextlib import contextmanager
@@ -88,11 +89,24 @@ class Budget:
             db.execute("INSERT INTO calls VALUES (?,?,?,NULL)", (identifier, day, maximum))
             return identifier
 
+    @staticmethod
+    def _has_query_scope(db):
+        return db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='query_scope'").fetchone() is not None
+
     def stop(self):
         """Persistent manual stop. Does not cancel or discard outstanding calls."""
         # A first-call POST holds the dispatch lock for at most its intended 15 s deadline.
         with self.transaction(timeout=25) as db:
             db.execute("UPDATE control SET stopped=1 WHERE id=1")
+            # D.2: an explicitly scoped query must be revocable even when
+            # the legacy global stop was already set. All updates are atomic.
+            if self._has_query_scope(db):
+                db.execute("""UPDATE query_scope SET state='closed',stopped=1,closed_reason='manual_stop'
+                              WHERE state IN ('fresh','active')""")
+                db.execute("""UPDATE journal SET state='uncertain',issues=?
+                              WHERE state IN ('attempted','completion_recorded')""", (json.dumps(["manual_stop"]),))
+                db.execute("""UPDATE journal SET state='blocked_before_attempt',issues=?
+                              WHERE state='reserved'""", (json.dumps(["manual_stop"]),))
 
     def check_dispatch(self, identifier):
         """Recheck immediately before a future transport sends a reserved request."""
@@ -119,6 +133,8 @@ class Budget:
     def reconcile(self, identifier, actual):
         actual = amount(actual, allow_zero=True)
         with self.transaction() as db:
+            if self._has_query_scope(db) and db.execute("SELECT 1 FROM journal WHERE id=?", (identifier,)).fetchone():
+                raise BudgetDenied("Scoped reservation requires scoped reconciliation")
             row = db.execute("SELECT reserved, actual FROM calls WHERE id=?", (identifier,)).fetchone()
             if row is None or row[1] is not None:
                 raise BudgetDenied("Unknown or settled reservation")

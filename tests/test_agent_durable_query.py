@@ -89,7 +89,7 @@ class DurableTests(unittest.TestCase):
         with self.f.lease(grant=True) as lease:
             rid,_ = a.reserve(lease,"interpret")
             with lease.budget.transaction() as db:
-                db.execute("UPDATE fixture_scope SET expires_at=?",((datetime.now(timezone.utc)-timedelta(seconds=1)).isoformat(),))
+                db.execute("UPDATE query_scope SET expires_at=?",((datetime.now(timezone.utc)-timedelta(seconds=1)).isoformat(),))
             with self.assertRaises(BudgetDenied):
                 lease.mark_attempted(rid)
             self.assertEqual(lease.status()["post_markers"],0)
@@ -214,3 +214,4 @@ class DurableTests(unittest.TestCase):
         self.assertFalse(result["real_ledger_used"])
         self.assertEqual(result["network_calls"],0)
         self.assertFalse(result["spending_authorized"])
+

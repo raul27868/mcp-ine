@@ -28,7 +28,7 @@ from experiments import agent_query_budget as accounting
 from experiments.agent_integrated_offline import FixtureDriver
 from experiments import agent_flow
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 CANDIDATE = RouteSpec("qwen/qwen4-35b-a3b","qwen/qwen4-35b-a3b-20261203","darkbloom/int4","Darkbloom")
 ROUTES = {"fictional": ROUTE, "candidate-labels": CANDIDATE}
 HISTORICAL = 960
@@ -47,7 +47,7 @@ def _integrity(db):
     require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "integrity_failed")
 
 
-def _migrate(budget, nonce, route_kind="fictional"):
+def _migrate(budget, nonce, route_kind="fictional", *, history_id=HISTORY_ID):
     """Atomic additive migration of the synthetic historical snapshot only."""
     require(route_kind in ROUTES, "unknown_fixture_route")
     with budget.transaction() as db:
@@ -55,14 +55,14 @@ def _migrate(budget, nonce, route_kind="fictional"):
         require(db.execute("PRAGMA user_version").fetchone()[0] == 0, "unexpected_version")
         require(db.execute("SELECT * FROM control").fetchall() == [(1, 1)], "historical_stop_required")
         rows = db.execute("SELECT id,day,reserved,actual FROM calls").fetchall()
-        require(len(rows) == 1 and rows[0][0] == HISTORY_ID and rows[0][3] == HISTORICAL,
+        require(len(rows) == 1 and rows[0][0] == history_id and rows[0][2] == 10_000_000 and rows[0][3] == HISTORICAL,
                 "unexpected_fixture_history")
         accounting.initialize_journal(db)
-        db.execute("""CREATE TABLE fixture_scope (
+        db.execute("""CREATE TABLE query_scope (
             id INTEGER PRIMARY KEY CHECK(id=1), nonce TEXT NOT NULL, state TEXT NOT NULL
             CHECK(state IN ('fresh','active','closed')), stopped INTEGER NOT NULL CHECK(stopped IN (0,1)),
             granted_at TEXT, expires_at TEXT, closed_reason TEXT, route_kind TEXT NOT NULL)""")
-        db.execute("INSERT INTO fixture_scope VALUES (1,?,'fresh',1,NULL,NULL,NULL,?)", (nonce,route_kind))
+        db.execute("INSERT INTO query_scope VALUES (1,?,'fresh',1,NULL,NULL,NULL,?)", (nonce,route_kind))
         db.execute("PRAGMA user_version=1")
         require(db.execute("SELECT id,day,reserved,actual FROM calls").fetchall() == rows,
                 "history_changed")
@@ -110,7 +110,7 @@ class _ScopedAccounting(accounting.OfflineQueryBudget):
     def __init__(self, budget):
         self.budget = budget
         with budget.transaction() as db:
-            kind = db.execute("SELECT route_kind FROM fixture_scope").fetchone()[0]
+            kind = db.execute("SELECT route_kind FROM query_scope").fetchone()[0]
         require(kind in ROUTES, "unknown_fixture_route")
         self.route = ROUTES[kind]
         self.cap = accounting.QUERY_CAP
@@ -121,14 +121,14 @@ class _ScopedAccounting(accounting.OfflineQueryBudget):
 
     def _stopped(self, db):
         state, stopped, expiry = db.execute(
-            "SELECT state,stopped,expires_at FROM fixture_scope WHERE id=1").fetchone()
+            "SELECT state,stopped,expires_at FROM query_scope WHERE id=1").fetchone()
         return (db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0] != 1
                 or state != "active" or stopped != 0 or expiry is None
                 or datetime.now(timezone.utc) >= datetime.fromisoformat(expiry))
 
     @staticmethod
     def _stop(db):
-        db.execute("UPDATE fixture_scope SET stopped=1 WHERE id=1")
+        db.execute("UPDATE query_scope SET stopped=1 WHERE id=1")
 
     def _admit(self, db, maximum, remaining, day):
         require(not self._stopped(db), "scope_stopped")
@@ -170,18 +170,18 @@ class _Lease:
             # Verify marker without Budget constructor making or modifying schema.
             with closing(sqlite3.connect(path)) as check:
                 require(check.execute("PRAGMA user_version").fetchone()[0] == 1, "unexpected_version")
-                require(check.execute("SELECT nonce FROM fixture_scope").fetchall() == [(nonce,)], "not_fixture")
+                require(check.execute("SELECT nonce FROM query_scope").fetchall() == [(nonce,)], "not_fixture")
                 _integrity(check)
             self.budget = Budget(path)
             self.engine = _ScopedAccounting(self.budget)
             with self.budget.transaction() as db:
-                state, stopped = db.execute("SELECT state,stopped FROM fixture_scope WHERE id=1").fetchone()
+                state, stopped = db.execute("SELECT state,stopped FROM query_scope WHERE id=1").fetchone()
                 require(db.execute("SELECT stopped FROM control WHERE id=1").fetchone() == (1,), "legacy_stop_changed")
                 if state == "active":
                     self._close_in(db, "interrupted")
                 elif state == "fresh" and grant is True and stopped == 1:
                     now = datetime.now(timezone.utc)
-                    db.execute("""UPDATE fixture_scope SET state='active', stopped=0,
+                    db.execute("""UPDATE query_scope SET state='active', stopped=0,
                         granted_at=?, expires_at=? WHERE id=1""", (now.isoformat(),
                         (now + timedelta(seconds=MAX_QUERY_SECONDS)).isoformat()))
                     self.active = True
@@ -197,7 +197,7 @@ class _Lease:
 
     @staticmethod
     def _close_in(db, reason):
-        db.execute("""UPDATE fixture_scope SET state='closed',stopped=1,closed_reason=?
+        db.execute("""UPDATE query_scope SET state='closed',stopped=1,closed_reason=?
             WHERE id=1 AND state='active'""", (reason,))
         # No marker = conservatively retain reservation; marker without anchor
         # = ambiguous; anchor allows only terminal recovery.
@@ -295,7 +295,7 @@ class _Lease:
             self._owned()
             require(not self.active, "recovery_only_after_close")
             with self.budget.transaction() as db:
-                require(db.execute("SELECT state FROM fixture_scope").fetchone() == ("closed",), "not_closed")
+                require(db.execute("SELECT state FROM query_scope").fetchone() == ("closed",), "not_closed")
             return self.engine.recover(rid, payload)
 
     def status(self):
@@ -303,8 +303,8 @@ class _Lease:
             self._owned()
             result = self.engine.status()
             with self.budget.transaction() as db:
-                state, stopped, reason = db.execute("SELECT state,stopped,closed_reason FROM fixture_scope").fetchone()
-                history = db.execute("SELECT actual FROM calls WHERE id=?", (HISTORY_ID,)).fetchone()[0]
+                state, stopped, reason = db.execute("SELECT state,stopped,closed_reason FROM query_scope").fetchone()
+                history = db.execute("SELECT COALESCE(SUM(actual),0) FROM calls WHERE id NOT IN (SELECT id FROM journal)").fetchone()[0]
                 pending = db.execute("SELECT state FROM journal JOIN calls USING(id) WHERE actual IS NULL").fetchone()
                 result.update(scope_state=state, scope_stopped=bool(stopped), closed_reason=reason,
                     historical_spent_nano_usd=history, query_spent_nano_usd=result["spent_nano_usd"]-history,

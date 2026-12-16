@@ -1,5 +1,9 @@
 # Historial
 
+## Agent Production Rehearsal 0.1.0 — F4.4D.2A
+- D.1 aceptada 512/512 VPS, 18/18 escenarios.
+- Copia privada de ledger legado mode=ro, ensayo de migración, revocación por stop administrativo y protección de reservas de ámbito frente a conciliación legada. Durable Query 0.1.2 y Agent Transport 0.1.1; TLS para GET de metadatos, sin POST real. 532/532 pruebas offline (20 nuevas), 8/8 comprobaciones. Pendiente VPS; no se migra ni autoriza ledger productivo.
+
 ## Agent Wire Integration 0.1.0 — F4.4D.1
 - C.3C aceptada, 490/490 VPS y seis escenarios según responsable.
 - Framing HTTP inyectado, gate durable de bytes exactos y POST único, GET acotado y flujo B structured con fixtures. C.2 0.1.3 y C.3C 0.1.1 amplían identidad y gate solo sintéticos. 512/512 pruebas offline (22 nuevas); 18/18 escenarios, VPS pendiente. Sin fábrica real, acceso a clave, migración ni gasto.

@@ -28,3 +28,7 @@ Esperar matched=scenarios=18, mismatches=[], network_calls=0, real_llm_calls=0, 
 ## Antes de D.2/D.3
 
 El transporte HTTP se ha ensayado sobre una conexión falsa, no sobre TLS/proveedor reales. El gate persistente se ha integrado únicamente con la copia sintética; no se ha migrado la base real ni se ha conectado este driver al MCP oficial. Debe revisarse y ensayarse la integración productiva del permiso acotado y del stop con todos los procesos, la recuperación privada sin reanudación, comprobación fresca de tarifas/saldo/workspace, límite preventivo de entrada, exactitud de ruta, compatibilidad del esquema y riesgos residuales. D.2 requiere nueva autorización específica antes de cualquier migración o inferencia; D.3 requiere además permiso de ejecución explícito. No abrir LIVE.
+
+## Cierre por el responsable — 2026-12-16
+
+512/512 VPS, 18/18 escenarios contrastados, 2 respuestas y 16 abstenciones esperadas, cero discrepancias y ledger 960/0/detenido. D.1 aceptada; D.2A [ensayo sobre copia real y metadatos GET](F4_4D_2A_PRODUCTION_REHEARSAL.md) autorizada sin gasto ni migración real.

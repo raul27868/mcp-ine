@@ -49,3 +49,5 @@ F4.4C.3B: comprobador de metadatos separado, tres GET allowlisted, sin transport
 F4.4C.3C: SQLite backup y migración aditiva versionada de una base histórica sintética, ámbito separado de permiso individual, lock Linux de proceso, journal C.2 reutilizado, parada terminal y recuperación solo contable. [Guía](experiments/F4_4C_3C_DURABLE_QUERY.md). No transporte, integración de producción ni apertura LIVE.
 
 F4.4D.1: framing HTTP con fábrica inyectada, hash de bytes finales y diario durable en copia ficticia, propuesta structured en flujo de forma oficial B, corroboración exacta/modelo/uso antes de liberar al MCP simulado. [Guía](experiments/F4_4D_1_WIRE_INTEGRATION.md). Sin fábrica real ni ledger productivo conectados.
+
+F4.4D.2A: backup privado de fuente legado SQLite de solo lectura, migración/ensayo en clones, stop administrativo revoca ámbito y conciliación legada deniega filas del journal; fábrica TLS futura usada exclusivamente para GET de metadatos. [Guía](experiments/F4_4D_2A_PRODUCTION_REHEARSAL.md). Sin permiso, driver ni migración productivos.

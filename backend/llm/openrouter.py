@@ -32,7 +32,7 @@ def _unique_pairs(pairs):
 # Two bounded path segments only; no URLs, query strings, dot segments or aliases.
 ENDPOINT_MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}/[A-Za-z0-9][A-Za-z0-9._:+@-]{0,255}")
 
-def get_json(resource, key, *, model_id=None):
+def get_json(resource, key, *, model_id=None, connection_factory=None):
     if resource == "endpoints":
         if not isinstance(model_id, str) or not ENDPOINT_MODEL_ID.fullmatch(model_id):
             raise ProviderError("Invalid endpoint model ID")
@@ -43,7 +43,8 @@ def get_json(resource, key, *, model_id=None):
         raise ProviderError("Resource not permitted")
     if not isinstance(key, str) or not key or len(key)>4096 or any(not 33<=ord(c)<=126 for c in key):
         raise ProviderError("Invalid credential format")
-    conn = http.client.HTTPSConnection(HOST, timeout=TIMEOUT, context=ssl.create_default_context())
+    conn = (http.client.HTTPSConnection(HOST, timeout=TIMEOUT, context=ssl.create_default_context())
+            if connection_factory is None else connection_factory(HOST,timeout=TIMEOUT))
     deadline = monotonic()+TIMEOUT
     try:
         conn.request("GET", path, headers={"Authorization": "Bearer "+key,

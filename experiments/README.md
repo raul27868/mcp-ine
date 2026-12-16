@@ -178,3 +178,7 @@ Véase [plan F4.4](../docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). Desde la ra
 ## F4.4D.1 — Protocolo HTTP integrado offline
 
 [Guía](../docs/experiments/F4_4D_1_WIRE_INTEGRATION.md). `python3 -m experiments.agent_wire_integration --demo` desde raíz, 512 pruebas offline y 18 escenarios. `--case success` muestra solo contabilidad sintética; no hay conexiones reales ni acceso al ledger real. D.2/D.3 bloqueadas.
+
+## F4.4D.2A — Ensayo de preparación productiva
+
+[Guía](../docs/experiments/F4_4D_2A_PRODUCTION_REHEARSAL.md). `python3 -m experiments.agent_production_rehearsal --demo` (offline), `--rehearse` (copia privada del ledger real en solo lectura), `--metadata` (tres GET). 532 pruebas offline y 8/8 comprobaciones. No se migra producción, no se autoriza POST ni gasto.

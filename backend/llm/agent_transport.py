@@ -12,7 +12,7 @@ from backend.agent.llm_adapter import Prepared, MAX_REQUEST_BYTES, MAX_RESPONSE_
 from backend.agent.contracts import ContractError
 from backend.llm.openrouter import HOST, ProviderError
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 MAX_TIMEOUT = 15
 MAX_LOOKUPS = 3
 
@@ -154,3 +154,18 @@ class StageHTTP:
                 if self.deadline-monotonic()<=2:
                     raise ProviderError("query_deadline")
                 self.pause(2)
+
+
+def verified_connection(host, *, timeout):
+    """D.2 production-capable TLS factory; D.2 has no POST caller wired to it."""
+    import os
+    import ssl
+    if host != HOST or type(timeout) not in (int,float) or not 0 < timeout <= MAX_TIMEOUT:
+        raise ProviderError("unsafe_connection_target")
+    # Python's ssl.create_default_context may honor SSLKEYLOGFILE.
+    if os.environ.get("SSLKEYLOGFILE"):
+        raise ProviderError("unsafe_tls_configuration")
+    context = ssl.create_default_context()
+    if context.verify_mode != ssl.CERT_REQUIRED or not context.check_hostname:
+        raise ProviderError("unsafe_tls_context")
+    return http.client.HTTPSConnection(HOST, timeout=timeout, context=context)
