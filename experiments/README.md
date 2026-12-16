@@ -194,3 +194,7 @@ Véase [plan F4.4](../docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). Desde la ra
 ## F4.4D.3.1 — Diagnóstico de integración
 
 [Guía](../docs/experiments/F4_4D_3_1_DIAGNOSTICS.md). `python3 -m experiments.agent_query_diagnostics --demo` (offline), `--inspect` (ledger solo lectura), `--metadata` (GET de generación ya conciliada). 577/577 offline. Sin POST, sin reactivar consulta ni habilitar LIVE.
+
+## F4.4D.3.2 — Adaptación de metadatos offline
+
+[Guía](../docs/experiments/F4_4D_3_2_METADATA_ADAPTATION.md). `python3 -m experiments.agent_metadata_adaptation --demo`, `--case observed_shape` o `--case without_residual_consent`. 599/599 offline, 16/16 escenarios. Perfil candidato solo fixture, sin gasto ni cambio del runner real.

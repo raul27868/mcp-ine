@@ -13,7 +13,7 @@ import unicodedata
 from backend.agent.contracts import ContractError, response_format, tool_definition, TOOL_NAMES
 from backend.security.limits import MAX_INPUT_TOKENS, MAX_OUTPUT_TOKENS, MAX_LLM_CALLS, MAX_QUERY_SECONDS, MAX_QUESTION_CHARS
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 MAX_REQUEST_BYTES = 16_000  # independent byte budget, not token estimation
 MAX_RESPONSE_BYTES = 128 * 1024
 SYSTEM = (
@@ -45,12 +45,19 @@ class RouteSpec:
     reported_model: str
     provider_route: str
     reported_provider: str
+    allow_requested_completion_label: bool = False
 
     def __post_init__(self):
+        require(type(self.allow_requested_completion_label) is bool,"invalid_route_spec")
         require(all(_identifier(x) for x in (self.requested_model,self.reported_model,self.provider_route)),
                 "invalid_route_spec")
         require(type(self.reported_provider) is str and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,100}",self.reported_provider),
                 "invalid_route_spec")
+
+    def completion_identity_matches(self, model, provider):
+        return provider == self.reported_provider and (
+            model == self.reported_model or
+            (self.allow_requested_completion_label and model == self.requested_model))
 
 
 @dataclass(frozen=True)
@@ -110,7 +117,7 @@ def parse_completion(raw, *, stage, mode, route):
     """Project a single final assistant message. This is not a billing decision."""
     body=_parse(raw)
     require(type(body) is dict and "error" not in body,"provider_error")
-    require(body.get("model")==route.reported_model and body.get("provider")==route.reported_provider,"reported_identity_mismatch")
+    require(route.completion_identity_matches(body.get("model"),body.get("provider")),"reported_identity_mismatch")
     identifier=body.get("id")
     require(type(identifier) is str and re.fullmatch(r"gen-[A-Za-z0-9_-]{1,200}",identifier),"invalid_generation_id")
     choices=body.get("choices")

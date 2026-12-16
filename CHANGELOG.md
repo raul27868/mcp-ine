@@ -1,5 +1,10 @@
 # Historial
 
+## Agent metadata adaptation 0.1.0 — F4.4D.3.2 — 2026-12-17
+- D.3.1 aceptada, diagnóstico real 628/130 nativos vs 220/130 normalizados, ledger 34752/0/detenido.
+- Perfil fixture durable con alias completion exacto, max de dominios concordantes, política text-only de coste nativo y avisos por null sujetos a consentimiento ficticio; retry GET 404 acotado 2/4/8 s. Defaults reales intactos.
+- 599/599 offline (22 nuevas), 16/16 escenarios. VPS pendiente; ningún nuevo scope productivo, pago o LIVE.
+
 ## Agent query diagnostics 0.1.0 — F4.4D.3.1
 - D.3 abstención y conciliación terminal según responsable; total 34.752 nano-USD, reserva cero y stop.
 - Diagnóstico de ledger cerrado solo lectura, GET de generación anclada, comparación de identidad/tokens/coste y estados desconocidos; traza acotada y preservación de código semántico previo al lookup.

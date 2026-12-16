@@ -21,7 +21,7 @@ from experiments import agent_query_budget as accounting
 from experiments import agent_mcp_population as population
 from experiments.agent_durable_query import Fixture, CANDIDATE
 
-VERSION="0.1.2"
+VERSION="0.1.3"
 FAULTS=("success","delayed_lookup","post_timeout","post_redirect","post_rate_limit","bad_json",
         "lookup_unavailable","lookup_error","charge_mismatch","wrong_model","wrong_provider",
         "schema_rejection","extra_unknown","overrun","byok","foreign_selection","different_query","preflight_denied")
@@ -113,6 +113,7 @@ def comparable(value):
 
 
 class StageDriver:
+    route=CANDIDATE
     def __init__(self,lease):
         self.lease=lease
         self.adapter=None
@@ -123,12 +124,12 @@ class StageDriver:
 
     def __call__(self,ctx,stage,mode,raw):
         if self.adapter is None:
-            self.adapter=ProposalSession(ctx,population.QUESTION,CANDIDATE)
+            self.adapter=ProposalSession(ctx,population.QUESTION,self.route)
         if self.adapter.ctx is not ctx or mode!="structured":
             raise AdapterError("scope_or_mode")
         prepared=self.adapter.prepare(mode)
         try:
-            body=wire_body(prepared,CANDIDATE)
+            body=wire_body(prepared,self.route)
         except ProviderError:
             self.adapter.close()
             raise AdapterError("wire_policy") from None

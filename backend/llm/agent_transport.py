@@ -12,7 +12,7 @@ from backend.agent.llm_adapter import Prepared, MAX_REQUEST_BYTES, MAX_RESPONSE_
 from backend.agent.contracts import ContractError
 from backend.llm.openrouter import HOST, ProviderError
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 MAX_TIMEOUT = 15
 MAX_LOOKUPS = 3
 
@@ -139,21 +139,25 @@ class StageHTTP:
         self.identifier=generation_id(parsed.get("id"))
         return raw,parsed
 
+    lookup_delays=(2,2)
+
     def generation(self):
         identifier=generation_id(self.identifier)
         if self.lookups:
             raise ProviderError("lookup_already_attempted")
-        for attempt in range(MAX_LOOKUPS):
+        attempts=len(self.lookup_delays)+1
+        for attempt in range(attempts):
             self.lookups+=1
             try:
                 return self._exchange("GET","/api/v1/generation?id="+quote(identifier,safe=""))[1]
             except HTTPStatus as exc:
-                if exc.status!=404 or attempt+1==MAX_LOOKUPS:
+                if exc.status!=404 or attempt+1==attempts:
                     raise
                 # A lookup is read-only; a POST never repeats, regardless of fault.
-                if self.deadline-monotonic()<=2:
+                delay=self.lookup_delays[attempt]
+                if self.deadline-monotonic()<=delay:
                     raise ProviderError("query_deadline")
-                self.pause(2)
+                self.pause(delay)
 
 
 def verified_connection(host, *, timeout):

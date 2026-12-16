@@ -22,7 +22,7 @@ from backend.security.preflight import Quote, bounds, MAX_EVIDENCE_AGE
 from backend.security.pricing import dollars, ceil_fraction, NANO
 from experiments.agent_llm_adapter import ROUTE
 
-VERSION = "0.1.3"
+VERSION = "0.1.4"
 QUERY_CAP = 10_000_000  # 0.01 USD, fixture only, NOT approval of real spend
 QUERY_INPUT_CAP = 60_000
 QUERY_OUTPUT_CAP = 9_000
@@ -164,7 +164,7 @@ class OfflineQueryBudget:
             cost=dollars(usage.get("cost"))
             # Fraction text retains exact cost, not a pre-rounded approximation.
             p,c,t=(count(usage.get(k)) for k in ("prompt_tokens","completion_tokens","total_tokens"))
-            identity=(completion.get("model")==self.route.reported_model and completion.get("provider")==self.route.reported_provider)
+            identity=self.route.completion_identity_matches(completion.get("model"),completion.get("provider"))
             usage_ok=("error" not in completion and p is not None and c is not None and t==p+c)
             sem=None if semantic_valid is None and usage_ok else int(semantic_valid is True and usage_ok)
             with self.budget.transaction() as db:
@@ -193,6 +193,24 @@ class OfflineQueryBudget:
                     and row["semantic_ok"] is None,"semantic_not_pending")
             db.execute("UPDATE journal SET semantic_ok=? WHERE id=?",(int(valid),rid))
 
+    def _usage_controls(self,row,data,cost):
+        issues=[]
+        counts=[]
+        for name,field,native,bound in (("prompt","tokens_prompt","native_tokens_prompt","input_bound"),
+                                         ("completion","tokens_completion","native_tokens_completion","output_bound")):
+            reported=row["reported_"+name]; remote=count(data.get(field)); native_count=count(data.get(native))
+            if reported is None or remote is None or native_count is None or reported!=remote:
+                issues.append(name+"_usage_unverified")
+                counts.append(None)
+            else:
+                n=max(reported,native_count)
+                counts.append(n)
+                if n>row[bound]: issues.append(name+"_bound_exceeded")
+        for key in EXTRAS:
+            if count(data.get(key))!=0:
+                issues.append("extra_usage_unknown_or_nonzero:"+key)
+        return counts,issues,[]
+
     def _settle(self,rid,payload,*,recovery):
         with self.budget.transaction() as db:
             row=self._row(db,rid)
@@ -216,20 +234,8 @@ class OfflineQueryBudget:
             if not row["identity_ok"] or data.get("model")!=self.route.reported_model or data.get("provider_name")!=self.route.reported_provider:
                 issues.append("identity_mismatch")
             if not row["semantic_ok"]: issues.append("invalid_proposal_or_usage")
-            counts=[]
-            for name,field,native,bound in (("prompt","tokens_prompt","native_tokens_prompt","input_bound"),
-                                             ("completion","tokens_completion","native_tokens_completion","output_bound")):
-                reported=row["reported_"+name]; remote=count(data.get(field)); native_count=count(data.get(native))
-                if reported is None or remote is None or native_count is None or reported!=remote:
-                    issues.append(name+"_usage_unverified")
-                    counts.append(None)
-                else:
-                    n=max(reported,native_count)
-                    counts.append(n)
-                    if n>row[bound]: issues.append(name+"_bound_exceeded")
-            for key in EXTRAS:
-                if count(data.get(key))!=0:
-                    issues.append("extra_usage_unknown_or_nonzero:"+key)
+            counts,usage_issues,warnings=self._usage_controls(row,data,cost)
+            issues.extend(usage_issues)
             total,used_i,used_o=db.execute("""SELECT COALESCE(SUM(c.actual),0),
                 COALESCE(SUM(j.accounted_prompt),0),COALESCE(SUM(j.accounted_completion),0)
                 FROM journal j JOIN calls c ON c.id=j.id""").fetchone()
@@ -242,8 +248,10 @@ class OfflineQueryBudget:
             db.execute("UPDATE calls SET actual=? WHERE id=?",(actual,rid))
             state="settled_stopped" if issues else "settled"
             db.execute("""UPDATE journal SET state=?,accounted_prompt=?,accounted_completion=?,issues=?,settled_at=?
-                WHERE id=?""",(state,*counts,json.dumps(issues),utc(),rid))
-            return {"status":state,"actual_nano_usd":actual,"proposal_may_continue":not issues,"issues":issues}
+                WHERE id=?""",(state,*counts,json.dumps(issues+["warning:"+w for w in warnings]),utc(),rid))
+            result={"status":state,"actual_nano_usd":actual,"proposal_may_continue":not issues,"issues":issues}
+            if warnings: result["warnings"]=warnings
+            return result
 
     def settle(self,rid,payload):
         return self._settle(rid,payload,recovery=False)

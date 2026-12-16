@@ -28,7 +28,7 @@ from experiments import agent_query_budget as accounting
 from experiments.agent_integrated_offline import FixtureDriver
 from experiments import agent_flow
 
-VERSION = "0.1.3"
+VERSION = "0.1.4"
 CANDIDATE = RouteSpec("qwen/qwen4-35b-a3b","qwen/qwen4-35b-a3b-20261203","darkbloom/int4","Darkbloom")
 ROUTES = {"fictional": ROUTE, "candidate-labels": CANDIDATE}
 HISTORICAL = 960
@@ -155,6 +155,9 @@ class _Lease:
         require(root.name.startswith("ine-durable-fixture-"), "not_fixture")
         return root, root / DB_NAME, root / "lease.lock"
 
+    def _accounting_engine(self,budget):
+        return _ScopedAccounting(budget)
+
     def __init__(self, root, nonce, *, grant):
         self.pid = os.getpid()
         self.mutex = threading.RLock()
@@ -179,7 +182,7 @@ class _Lease:
                 require(check.execute("SELECT nonce FROM query_scope").fetchall() == [(nonce,)], "not_fixture")
                 _integrity(check)
             self.budget = Budget(path)
-            self.engine = _ScopedAccounting(self.budget)
+            self.engine = self._accounting_engine(self.budget)
             with self.budget.transaction() as db:
                 state, stopped = db.execute("SELECT state,stopped FROM query_scope WHERE id=1").fetchone()
                 require(db.execute("SELECT stopped FROM control WHERE id=1").fetchone() == (1,), "legacy_stop_changed")

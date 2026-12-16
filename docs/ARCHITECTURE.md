@@ -57,3 +57,5 @@ F4.4D.2B: migración productiva aditiva con backup privado e inspección de solo
 F4.4D.3: ejecutor de consola fijo que enlaza metadata autenticada y driver TLS con flujo MCP pinneado, permiso temporal y ledger migrado; resumen privado y recuperación terminal por GET. Sin generalización de preguntas, servicio web ni LIVE. [Guía](experiments/F4_4D_3_FIRST_QUERY.md); validación real pendiente.
 
 F4.4D.3.1: proyección de ancla contable local en lectura estricta y metadatos GET de la generación conciliada, comparación de dominios de tokens y coste; conserva código de rechazo y datos acotados del completion previo al lookup en futuras trazas. Sin cambio de política ni reanudación. [Guía](experiments/F4_4D_3_1_DIAGNOSTICS.md).
+
+F4.4D.3.2: hooks de identidad/uso/retry con defaults históricos intactos; perfil adaptado limitado a fixture durable, alias explícito de completion, dominios de tokens diferenciados, verificación de bytes texto-only y advertencias persistentes. [Guía](experiments/F4_4D_3_2_METADATA_ADAPTATION.md). Segundo scope productivo no implementado.

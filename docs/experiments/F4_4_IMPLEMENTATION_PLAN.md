@@ -45,3 +45,5 @@ Actualización 2026-12-16: D.2A aceptada (532/532 VPS, 8/8 controles). D.2B [gat
 Actualización 2026-12-16: D.2B aceptada por responsable (547/547 VPS, migración v1 verificadas, scope fresh detenido, 960/0). D.3 [primera consulta integrada privada](F4_4D_3_FIRST_QUERY.md) preparada, 565/565 offline y 4/4 escenarios. Ejecución solo con autorización local nueva; recuperación terminal y evaluación pendientes en VPS; sin LIVE.
 
 Actualización: D.3 realizada por el responsable; abstención en interpret, cero tools/call, conciliación terminal 33.792 nano-USD, acumulado 34.752, reserva cero, detenido. D.3 abierta. [D.3.1 diagnóstico](F4_4D_3_1_DIAGNOSTICS.md) 577/577 offline, ajuste de trazabilidad y diagnóstico real de solo lectura/GET pendiente; no nuevo POST, no relajación de controles.
+
+Actualización 2026-12-17: D.3.1 aceptada (577/577 VPS, diagnóstico completo, ledger 34752/0/detenido); D.3.2 [perfil adaptado offline](F4_4D_3_2_METADATA_ADAPTATION.md) preparado, 599/599 y 16/16 casos. Validación VPS pendiente; no nuevo permiso, política real anterior intacta, D.3.3 no autorizada, LIVE bloqueado.

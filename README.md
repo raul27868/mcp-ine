@@ -67,3 +67,5 @@ F0 y F1 aprobadas y preparación mínima del VPS validada según el responsable.
 [F4.4D.3 — primera consulta integrada privada](docs/experiments/F4_4D_3_FIRST_QUERY.md): D.2B aceptada (547/547 y migración verificada por responsable). Ejecutor 0.1.0 preparado, 565/565 offline, 4/4 casos, pendiente VPS y consentimiento específico en terminal; no LIVE.
 
 [F4.4D.3.1 — diagnóstico de integración](docs/experiments/F4_4D_3_1_DIAGNOSTICS.md): D.3 ejecutada, abstención y conciliación terminal (33.792 nano-USD, total 34.752, stop). Diagnóstico local/GET y ajuste de trazabilidad 0.1.0, 577/577 offline; evidencia VPS pendiente, no se reabre permiso.
+
+[F4.4D.3.2 — adaptación de metadatos](docs/experiments/F4_4D_3_2_METADATA_ADAPTATION.md): D.3.1 cerrada por responsable (577/577 VPS y diagnóstico confirmado); nuevo perfil exclusivamente offline, 599/599 y 16/16 escenarios. Ledger real bloqueado, nuevo intento no autorizado.
