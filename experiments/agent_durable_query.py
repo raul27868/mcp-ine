@@ -155,6 +155,8 @@ class _Lease:
         require(root.name.startswith("ine-durable-fixture-"), "not_fixture")
         return root, root / DB_NAME, root / "lease.lock"
 
+    schema_version = 1
+
     def _accounting_engine(self,budget):
         return _ScopedAccounting(budget)
 
@@ -178,7 +180,7 @@ class _Lease:
             self.fd = fd
             # Verify marker without Budget constructor making or modifying schema.
             with closing(sqlite3.connect(path)) as check:
-                require(check.execute("PRAGMA user_version").fetchone()[0] == 1, "unexpected_version")
+                require(check.execute("PRAGMA user_version").fetchone()[0] == self.schema_version, "unexpected_version")
                 require(check.execute("SELECT nonce FROM query_scope").fetchall() == [(nonce,)], "not_fixture")
                 _integrity(check)
             self.budget = Budget(path)

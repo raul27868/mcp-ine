@@ -78,12 +78,13 @@ def _consent():
     return observed,answer
 
 
-async def _run(root,permit,key,*,args,driver_factory=gate.ProductionDriver,sdk=None):
+async def _run(root,permit,key,*,args,driver_factory=gate.ProductionDriver,sdk=None,
+               lease_factory=gate._ProductionLease,inspect=gate.inspect,history=durable.HISTORICAL):
     """Private runner; caller must authenticate fresh metadata and new consent."""
     started=monotonic()
     report=population.new_report()
     stages=[]
-    lease=gate._ProductionLease(root,permit)
+    lease=lease_factory(root,permit)
     with lease:
         driver=driver_factory(lease,permit,key)
         try:
@@ -92,7 +93,7 @@ async def _run(root,permit,key,*,args,driver_factory=gate.ProductionDriver,sdk=N
             driver.close()
             stages=driver.trace
         counts=lease.status()
-    status=gate.inspect(root)
+    status=inspect(root)
     # A committed marker is not proof that HTTP reached the provider.
     report.pop("real_llm_calls",None)
     report.update(version=VERSION,mode="private-integrated-one-query",
@@ -100,7 +101,7 @@ async def _run(root,permit,key,*,args,driver_factory=gate.ProductionDriver,sdk=N
                   post_attempt_markers=status["post_markers"],maximum_real_cost_verified=False,
                   exact_route_verified=False,live_ready=False,inference_enabled=False,
                   no_further_spending_authorized=True,elapsed_seconds=round(monotonic()-started,3),
-                  query_spent_nano_usd=status["spent_nano_usd"]-durable.HISTORICAL,
+                  query_spent_nano_usd=status["spent_nano_usd"]-history,
                   accounted_prompt_tokens=counts["accounted_prompt_tokens"],
                   accounted_completion_tokens=counts["accounted_completion_tokens"],
                   unverified_usage_calls=counts["unverified_usage_calls"])
@@ -166,10 +167,10 @@ def _lookup(key,identifier):
     return protocol.generation()
 
 
-def _recover(root,*,lookup):
+def _recover(root,*,lookup,lease_factory=_RecoveryLease):
     result={"version":VERSION,"mode":"terminal-recovery","post_attempts":0,
             "spending_authorized":False,"proposal_may_continue":False,"live_ready":False}
-    with _RecoveryLease(root) as lease:
+    with lease_factory(root) as lease:
         with lease.budget.transaction() as db:
             rows=db.execute("""SELECT j.id,j.gen,j.state,j.cost_fraction,j.attempted
                        FROM journal j JOIN calls c ON j.id=c.id WHERE c.actual IS NULL""").fetchall()

@@ -112,3 +112,6 @@ F4.4D.2B cerrada (547/547 VPS, migración v1 fresh/stopped, 960/0/detenido, seg�
 D.3: primer POST interpret autorizado por responsable, lookup fallido, abstención y recuperación terminal conciliada (33.792 nano-USD, acumulado 34.752, reserva 0, stop; cero tools/call). D.3 sigue abierta. D.3.1 [diagnóstico y ajuste](experiments/F4_4D_3_1_DIAGNOSTICS.md) 0.1.0, 577/577 offline. Solo lectura/GET y trazabilidad, sin relajación de gates ni nuevo POST; evidencia real pendiente.
 
 D.3.1 aceptada (577/577 VPS, 628/130 completion y nativos frente a 220/130 normalizados, ledger 34752/0/detenido). D.3.2 [adaptación de metadatos](experiments/F4_4D_3_2_METADATA_ADAPTATION.md) 0.1.0 preparada, 599/599 offline, 16/16 escenarios; perfil acotado offline y riesgo residual explícito de null, política real anterior intacta. D.3.3 requiere nuevo permiso y aprobación, sin LIVE.
+
+
+D.3.2 aceptada por el responsable el 2026-12-17 (599/599 VPS, 16/16 escenarios, ledger 34752/0/detenido). D.3.3 — segundo scope privado preparado, 615/615 pruebas offline (16 nuevas); migración v2 con archivo íntegro del primer scope y backup exclusivo, consentimiento independiente y específico de metadatos residuales. Pendiente validación VPS y nueva autorización en terminal. Sin gasto por el asistente ni LIVE. [Guía](experiments/F4_4D_3_3_SECOND_QUERY.md).

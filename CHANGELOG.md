@@ -1,5 +1,9 @@
 # Historial
 
+## Agent second query 0.1.0 — F4.4D.3.3 — 2026-12-17
+- D.3.2 aceptada por el responsable el 2026-12-17 (599/599 VPS, 16/16 escenarios, ledger 34752/0/detenido). D.3.3 — segundo scope privado preparado, 615/615 pruebas offline (16 nuevas); migración v2 con archivo íntegro del primer scope y backup exclusivo, consentimiento independiente y específico de metadatos residuales. Pendiente validación VPS y nueva autorización en terminal. Sin gasto por el asistente ni LIVE.
+- Gate v2: comparación exacta de gasto acumulado de clave; perfil adaptado y retry GET acotado, nuevo informe privado, recuperación terminal, sin repetición POST. La política histórica permanece estricta.
+
 ## Agent metadata adaptation 0.1.0 — F4.4D.3.2 — 2026-12-17
 - D.3.1 aceptada, diagnóstico real 628/130 nativos vs 220/130 normalizados, ledger 34752/0/detenido.
 - Perfil fixture durable con alias completion exacto, max de dominios concordantes, política text-only de coste nativo y avisos por null sujetos a consentimiento ficticio; retry GET 404 acotado 2/4/8 s. Defaults reales intactos.

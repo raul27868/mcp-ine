@@ -82,3 +82,6 @@ No se autoriza despliegue remoto ni gasto en F0. Referencias Cloudflare: https:/
 - DEC-053 — D.3 ejecutada por responsable: abstención wire_lookup_failed en interpret, recuperación settled_stopped (33.792 nano-USD, acumulado 34.752, reservas 0); Activity coincide en coste redondeado. D.3 abierta. Responsable autoriza D.3.1 diagnóstico GET/solo lectura y corrección de trazabilidad, 577/577 offline; evidencia VPS pendiente, no nuevo POST ni relajación de gates.
 
 - DEC-054 — D.3.1 aceptada por responsable (577/577 VPS, diagnóstico real y ledger 34752/0/detenido). Autoriza D.3.2 offline: adaptación explícita de identidad/contadores y política condicional de metadatos nulos como advertencias con consentimiento simulado, sin alterar la política real. 599/599 y 16/16 casos. Nuevo permiso, autorización residual específica y ejecución real pendientes.
+
+
+- DEC-055 — D.3.2 aceptada por el responsable el 2026-12-17 (599/599 VPS, 16/16 escenarios, ledger 34752/0/detenido). D.3.3 — segundo scope privado preparado, 615/615 pruebas offline (16 nuevas); migración v2 con archivo íntegro del primer scope y backup exclusivo, consentimiento independiente y específico de metadatos residuales. Pendiente validación VPS y nueva autorización en terminal. Sin gasto por el asistente ni LIVE. [Guía](experiments/F4_4D_3_3_SECOND_QUERY.md).

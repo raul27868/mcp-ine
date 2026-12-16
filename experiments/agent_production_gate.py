@@ -21,6 +21,7 @@ from uuid import uuid4
 from backend.config import private_directory
 from backend.security.budget import Budget, BudgetDenied
 from backend.security.preflight import Quote, bounds
+from backend.security.pricing import dollars, NANO
 from backend.llm.agent_transport import StageHTTP, verified_connection
 from experiments import agent_durable_query as durable
 from experiments import agent_production_rehearsal as review
@@ -124,14 +125,20 @@ class Permission:
 
 
 def permission(payloads,*,observed_at,metadata_started_at,confirmation):
+    return _permission(payloads,observed_at=observed_at,metadata_started_at=metadata_started_at,
+                       confirmation=confirmation,expected_confirmation=TRIAL_CONFIRM,history=960)
+
+def _permission(payloads,*,observed_at,metadata_started_at,confirmation,expected_confirmation,history):
     """Pure gate. Both timestamps and manual checks must be genuine in D.3."""
-    require(confirmation==TRIAL_CONFIRM,"authorization_missing")
+    require(confirmation==expected_confirmation,"authorization_missing")
     now=datetime.now(timezone.utc)
     for stamp in (observed_at,metadata_started_at):
         require(isinstance(stamp,datetime) and stamp.tzinfo is not None and
                 0<=(now-stamp).total_seconds()<60,"stale_evidence")
     report=review.inspect_metadata(payloads)
-    checks=report["checks"]
+    checks=dict(report["checks"])
+    if history!=960:
+        checks["key_usage_matches_historical_ledger_to_nano"]=dollars(report["key"]["usage_usd"])*NANO==history
     allowed={"route_prompt_limit_explicit_sufficient","all_listed_extra_rates_explicit_zero"}
     require(all(v is True or (k in allowed and v is False) for k,v in checks.items()),"metadata_checks")
     require(all(v is True for v in report["d2_checks"].values()),"candidate_changed")
