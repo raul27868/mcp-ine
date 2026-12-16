@@ -65,3 +65,5 @@ F0 y F1 aprobadas y preparación mínima del VPS validada según el responsable.
 [F4.4D.2B — gate productivo y migración detenida](docs/experiments/F4_4D_2B_PRODUCTION_GATE.md), 547/547 offline, 3/3 escenarios. D.2A aceptada; D.2B pendiente de pruebas/migración local explícita sin gasto. D.3 y LIVE bloqueadas.
 
 [F4.4D.3 — primera consulta integrada privada](docs/experiments/F4_4D_3_FIRST_QUERY.md): D.2B aceptada (547/547 y migración verificada por responsable). Ejecutor 0.1.0 preparado, 565/565 offline, 4/4 casos, pendiente VPS y consentimiento específico en terminal; no LIVE.
+
+[F4.4D.3.1 — diagnóstico de integración](docs/experiments/F4_4D_3_1_DIAGNOSTICS.md): D.3 ejecutada, abstención y conciliación terminal (33.792 nano-USD, total 34.752, stop). Diagnóstico local/GET y ajuste de trazabilidad 0.1.0, 577/577 offline; evidencia VPS pendiente, no se reabre permiso.

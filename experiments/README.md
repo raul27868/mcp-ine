@@ -190,3 +190,7 @@ Véase [plan F4.4](../docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). Desde la ra
 ## F4.4D.3 — Primera consulta integrada privada
 
 [Guía](../docs/experiments/F4_4D_3_FIRST_QUERY.md). `python3 -m experiments.agent_first_query --demo` (offline), `--inspect` (ledger solo lectura). `--execute` únicamente con Python del SDK oficial, terminal del responsable y nueva autorización; `--recover` solo conciliación terminal GET. 565/565 offline, 4/4 casos. No repetir ejecución, no LIVE.
+
+## F4.4D.3.1 — Diagnóstico de integración
+
+[Guía](../docs/experiments/F4_4D_3_1_DIAGNOSTICS.md). `python3 -m experiments.agent_query_diagnostics --demo` (offline), `--inspect` (ledger solo lectura), `--metadata` (GET de generación ya conciliada). 577/577 offline. Sin POST, sin reactivar consulta ni habilitar LIVE.

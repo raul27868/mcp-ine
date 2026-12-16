@@ -1,5 +1,10 @@
 # Historial
 
+## Agent query diagnostics 0.1.0 — F4.4D.3.1
+- D.3 abstención y conciliación terminal según responsable; total 34.752 nano-USD, reserva cero y stop.
+- Diagnóstico de ledger cerrado solo lectura, GET de generación anclada, comparación de identidad/tokens/coste y estados desconocidos; traza acotada y preservación de código semántico previo al lookup.
+- 577/577 offline (12 nuevas); evidencia VPS pendiente. Sin gasto, nueva autorización, cambio de política ni LIVE.
+
 ## Agent first query 0.1.0 — F4.4D.3 — 2026-12-16
 - D.2B aceptada: 547/547 VPS y migración detenida confirmada por responsable.
 - Runner privado fijo, consentimiento TTY, metadata y POST con misma clave en memoria, MCP pinneado, cierre irreversible y recuperación terminal GET. Resumen privado exclusivo.

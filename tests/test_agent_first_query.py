@@ -153,7 +153,8 @@ class RunnerTests(FixtureMixin,unittest.TestCase):
                 c,g=durable.accounting.fixture(stage,route=durable.CANDIDATE)
                 c["choices"]=[{"index":0,"finish_reason":"stop","message":json.loads(raw)}]
                 if fault=="unknown_usage": g["data"]["num_media_prompt"]=None
-                wire=integration.ScriptedWire(c,g,None)
+                if fault=="identity_and_lookup_failure": c["model"]="fixture/other"
+                wire=integration.ScriptedWire(c,g,"lookup_unavailable" if fault=="identity_and_lookup_failure" else None)
                 wires.append(wire)
                 self.factory=wire
                 self.pause=lambda _:None
@@ -188,3 +189,16 @@ class RunnerTests(FixtureMixin,unittest.TestCase):
         self.assertEqual(calls,0)
         self.assertEqual(r["ledger"]["spent_nano_usd"],60960)
         self.assertEqual(r["ledger"]["scope_state"],"closed")
+
+
+    def test_trace_preserves_failure_before_lookup(self):
+        r,wires,calls=self.exercise(fault="identity_and_lookup_failure")
+        self.assertEqual(r["status"],"abstain")
+        self.assertEqual(r["reason"],"wire_lookup_failed")
+        self.assertEqual(calls,0)
+        trace=r["stage_trace"][0]
+        self.assertEqual(trace["proposal_validation_code"],"reported_identity_mismatch")
+        self.assertEqual(trace["completion_metadata"]["model"],"fixture/other")
+        self.assertEqual(trace["lookup_http_status"],404)
+        self.assertEqual(trace["lookup_attempts"],3)
+        self.assertFalse(trace["downstream_released"])

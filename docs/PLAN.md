@@ -108,3 +108,5 @@ F4.4D.1 aceptada (512/512 VPS, 18/18 escenarios, ledger 960/0/detenido). D.2A [e
 F4.4D.2A aceptada (532/532 VPS, 8/8 controles). D.2B [gate productivo y migración detenida](experiments/F4_4D_2B_PRODUCTION_GATE.md) 0.1.0, 547/547 offline, 3/3 escenarios. Migración solo por confirmación local explícita sin gasto, pendiente VPS; D.3 requiere runner autorizado y aceptación nueva.
 
 F4.4D.2B cerrada (547/547 VPS, migración v1 fresh/stopped, 960/0/detenido, según responsable). D.3 [primera consulta integrada privada](experiments/F4_4D_3_FIRST_QUERY.md) preparada, 565/565 offline y 4/4 casos. Ejecución por responsable con autorización local específica y riesgo residual, aún no realizada. No LIVE.
+
+D.3: primer POST interpret autorizado por responsable, lookup fallido, abstención y recuperación terminal conciliada (33.792 nano-USD, acumulado 34.752, reserva 0, stop; cero tools/call). D.3 sigue abierta. D.3.1 [diagnóstico y ajuste](experiments/F4_4D_3_1_DIAGNOSTICS.md) 0.1.0, 577/577 offline. Solo lectura/GET y trazabilidad, sin relajación de gates ni nuevo POST; evidencia real pendiente.

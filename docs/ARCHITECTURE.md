@@ -55,3 +55,5 @@ F4.4D.2A: backup privado de fuente legado SQLite de solo lectura, migración/ens
 F4.4D.2B: migración productiva aditiva con backup privado e inspección de solo lectura, scope detenido, driver compartido D.1 y punto de inyección en MCP B, política de permiso temporal. No runner real D.3 ni ejecución de pago. [Guía](experiments/F4_4D_2B_PRODUCTION_GATE.md).
 
 F4.4D.3: ejecutor de consola fijo que enlaza metadata autenticada y driver TLS con flujo MCP pinneado, permiso temporal y ledger migrado; resumen privado y recuperación terminal por GET. Sin generalización de preguntas, servicio web ni LIVE. [Guía](experiments/F4_4D_3_FIRST_QUERY.md); validación real pendiente.
+
+F4.4D.3.1: proyección de ancla contable local en lectura estricta y metadatos GET de la generación conciliada, comparación de dominios de tokens y coste; conserva código de rechazo y datos acotados del completion previo al lookup en futuras trazas. Sin cambio de política ni reanudación. [Guía](experiments/F4_4D_3_1_DIAGNOSTICS.md).

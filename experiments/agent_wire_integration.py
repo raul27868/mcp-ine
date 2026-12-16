@@ -12,7 +12,8 @@ from time import monotonic
 
 from backend.agent.llm_adapter import ProposalSession, AdapterError
 from backend.agent.contracts import ContractError
-from backend.llm.agent_transport import StageHTTP, wire_body
+from backend.llm.agent_transport import HTTPStatus, StageHTTP, wire_body
+from backend.llm.diagnostic_metadata import completion_summary
 from backend.llm.openrouter import HOST, ProviderError
 from backend.security.budget import BudgetDenied
 from backend.security.limits import MAX_QUERY_SECONDS
@@ -20,7 +21,7 @@ from experiments import agent_query_budget as accounting
 from experiments import agent_mcp_population as population
 from experiments.agent_durable_query import Fixture, CANDIDATE
 
-VERSION="0.1.1"
+VERSION="0.1.2"
 FAULTS=("success","delayed_lookup","post_timeout","post_redirect","post_rate_limit","bad_json",
         "lookup_unavailable","lookup_error","charge_mismatch","wrong_model","wrong_provider",
         "schema_rejection","extra_unknown","overrun","byok","foreign_selection","different_query","preflight_denied")
@@ -152,6 +153,8 @@ class StageDriver:
         except (BudgetDenied,sqlite3.Error):
             self.adapter.close()
             raise AdapterError("completion_not_recorded") from None
+        trace["completion_metadata"]=completion_summary(completion)
+        trace["completion_usage_shape_accepted"]=anchor["semantic_pending"]
         semantic_error=None
         try:
             self.adapter.consume(prepared,received)
@@ -160,6 +163,7 @@ class StageDriver:
                 raise AdapterError("fixed_query_policy")
         except ContractError as exc:
             semantic_error=exc
+        trace["proposal_validation_code"]=semantic_error.code if semantic_error is not None else "accepted"
         try:
             if anchor["semantic_pending"]:
                 self.lease.record_semantic(rid,semantic_error is None)
@@ -168,7 +172,9 @@ class StageDriver:
             raise AdapterError("semantic_journal_failed") from None
         try:
             generation=protocol.generation()
-        except ProviderError:
+        except ProviderError as exc:
+            trace["lookup_attempts"]=protocol.lookups
+            trace["lookup_http_status"]=exc.status if isinstance(exc,HTTPStatus) else None
             self.lease.uncertain(rid,"lookup_unavailable")
             self.lookup_failed(rid)
             self.adapter.close()
