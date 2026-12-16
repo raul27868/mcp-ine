@@ -166,3 +166,7 @@ Véase [plan F4.4](../docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). Desde la ra
 ## F4.4C.3A — Integración offline
 
 [Guía](../docs/experiments/F4_4C_3_INTEGRATED_OFFLINE.md). `python3 -m experiments.agent_integrated_offline --demo`, 451 pruebas, 39 escenarios; solo datos y costes ficticios. `--case success` detalle. D bloqueada.
+
+## F4.4C.3B — Revisión de preparación
+
+[Guía](../docs/experiments/F4_4C_3B_READINESS.md). `python3 -m experiments.agent_live_readiness --demo` (offline), `python3 -m experiments.agent_live_readiness --read-only` (solo tres GET de metadatos). 468 pruebas offline. Sin inferencia, reservas ni acceso al ledger; D bloqueada.

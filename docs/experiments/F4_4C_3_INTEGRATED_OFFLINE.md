@@ -35,3 +35,7 @@ Antes de D, completar una revisión separada **solo de lectura** y diseño durab
 6. Si persiste cualquier impedimento, no ejecutar D. Requiere aprobación explícita nueva y evidencia fresca, no solo el OK de las 451 pruebas. El gate final debe devolver bloqueado por defecto.
 
 D y LIVE no autorizados. C.3A termina en ensayo offline; C.3B (preflight de metadatos y diseño del protocolo real) es el siguiente punto de control, no implica gasto.
+
+## Validación del responsable — 2026-12-16
+
+451/451 VPS, 39/39 escenarios, 2 respuestas, 1 aclaración, 36 abstenciones y siete fallos económicos conforme esperado. Sin red, LLM/MCP real ni ledger real; éste conserva 960/0/detenido. C.3A aceptada. Siguiente punto de revisión: [C.3B](F4_4C_3B_READINESS.md).

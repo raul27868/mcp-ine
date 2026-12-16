@@ -1,5 +1,9 @@
 # Historial
 
+## Agent Live Readiness 0.1.0 — F4.4C.3B
+- C.3A validada 451/451 VPS, 39/39 casos, ledger real bloqueado.
+- Preflight de metadatos GET, demo offline, revisión de tarifas y límites; nunca autoriza inferencia. Diseño durable pendiente. 468/468 pruebas offline (17 nuevas); pendiente informe VPS.
+
 ## Agent Integrated Offline 0.1.0 — F4.4C.3A
 - C.2 validada 441/441 VPS, cuatro casos y ledger intacto. Integración offline de propuesta, contabilidad y MCP ficticio; ancla de completion antes de semántica (Query Budget 0.1.1), puntos de inyección Python (Flow y MCP Population 0.1.1), sin liberar propuesta antes de conciliación. CLI anteriores mantienen comportamiento.
 - 10 nuevas pruebas, 451/451 offline y 39/39 escenarios; sin red ni ledger real, C.3B y D pendientes. [Guía](docs/experiments/F4_4C_3_INTEGRATED_OFFLINE.md).

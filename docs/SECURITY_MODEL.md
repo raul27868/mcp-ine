@@ -22,3 +22,5 @@ F4.4C.1: no cliente HTTP ni clave, sin ledger ni LIVE; vistas de datos sin IDs o
 F4.4C.2: base temporal sin ruta configurable, ninguna clave o red, marcador único, incertidumbre retiene reserva y stop, liquidación exacta corroborada incluso si invalida propuesta, recuperación no reabre presupuesto. Cuotas y tarifas ficticias no prueban máximo real. Persistencia real, gate de envío, concurrencia y reactivación explícita aún pendientes.
 
 F4.4C.3A: ancla de completion previa a validación semántica y liberación solo tras conciliación simulada, no ejecutar nuevas fases ante incertidumbre, stop temporal al cierre. C.3B requiere revisión fresca de metadatos/fees, consentimiento y diseño durable separado con lock, sin borrar ledger ni activar LIVE. No confundir prueba offline con máximo de factura real.
+
+F4.4C.3B: inspección GET sin reserva ni POST; estados de tarifa desconocida explícitos, estimación exclusivamente de tokens y sin límite de factura garantizado. Siempre live_ready=false. Plan de diario durable, exclusión mutua, recuperación y permiso separado sin reset de ledger; aún no implementado. [Guía](experiments/F4_4C_3B_READINESS.md).

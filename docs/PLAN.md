@@ -96,3 +96,5 @@ F4.4B cerrada y aceptada por responsable: 392/392 VPS, cinco SUCCESS MCP y 7.113
 F4.4C.1 validada por el responsable (414/414 VPS, 12 propuestas válidas/8 rechazos y ledger intacto). C.2 0.1.0 prepara protocolo económico con base temporal, seis reservas/liquidaciones, cotas acumuladas, marcador único, evidencia y conciliación tardía sin reanudar; 441/441 offline, pendiente VPS. [Guía](experiments/F4_4C_2_QUERY_BUDGET.md). C.3/D pendientes; stop real activo.
 
 F4.4C.2 validada por el responsable (441/441 VPS, cuatro casos y ledger 960/0/detenido). C.3A 0.1.0 enlaza adaptador, contabilidad temporal y MCP ficticio; 451/451 offline, 39/39 escenarios (siete económicos), sin red. [Guía](experiments/F4_4C_3_INTEGRATED_OFFLINE.md). C.3B preflight/diseño de activación pendiente, D no autorizada; stop real activo.
+
+F4.4C.3A validada (451/451 VPS, 39/39 escenarios, ledger 960/0/detenido). C.3B 0.1.0 prepara [revisión de solo lectura](experiments/F4_4C_3B_READINESS.md), 468/468 offline. Pendiente informe de metadatos VPS y materialización del diseño durable; D no autorizada.
