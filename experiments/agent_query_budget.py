@@ -22,7 +22,7 @@ from backend.security.preflight import Quote, bounds, MAX_EVIDENCE_AGE
 from backend.security.pricing import dollars, ceil_fraction, NANO
 from experiments.agent_llm_adapter import ROUTE
 
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 QUERY_CAP = 10_000_000  # 0.01 USD, fixture only, NOT approval of real spend
 QUERY_INPUT_CAP = 60_000
 QUERY_OUTPUT_CAP = 9_000
@@ -58,6 +58,7 @@ def initialize_journal(db):
 
 class OfflineQueryBudget:
     """Owns its temporary directory. No API accepts a real ledger path."""
+    route = ROUTE
     def __init__(self, *, cap=QUERY_CAP, input_cap=QUERY_INPUT_CAP, output_cap=QUERY_OUTPUT_CAP, clock=monotonic):
         require(type(cap) is int and 0 < cap <= QUERY_CAP,"invalid_query_cap")
         require(type(input_cap) is int and 0 < input_cap <= QUERY_INPUT_CAP,"invalid_input_cap")
@@ -98,7 +99,7 @@ class OfflineQueryBudget:
 
     def reserve(self,stage,quote,input_bound,output_bound,request_hash,*,simulated_authorization=False):
         require(simulated_authorization is True,"simulation_not_authorized")
-        require(isinstance(quote,Quote) and quote.model==ROUTE.requested_model,"fixture_model_mismatch")
+        require(isinstance(quote,Quote) and quote.model==self.route.requested_model,"fixture_model_mismatch")
         require(type(request_hash) is str and re.fullmatch(r"[a-f0-9]{64}",request_hash),"invalid_request_hash")
         require(self._time_ok(),"query_timeout")
         maximum,remaining=bounds(quote,input_bound,output_bound)
@@ -163,7 +164,7 @@ class OfflineQueryBudget:
             cost=dollars(usage.get("cost"))
             # Fraction text retains exact cost, not a pre-rounded approximation.
             p,c,t=(count(usage.get(k)) for k in ("prompt_tokens","completion_tokens","total_tokens"))
-            identity=(completion.get("model")==ROUTE.reported_model and completion.get("provider")==ROUTE.reported_provider)
+            identity=(completion.get("model")==self.route.reported_model and completion.get("provider")==self.route.reported_provider)
             usage_ok=("error" not in completion and p is not None and c is not None and t==p+c)
             sem=None if semantic_valid is None and usage_ok else int(semantic_valid is True and usage_ok)
             with self.budget.transaction() as db:
@@ -212,7 +213,7 @@ class OfflineQueryBudget:
             issues=[]
             if recovery: issues.append("recovery_no_continuation")
             if stopped: issues.append("ledger_already_stopped")
-            if not row["identity_ok"] or data.get("model")!=ROUTE.reported_model or data.get("provider_name")!=ROUTE.reported_provider:
+            if not row["identity_ok"] or data.get("model")!=self.route.reported_model or data.get("provider_name")!=self.route.reported_provider:
                 issues.append("identity_mismatch")
             if not row["semantic_ok"]: issues.append("invalid_proposal_or_usage")
             counts=[]
@@ -271,11 +272,11 @@ def quote(**changes):
     return Quote(**values)
 
 
-def fixture(stage,*,cost="0.000060"):
+def fixture(stage,*,cost="0.000060",route=ROUTE):
     gen="gen-fixture-"+stage
-    completion={"id":gen,"model":ROUTE.reported_model,"provider":ROUTE.reported_provider,
+    completion={"id":gen,"model":route.reported_model,"provider":route.reported_provider,
                 "usage":{"cost":cost,"prompt_tokens":500,"completion_tokens":120,"total_tokens":620}}
-    metadata={"data":{"id":gen,"model":ROUTE.reported_model,"provider_name":ROUTE.reported_provider,
+    metadata={"data":{"id":gen,"model":route.reported_model,"provider_name":route.reported_provider,
                       "is_byok":False,"total_cost":cost,"tokens_prompt":500,"tokens_completion":120,
                       "native_tokens_prompt":520,"native_tokens_completion":125,**{x:0 for x in EXTRAS}}}
     return completion,metadata
@@ -328,3 +329,4 @@ def main():
 
 if __name__=="__main__":
     raise SystemExit(main())
+

@@ -174,3 +174,7 @@ Véase [plan F4.4](../docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). Desde la ra
 ## F4.4C.3C — Control persistente offline
 
 [Guía](../docs/experiments/F4_4C_3C_DURABLE_QUERY.md). `python3 -m experiments.agent_durable_query --demo` desde raíz, Linux, 490 pruebas offline y seis escenarios. Usa copia histórica sintética, sin red ni ledger real. D bloqueada.
+
+## F4.4D.1 — Protocolo HTTP integrado offline
+
+[Guía](../docs/experiments/F4_4D_1_WIRE_INTEGRATION.md). `python3 -m experiments.agent_wire_integration --demo` desde raíz, 512 pruebas offline y 18 escenarios. `--case success` muestra solo contabilidad sintética; no hay conexiones reales ni acceso al ledger real. D.2/D.3 bloqueadas.

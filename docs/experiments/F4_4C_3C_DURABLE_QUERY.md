@@ -31,3 +31,7 @@ Todos los ámbitos usados terminan cerrados; el stop global sintético permanece
 ## Antes de inferencia real
 
 Este es un ensayo de persistencia sobre bases descartables, no una migración productiva o gate de transporte verificado. La implementación real requiere política de permiso separado explícita, integración y prueba de exclusión con *todos* los procesos existentes y stop operativo, protocolo de despacho real y recuperación privada, preflight fresco, comprobaciones manuales de cuenta/BYOK/autorrecarga y decisión explícita sobre incertidumbres de precios, límites y ruta. No hacer migración ni ejecutar POST sin revisión y autorización separadas. Tampoco abrir LIVE.
+
+## Cierre por el responsable — 2026-12-16
+
+Confirmación de todos los resultados esperados: 490/490 VPS, 6/6 casos, ledger 960/0/detenido. C.3C aceptada. D.1 autorizada sin gasto: [integración HTTP offline](F4_4D_1_WIRE_INTEGRATION.md).

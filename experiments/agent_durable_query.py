@@ -6,6 +6,7 @@ import argparse
 from contextlib import closing
 from datetime import datetime, timezone, timedelta
 import fcntl
+import hashlib
 import json
 import multiprocessing as mp
 import os
@@ -21,11 +22,15 @@ from backend.config import private_directory
 from backend.security.budget import Budget, BudgetDenied, DAILY, TOTAL
 from backend.security.limits import MAX_QUERY_SECONDS
 from backend.agent.contracts import STAGES
+from backend.agent.llm_adapter import RouteSpec
+from experiments.agent_llm_adapter import ROUTE
 from experiments import agent_query_budget as accounting
 from experiments.agent_integrated_offline import FixtureDriver
 from experiments import agent_flow
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
+CANDIDATE = RouteSpec("qwen/qwen4-35b-a3b","qwen/qwen4-35b-a3b-20261203","darkbloom/int4","Darkbloom")
+ROUTES = {"fictional": ROUTE, "candidate-labels": CANDIDATE}
 HISTORICAL = 960
 DB_NAME = "synthetic-durable.sqlite"
 HISTORY_ID = "fictional-historical-call"
@@ -42,8 +47,9 @@ def _integrity(db):
     require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "integrity_failed")
 
 
-def _migrate(budget, nonce):
+def _migrate(budget, nonce, route_kind="fictional"):
     """Atomic additive migration of the synthetic historical snapshot only."""
+    require(route_kind in ROUTES, "unknown_fixture_route")
     with budget.transaction() as db:
         _integrity(db)
         require(db.execute("PRAGMA user_version").fetchone()[0] == 0, "unexpected_version")
@@ -55,8 +61,8 @@ def _migrate(budget, nonce):
         db.execute("""CREATE TABLE fixture_scope (
             id INTEGER PRIMARY KEY CHECK(id=1), nonce TEXT NOT NULL, state TEXT NOT NULL
             CHECK(state IN ('fresh','active','closed')), stopped INTEGER NOT NULL CHECK(stopped IN (0,1)),
-            granted_at TEXT, expires_at TEXT, closed_reason TEXT)""")
-        db.execute("INSERT INTO fixture_scope VALUES (1,?,'fresh',1,NULL,NULL,NULL)", (nonce,))
+            granted_at TEXT, expires_at TEXT, closed_reason TEXT, route_kind TEXT NOT NULL)""")
+        db.execute("INSERT INTO fixture_scope VALUES (1,?,'fresh',1,NULL,NULL,NULL,?)", (nonce,route_kind))
         db.execute("PRAGMA user_version=1")
         require(db.execute("SELECT id,day,reserved,actual FROM calls").fetchall() == rows,
                 "history_changed")
@@ -65,7 +71,7 @@ def _migrate(budget, nonce):
 
 class Fixture:
     """Only public factory. Source and migrated copy are created in a private temp dir."""
-    def __init__(self):
+    def __init__(self, *, route_kind="fictional"):
         self.temp = TemporaryDirectory(prefix="ine-durable-fixture-")
         self.root = Path(self.temp.name).resolve()
         self.nonce = uuid4().hex
@@ -79,7 +85,7 @@ class Fixture:
             # SQLite backup from a synthetic source, never the production DB.
             with closing(sqlite3.connect(self.source.path)) as src, closing(sqlite3.connect(target.path)) as dst:
                 src.backup(dst)
-            _migrate(target, self.nonce)
+            _migrate(target, self.nonce,route_kind)
             fd = os.open(self.root / "lease.lock", os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
             os.close(fd)
         except BaseException:
@@ -103,6 +109,10 @@ class _ScopedAccounting(accounting.OfflineQueryBudget):
     """
     def __init__(self, budget):
         self.budget = budget
+        with budget.transaction() as db:
+            kind = db.execute("SELECT route_kind FROM fixture_scope").fetchone()[0]
+        require(kind in ROUTES, "unknown_fixture_route")
+        self.route = ROUTES[kind]
         self.cap = accounting.QUERY_CAP
         self.input_cap = accounting.QUERY_INPUT_CAP
         self.output_cap = accounting.QUERY_OUTPUT_CAP
@@ -238,6 +248,35 @@ class _Lease:
 
     def mark_attempted(self, rid):
         return self._invoke("mark_attempted", rid)
+
+    def dispatch(self, rid, body, send):
+        """Fixture-only transport gate. Marker commits before any callback.
+        The lock and the DB write transaction serialize the final recheck/send.
+        """
+        with self.mutex:
+            self._owned()
+            require(self.active, "dispatch_not_granted")
+            try:
+                require(type(body) is bytes, "invalid_body")
+                with self.budget.transaction() as db:
+                    row = self.engine._row(db,rid)
+                    require(row["state"] == "reserved" and
+                            hashlib.sha256(body).hexdigest() == row["request_hash"], "body_or_state_mismatch")
+                self.engine.mark_attempted(rid)
+                with self.budget.transaction(timeout=25) as db:
+                    row = self.engine._row(db,rid)
+                    age = datetime.now(timezone.utc)-datetime.fromisoformat(row["quote_time"])
+                    require(row["state"] == "attempted" and row["actual"] is None
+                            and not self.engine._stopped(db) and self.engine._time_ok()
+                            and 0 <= age.total_seconds() <= accounting.MAX_EVIDENCE_AGE.total_seconds(),
+                            "dispatch_recheck_failed")
+                    return send(body)
+            except BaseException:
+                # The durable marker (if committed) survives and forbids replay.
+                with self.budget.transaction() as db:
+                    self._close_in(db, "dispatch_failed")
+                self.active = False
+                raise
 
     def record_completion(self, *args, **kwargs):
         return self._invoke("record_completion", *args, **kwargs)
@@ -392,3 +431,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

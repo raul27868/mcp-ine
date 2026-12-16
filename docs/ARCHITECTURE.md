@@ -47,3 +47,5 @@ F4.4C.3A: integración de propuestas C.1, contabilidad C.2 y F4.3C offline, punt
 F4.4C.3B: comprobador de metadatos separado, tres GET allowlisted, sin transporte de generación ni ledger; informe de candidato, precios/límites y bloqueos. [Diseño durable pendiente](experiments/F4_4C_3B_READINESS.md).
 
 F4.4C.3C: SQLite backup y migración aditiva versionada de una base histórica sintética, ámbito separado de permiso individual, lock Linux de proceso, journal C.2 reutilizado, parada terminal y recuperación solo contable. [Guía](experiments/F4_4C_3C_DURABLE_QUERY.md). No transporte, integración de producción ni apertura LIVE.
+
+F4.4D.1: framing HTTP con fábrica inyectada, hash de bytes finales y diario durable en copia ficticia, propuesta structured en flujo de forma oficial B, corroboración exacta/modelo/uso antes de liberar al MCP simulado. [Guía](experiments/F4_4D_1_WIRE_INTEGRATION.md). Sin fábrica real ni ledger productivo conectados.

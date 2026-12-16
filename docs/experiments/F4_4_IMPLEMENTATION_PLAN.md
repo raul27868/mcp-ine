@@ -35,3 +35,5 @@ Actualización 2026-12-16: C.2 validada (441/441 VPS, cuatro casos). C.3A [integ
 Actualización 2026-12-16: C.3A aceptada (451/451 VPS y 39/39 escenarios, ledger 960/0/detenido). C.3B [revisión de solo lectura](F4_4C_3B_READINESS.md) preparada, 468/468 offline. Pendiente informe real de metadatos y materialización del protocolo durable; D y LIVE no autorizados.
 
 Actualización 2026-12-16: C.3B aceptada (468/468 VPS, tres GET de metadatos, límites/tarifas incompletos). C.3C [control durable offline](F4_4C_3C_DURABLE_QUERY.md) preparada, 490/490 offline, seis escenarios. Pendiente VPS y aceptación C.3C; gate real, migración productiva y permiso separado pendientes. D no autorizada.
+
+Actualización 2026-12-16: C.3C aceptada (490/490 VPS, 6/6 escenarios y ledger real intacto según responsable). D se divide en D.1 [integración HTTP offline](F4_4D_1_WIRE_INTEGRATION.md), D.2 revisión/ensayo de integración productiva y autorización económica individual, D.3 ejecución privada y evaluación. D.1 preparada (512/512 offline, 18/18); pendiente VPS. No se autoriza D.2/D.3, migración real ni LIVE por este cambio.

@@ -70,3 +70,5 @@ No se autoriza despliegue remoto ni gasto en F0. Referencias Cloudflare: https:/
 - DEC-047 — C.3A validada (451/451 VPS, 39/39 escenarios, ledger 960/0/detenido). C.3B 0.1.0 revisión GET del candidato histórico, 468/468 offline, sin gasto. Diseño durable documentado, no implementado; D requiere aceptación y autorización separadas.
 
 - DEC-048 — Responsable acepta y cierra C.3B el 2026-12-16 (468/468 VPS, metadatos de solo lectura y ledger 960/0/detenido); continúa C.3C exclusivamente offline. Ensayo durable 0.1.0 sobre copia sintética con stop global intacto, permiso de ámbito separado, lock, migración y recuperación sin reanudar. 490/490 offline, 6/6 escenarios; VPS pendiente. No migra ledger real ni autoriza D.
+
+- DEC-049 — C.3C aceptada por responsable (490/490 VPS y seis escenarios según confirmación; ledger intacto). D.1 autorizada offline, protocolo HTTP inyectado y flujo B sintético structured con gate durable, 512/512 offline, 18/18 escenarios. Pendiente VPS. D.2/D.3, activación y migración productiva requieren autorización separada.
