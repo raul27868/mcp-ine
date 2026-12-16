@@ -20,7 +20,7 @@ from experiments import agent_query_budget as accounting
 from experiments import agent_mcp_population as population
 from experiments.agent_durable_query import Fixture, CANDIDATE
 
-VERSION="0.1.0"
+VERSION="0.1.1"
 FAULTS=("success","delayed_lookup","post_timeout","post_redirect","post_rate_limit","bad_json",
         "lookup_unavailable","lookup_error","charge_mismatch","wrong_model","wrong_provider",
         "schema_rejection","extra_unknown","overrun","byok","foreign_selection","different_query","preflight_denied")
@@ -111,10 +111,9 @@ def comparable(value):
     return value
 
 
-class Driver:
-    def __init__(self,lease,fault):
+class StageDriver:
+    def __init__(self,lease):
         self.lease=lease
-        self.fault=fault
         self.adapter=None
         self.trace=[]
         self.wires=[]
@@ -127,7 +126,6 @@ class Driver:
         if self.adapter.ctx is not ctx or mode!="structured":
             raise AdapterError("scope_or_mode")
         prepared=self.adapter.prepare(mode)
-        fault=self.fault if stage=="groups" else self.fault if self.fault=="preflight_denied" and stage=="interpret" else None
         try:
             body=wire_body(prepared,CANDIDATE)
         except ProviderError:
@@ -136,33 +134,12 @@ class Driver:
         digest=hashlib.sha256(body).hexdigest()
         trace={"stage":stage,"request_sha256":digest,"downstream_released":False}
         self.trace.append(trace)
-        c,g=accounting.fixture(stage,cost="0.002000" if fault=="overrun" else "0.000060",route=CANDIDATE)
-        message=json.loads(raw)
-        c["choices"]=[{"index":0,"finish_reason":"stop","message":message}]
-        if fault=="wrong_model": c["model"]=g["data"]["model"]="fixture/other"
-        if fault=="wrong_provider": c["provider"]=g["data"]["provider_name"]="Other"
-        if fault=="charge_mismatch": g["data"]["total_cost"]="0.000060001"
-        if fault=="extra_unknown": g["data"]["num_media_prompt"]=None
-        if fault=="byok": g["data"]["is_byok"]=True
-        if fault=="schema_rejection": message["content"]="{}"
-        if fault=="foreign_selection":
-            changed=json.loads(message["content"])
-            changed["selected_groups"][0]["group_ref"]="group_99999999"
-            message["content"]=json.dumps(changed)
-        if fault=="different_query":
-            changed=json.loads(message["content"])
-            changed["selected_groups"][0]["value_queries"]=["otra categoría"]
-            message["content"]=json.dumps(changed)
-        wire=ScriptedWire(c,g,fault)
-        self.wires.append(wire)
-        protocol=StageHTTP(factory=wire,key="fixture-not-a-key",deadline=self.deadline,digest=digest,pause=lambda _:None)
         try:
-            synthetic_quote=accounting.quote(model=CANDIDATE.requested_model,input_per_million="0.03",
-                 output_per_million="0.20",enabled=fault!="preflight_denied")
-            rid,maximum=accounting.reserve(self.lease,stage,quote=synthetic_quote,input_bound=16000,
+            protocol,quote=self.protocol(stage,raw,digest)
+            rid,maximum=accounting.reserve(self.lease,stage,quote=quote,input_bound=16000,
                                           output_bound=1500,request_hash=digest)
             trace["reservation_nano_usd"]=maximum
-        except (BudgetDenied,sqlite3.Error):
+        except (BudgetDenied,sqlite3.Error,ProviderError):
             self.adapter.close()
             raise AdapterError("budget_denied") from None
         try:
@@ -193,7 +170,7 @@ class Driver:
             generation=protocol.generation()
         except ProviderError:
             self.lease.uncertain(rid,"lookup_unavailable")
-            if fault=="lookup_unavailable": self.recovery=(rid,g)
+            self.lookup_failed(rid)
             self.adapter.close()
             raise AdapterError("wire_lookup_failed") from None
         try:
@@ -208,8 +185,48 @@ class Driver:
             raise AdapterError("economic_gate")
         trace["downstream_released"]=True
 
+    def lookup_failed(self,rid):
+        pass
+
     def close(self):
         if self.adapter is not None: self.adapter.close()
+
+
+class Driver(StageDriver):
+    def __init__(self,lease,fault):
+        super().__init__(lease)
+        self.fault=fault
+
+    def lookup_failed(self,rid):
+        if self.fixture_generation is not None:
+            self.recovery=(rid,self.fixture_generation)
+
+    def protocol(self,stage,raw,digest):
+        fault=self.fault if stage=="groups" else self.fault if self.fault=="preflight_denied" and stage=="interpret" else None
+        c,g=accounting.fixture(stage,cost="0.002000" if fault=="overrun" else "0.000060",route=CANDIDATE)
+        message=json.loads(raw)
+        c["choices"]=[{"index":0,"finish_reason":"stop","message":message}]
+        if fault=="wrong_model": c["model"]=g["data"]["model"]="fixture/other"
+        if fault=="wrong_provider": c["provider"]=g["data"]["provider_name"]="Other"
+        if fault=="charge_mismatch": g["data"]["total_cost"]="0.000060001"
+        if fault=="extra_unknown": g["data"]["num_media_prompt"]=None
+        if fault=="byok": g["data"]["is_byok"]=True
+        if fault=="schema_rejection": message["content"]="{}"
+        if fault=="foreign_selection":
+            changed=json.loads(message["content"])
+            changed["selected_groups"][0]["group_ref"]="group_99999999"
+            message["content"]=json.dumps(changed)
+        if fault=="different_query":
+            changed=json.loads(message["content"])
+            changed["selected_groups"][0]["value_queries"]=["otra categoría"]
+            message["content"]=json.dumps(changed)
+        wire=ScriptedWire(c,g,fault)
+        self.wires.append(wire)
+        protocol=StageHTTP(factory=wire,key="fixture-not-a-key",deadline=self.deadline,digest=digest,pause=lambda _:None)
+        quote=accounting.quote(model=CANDIDATE.requested_model,input_per_million="0.03",
+                 output_per_million="0.20",enabled=fault!="preflight_denied")
+        self.fixture_generation=g if fault=="lookup_unavailable" else None
+        return protocol,quote
 
 
 async def _run(case, *, fixture_factory=None):

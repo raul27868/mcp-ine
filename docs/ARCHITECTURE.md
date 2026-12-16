@@ -51,3 +51,5 @@ F4.4C.3C: SQLite backup y migración aditiva versionada de una base histórica s
 F4.4D.1: framing HTTP con fábrica inyectada, hash de bytes finales y diario durable en copia ficticia, propuesta structured en flujo de forma oficial B, corroboración exacta/modelo/uso antes de liberar al MCP simulado. [Guía](experiments/F4_4D_1_WIRE_INTEGRATION.md). Sin fábrica real ni ledger productivo conectados.
 
 F4.4D.2A: backup privado de fuente legado SQLite de solo lectura, migración/ensayo en clones, stop administrativo revoca ámbito y conciliación legada deniega filas del journal; fábrica TLS futura usada exclusivamente para GET de metadatos. [Guía](experiments/F4_4D_2A_PRODUCTION_REHEARSAL.md). Sin permiso, driver ni migración productivos.
+
+F4.4D.2B: migración productiva aditiva con backup privado e inspección de solo lectura, scope detenido, driver compartido D.1 y punto de inyección en MCP B, política de permiso temporal. No runner real D.3 ni ejecución de pago. [Guía](experiments/F4_4D_2B_PRODUCTION_GATE.md).

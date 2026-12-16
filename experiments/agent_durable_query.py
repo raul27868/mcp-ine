@@ -28,7 +28,7 @@ from experiments import agent_query_budget as accounting
 from experiments.agent_integrated_offline import FixtureDriver
 from experiments import agent_flow
 
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 CANDIDATE = RouteSpec("qwen/qwen4-35b-a3b","qwen/qwen4-35b-a3b-20261203","darkbloom/int4","Darkbloom")
 ROUTES = {"fictional": ROUTE, "candidate-labels": CANDIDATE}
 HISTORICAL = 960
@@ -47,8 +47,8 @@ def _integrity(db):
     require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "integrity_failed")
 
 
-def _migrate(budget, nonce, route_kind="fictional", *, history_id=HISTORY_ID):
-    """Atomic additive migration of the synthetic historical snapshot only."""
+def _migrate(budget, nonce, route_kind="fictional", *, history_id=HISTORY_ID, validate_source=None):
+    """Atomic additive migration, with optional strict source validation."""
     require(route_kind in ROUTES, "unknown_fixture_route")
     with budget.transaction() as db:
         _integrity(db)
@@ -57,6 +57,8 @@ def _migrate(budget, nonce, route_kind="fictional", *, history_id=HISTORY_ID):
         rows = db.execute("SELECT id,day,reserved,actual FROM calls").fetchall()
         require(len(rows) == 1 and rows[0][0] == history_id and rows[0][2] == 10_000_000 and rows[0][3] == HISTORICAL,
                 "unexpected_fixture_history")
+        if validate_source is not None:
+            validate_source(db)
         accounting.initialize_journal(db)
         db.execute("""CREATE TABLE query_scope (
             id INTEGER PRIMARY KEY CHECK(id=1), nonce TEXT NOT NULL, state TEXT NOT NULL
@@ -147,17 +149,21 @@ class _Lease:
 
     No process may reopen an interrupted query to dispatch. Recovery is terminal.
     """
+    @staticmethod
+    def _paths(root):
+        root = private_directory(root)
+        require(root.name.startswith("ine-durable-fixture-"), "not_fixture")
+        return root, root / DB_NAME, root / "lease.lock"
+
     def __init__(self, root, nonce, *, grant):
         self.pid = os.getpid()
         self.mutex = threading.RLock()
         self.fd = None
         self.active = False
-        self.root = private_directory(root)
-        require(self.root.name.startswith("ine-durable-fixture-"), "not_fixture")
-        path = self.root / DB_NAME
+        self.root, path, lock = self._paths(root)
         _check_file(path)
         # Lock pre-existing inode; no create/truncate; reject symlink.
-        fd = os.open(self.root / "lease.lock", os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK)
+        fd = os.open(lock, os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK)
         try:
             info = os.fstat(fd)
             require(stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid()

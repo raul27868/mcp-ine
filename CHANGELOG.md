@@ -1,5 +1,10 @@
 # Historial
 
+## Agent production gate 0.1.0 — F4.4D.2B — 2026-12-16
+- D.2A aceptada por el responsable (532/532 VPS, 8/8 controles).
+- Migración aditiva detenida con backup exclusivo y confirmación local, inspección de solo lectura, gate temporal y driver común D.1 con inyección MCP B; sin runner de pago.
+- 547/547 offline (15 nuevas), 3/3 escenarios; VPS pendiente. Sin gasto, sin migración real por el asistente, sin LIVE ni merge a main.
+
 ## Agent Production Rehearsal 0.1.0 — F4.4D.2A
 - D.1 aceptada 512/512 VPS, 18/18 escenarios.
 - Copia privada de ledger legado mode=ro, ensayo de migración, revocación por stop administrativo y protección de reservas de ámbito frente a conciliación legada. Durable Query 0.1.2 y Agent Transport 0.1.1; TLS para GET de metadatos, sin POST real. 532/532 pruebas offline (20 nuevas), 8/8 comprobaciones. Pendiente VPS; no se migra ni autoriza ledger productivo.

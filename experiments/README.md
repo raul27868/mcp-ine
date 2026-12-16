@@ -182,3 +182,7 @@ Véase [plan F4.4](../docs/experiments/F4_4_IMPLEMENTATION_PLAN.md). Desde la ra
 ## F4.4D.2A — Ensayo de preparación productiva
 
 [Guía](../docs/experiments/F4_4D_2A_PRODUCTION_REHEARSAL.md). `python3 -m experiments.agent_production_rehearsal --demo` (offline), `--rehearse` (copia privada del ledger real en solo lectura), `--metadata` (tres GET). 532 pruebas offline y 8/8 comprobaciones. No se migra producción, no se autoriza POST ni gasto.
+
+## F4.4D.2B — Gate productivo
+
+[Guía](../docs/experiments/F4_4D_2B_PRODUCTION_GATE.md). `python3 -m experiments.agent_production_gate --demo` (offline), `--inspect` (solo lectura), `--migrate` (migración local explícita y sin gasto, backup privado, no repetir si falla). 547 pruebas offline y 3/3 escenarios. No comando de inferencia real.

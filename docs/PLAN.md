@@ -104,3 +104,5 @@ F4.4C.3B cerrada y aceptada (468/468 VPS, tres GET únicamente, ledger 960/0/det
 F4.4C.3C aceptada (490/490 VPS, 6/6 escenarios y ledger 960/0/detenido, según confirmación del responsable). F4.4D.1 [protocolo HTTP integrado offline](experiments/F4_4D_1_WIRE_INTEGRATION.md), 512/512 offline, 18/18 escenarios. Pendiente VPS y aceptación; sin transporte real ni migración productiva. D.2/D.3 requieren autorización separada.
 
 F4.4D.1 aceptada (512/512 VPS, 18/18 escenarios, ledger 960/0/detenido). D.2A [ensayo sobre copia real de solo lectura y metadatos GET](experiments/F4_4D_2A_PRODUCTION_REHEARSAL.md) 0.1.0, 532/532 offline, 8/8 comprobaciones. Pendiente VPS; D.2B diseño/implementación de integración y autorización productiva, D.3 ejecución explícita. Sin migración real ni gasto.
+
+F4.4D.2A aceptada (532/532 VPS, 8/8 controles). D.2B [gate productivo y migración detenida](experiments/F4_4D_2B_PRODUCTION_GATE.md) 0.1.0, 547/547 offline, 3/3 escenarios. Migración solo por confirmación local explícita sin gasto, pendiente VPS; D.3 requiere runner autorizado y aceptación nueva.

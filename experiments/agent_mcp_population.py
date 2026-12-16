@@ -15,7 +15,7 @@ from experiments.agent_contracts import envelope
 from experiments.agent_mcp_inventory import REQUIRED, summarize
 from experiments.response_diagnostics import OPERATIONS, TABLES, GROUPS, VALUES, DATA, diagnose, payload_of
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 COMMIT = "36cba9cd601a14de1853b8f3fa6a58d87f646609"
 SDK = "2.3.0"
 OP_NAME = "Estadística Continua de Población"
@@ -212,7 +212,7 @@ class PopulationExplorer(mcp_explorer.Explorer):
             except Exception:
                 pass  # operation recorded status; the flow fails closed based on it
             return self.record["operations"][-1]
-        await flow(call, self.report)
+        await flow(call, self.report, proposal_handler=getattr(self,"proposal_handler",None))
 
 
 def new_report():
@@ -221,8 +221,9 @@ def new_report():
             "schema_pins_matched":False,"context_closed":False,"session_closed":False}
 
 
-async def execute(args, sdk=None):
+async def execute(args, sdk=None, *, proposal_handler=None):
     explorer = PopulationExplorer(args.timeout,args.results_dir,output=lambda _:None)
+    explorer.proposal_handler = proposal_handler
     report = explorer.report = new_report()
     try:
         async with asyncio.timeout(MAX_QUERY_SECONDS):
