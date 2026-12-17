@@ -1,5 +1,9 @@
 # Historial
 
+## Optimización de pruebas T2 — cierre
+
+T2.3: el responsable comunica 1063/1063 pruebas superadas en VPS (244,326 s), sin salida de rev-parse adjunta; autoriza integración y cierre T2. Referencias de suite completa: original 427,156 s, T2.2 343,071 s, T2.3 244,326 s (reducción observada 42,8%; entorno variable). Suite rápida T2.3 interrumpida, sin duración final; incluida en la suite completa aprobada. Integración fast-forward de la rama de trabajo, sin eliminar pruebas ni modificar producción, contrato, runner, ledger o permisos. Pendientes T3–T6 y resultado de Q17; ninguna inferencia ni operación real autorizada por este cierre.
+
 ## Optimización de pruebas T2.3 — checkpoints compartidos por clase
 
 T2.2 validada en VPS por el responsable: 34/34 en 78,290 s, 1063/1063 en 343,071 s. T2.3: extraído SyntheticCheckpointMixin para SequenceTests, LiveSemanticTests, TenthTests y NinthTests; una reconstrucción independiente por clase, copias privadas por prueba, hashes/permisos/enlaces/sidecars y plantilla final verificados. Funciones fixture y aserciones originales intactas; sin caché entre clases o sesiones. 37/37 antes (22,209 s) y después (7,742 s), 1063/1063 después (39,901 s) en entorno local de desarrollo con conexiones de red bloqueadas en Python; pendiente VPS. Sin cambios de runner 0.1.0, ledger v12, código de producción, claves ni inferencias reales.
