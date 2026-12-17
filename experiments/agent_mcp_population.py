@@ -230,12 +230,12 @@ def new_report():
             "schema_pins_matched":False,"context_closed":False,"session_closed":False}
 
 
-async def execute(args, sdk=None, *, proposal_handler=None):
+async def execute(args, sdk=None, *, proposal_handler=None, query_timeout=MAX_QUERY_SECONDS):
     explorer = PopulationExplorer(args.timeout,args.results_dir,output=lambda _:None)
     explorer.proposal_handler = proposal_handler
     report = explorer.report = new_report()
     try:
-        async with asyncio.timeout(MAX_QUERY_SECONDS):
+        async with asyncio.timeout(query_timeout):
             await mcp_explorer.run(args, explorer=explorer, sdk=sdk, reader=False)
     except Exception as exc:
         report.update(status="abstain",response=None,evidence=None,reason=str(exc) if isinstance(exc,Stop) else type(exc).__name__)

@@ -156,6 +156,7 @@ class _Lease:
         return root, root / DB_NAME, root / "lease.lock"
 
     schema_version = 1
+    scope_seconds = MAX_QUERY_SECONDS
 
     def _accounting_engine(self,budget):
         return _ScopedAccounting(budget)
@@ -194,7 +195,7 @@ class _Lease:
                     now = datetime.now(timezone.utc)
                     db.execute("""UPDATE query_scope SET state='active', stopped=0,
                         granted_at=?, expires_at=? WHERE id=1""", (now.isoformat(),
-                        (now + timedelta(seconds=MAX_QUERY_SECONDS)).isoformat()))
+                        (now + timedelta(seconds=self.scope_seconds)).isoformat()))
                     self.active = True
                 elif state == "fresh" and grant is not True:
                     # Inspection alone does not consume an unused permit.

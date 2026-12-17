@@ -79,7 +79,8 @@ def _consent():
 
 
 async def _run(root,permit,key,*,args,driver_factory=gate.ProductionDriver,sdk=None,
-               lease_factory=gate._ProductionLease,inspect=gate.inspect,history=durable.HISTORICAL):
+               lease_factory=gate._ProductionLease,inspect=gate.inspect,history=durable.HISTORICAL,
+               historical_reserved=0,query_timeout=None):
     """Private runner; caller must authenticate fresh metadata and new consent."""
     started=monotonic()
     report=population.new_report()
@@ -88,7 +89,8 @@ async def _run(root,permit,key,*,args,driver_factory=gate.ProductionDriver,sdk=N
     with lease:
         driver=driver_factory(lease,permit,key)
         try:
-            report=await population.execute(args,sdk=sdk,proposal_handler=driver)
+            report=await population.execute(args,sdk=sdk,proposal_handler=driver,
+                    **({} if query_timeout is None else {"query_timeout":query_timeout}))
         finally:
             driver.close()
             stages=driver.trace
@@ -108,7 +110,7 @@ async def _run(root,permit,key,*,args,driver_factory=gate.ProductionDriver,sdk=N
     require(status["scope_state"]=="closed" and status["scope_stopped"] and status["stopped"],"scope_not_closed")
     # Independent end-to-end gate before claiming an answer.
     if report["status"]=="answered" and not (
-        status["post_markers"]==6 and status["journal_rows"]==6 and status["reserved_nano_usd"]==0
+        status["post_markers"]==6 and status["journal_rows"]==6 and status["reserved_nano_usd"]==historical_reserved
         and len(stages)==6 and all(t.get("downstream_released") is True for t in stages)
         and report["mcp_call_attempts"]==5 and report["schema_pins_matched"]
         and report["context_closed"] and report["session_closed"]):
