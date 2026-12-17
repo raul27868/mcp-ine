@@ -1,5 +1,9 @@
 # Historial
 
+## F4.4D.4.2 — Diseño del banco de preguntas estadísticas
+
+Banco v1.0.0 de 20 preguntas: 12 directas, 4 derivadas y 4 casos de seguridad; 15 desarrollo y 5 reservadas (no secretas). Expectativas independientes de preguntas, 1 referencia histórica observada, 15 pendientes de corroboración oficial y 4 no aplicables. 959/959 pruebas locales (14 nuevas); pendiente validación VPS y revisión humana. Sin ejecución estadística, GET/POST/MCP, migración, gasto ni modificación de ledger. El alcance real sigue cerrado; 621744 nano-USD contabilizados y 1500000 de reserva histórica. Próxima fase D.4.3 solo tras aceptación. [Guía](docs/experiments/F4_4D_4_2_QUESTION_BANK.md).
+
 ## F4.4D.4.1 — Consolidación y plan de generalización
 - D.3.24 completada y auditada: 7113886 personas, 1 POST, 5 MCP, 5 etapas Python, 20,373 s, coste 28296 nano-USD, total exacto 621744, hold histórico 1500000, v10 cerrado y detenido.
 - Runner décimo 0.1.1: etiqueta interpret real/fixture corregida para trazas futuras, sin modificar evidencia anterior, contrato, transporte ni permiso.
