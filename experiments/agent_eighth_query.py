@@ -40,7 +40,7 @@ from experiments import agent_metadata_adaptation as adapted
 from experiments import agent_wire_integration as integration
 from experiments import agent_timing_rehearsal as timing
 
-VERSION="0.1.0"
+VERSION="0.1.1"
 PRIVATE=gate.PRIVATE
 HISTORY=454536
 HOLD=1500000
@@ -50,7 +50,6 @@ CONSENT="AUTORIZO OCTAVA CONSULTA 0.01 USD 180 S Y CONTRATO FINAL"
 ARCHIVE=fourth.ARCHIVE
 SUFFIXES=(*seventh.SUFFIXES,"seventh")
 require=gate.require
-_rows=fourth._rows
 _read=fourth._read
 # Keep all historical calls immutable, not merely the pending one. Prevent
 # generic Budget.reconcile from treating an archived reservation as ordinary.
@@ -81,6 +80,16 @@ OBS_ARCHIVE=OBS_TABLE+"_seventh"
 for action in ("UPDATE","DELETE","INSERT"):
     name=OBS_ARCHIVE+"_"+action.lower()+"_immutable"
     TRIGGERS[name]=f"CREATE TRIGGER {name} BEFORE {action} ON {OBS_ARCHIVE} BEGIN SELECT RAISE(ABORT,'historical observation immutable'); END"
+
+
+def _rows(db,table):
+    # Observations are keyed by stage, not id. Preserve their chronological
+    # insertion order, including in the immutable seventh-scope archive.
+    if table==OBS_TABLE:
+        return db.execute("SELECT * FROM aggregate_observation ORDER BY rowid").fetchall()
+    if table==OBS_ARCHIVE:
+        return db.execute("SELECT * FROM aggregate_observation_seventh ORDER BY rowid").fetchall()
+    return fourth._rows(db,table)
 
 
 def tables(suffixes):

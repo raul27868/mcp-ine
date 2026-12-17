@@ -75,7 +75,8 @@ class EighthTests(unittest.TestCase):
                         journal_rows=0,post_markers=0,spent_nano_usd=454536,reserved_nano_usd=1500000,
                         historical_hold_nano_usd=1500000,query_reserved_nano_usd=0,stopped=True))
         with closing(sqlite3.connect(self.root/"budget.sqlite")) as db:
-            self.assertEqual(db.execute("SELECT COUNT(*) FROM aggregate_observation_seventh").fetchone(),(6,))
+            self.assertEqual([r[0] for r in eighth._rows(db,eighth.OBS_ARCHIVE)],list(eighth.STAGES))
+            self.assertEqual(eighth._rows(db,eighth.OBS_TABLE),[])
             with self.assertRaises(sqlite3.IntegrityError):
                 db.execute("DELETE FROM aggregate_observation_seventh")
         with self.assertRaises(BudgetDenied): self.migrate()

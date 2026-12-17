@@ -1,5 +1,8 @@
 # Historial
 
+## F4.4D.3.16 — borrador offline 0.1.1 — 2026-12-17
+- Primera ejecución VPS: 2 pruebas correctas, 4 errores con la misma causa (tabla de observaciones sin columna id). Lectura específica por rowid en tabla activa y archivo; comprobación de orden cronológico en prueba de migración. Pendiente de nueva ejecución offline. Sin cambios productivos.
+
 ## F4.4D.3.16 — borrador offline 0.1.0 — 2026-12-17
 - Prototipo aislado del octavo runner con delegated-final-v2, archivo v7 y plazo común de 180 s. Pruebas escritas pero no ejecutadas por entorno no disponible. Sin migración real, sin autorización de gasto, CLI productivo deshabilitado. Pendiente de revisión y validación offline.
 
