@@ -1,5 +1,9 @@
 # Historial
 
+## F4.4D.3.22 — Disponibilidad diferida de generación 0.1.0
+- Noveno intento: propuesta interpret aceptada, 404 en cuatro GET, cero MCP, reserva nueva pendiente de 1500000 nano-USD.
+- Polling offline: hasta siete GET, ventana 90 s y margen local 30 s. Sin POST retry, sin reanudar scope y sin tocar runner real. 928/928 pruebas locales (14 nuevas), 10/10 escenarios; VPS y conciliación real pendientes.
+
 ## Agent ninth query 0.1.0 — F4.4D.3.20 — 2026-12-17
 - D.3.20: runner privado octavo→noveno 0.1.0, ledger v9 con archivo íntegro de ocho diarios y observaciones v7/v8, baseline 564288, hold 1500000 inalterado. Una única inferencia interpret, cap local nuevo 1500000 nano-USD, cinco marcadores de intento MCP y cinco etapas Python en diarios separados, solo tras liquidación aceptada, nueva compuerta de respuesta y plazo de autorización 180 s. 914/914 pruebas locales (10 nuevas, incluyendo réplica sintética v8, migración, sesión MCP simulada, preflight, recuperación y cierre). No se ha ejecutado inferencia, migración real ni auditoría real; antes de preparar en VPS obtener auditoría exacta del octavo (564288), validar suite y después migrar sin gasto. Ejecución requiere autorización específica posterior; no garantía de factura máxima ni ruta efectiva.
 
