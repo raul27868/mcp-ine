@@ -93,15 +93,16 @@ def _lock(root):
         os.close(fd)
 
 
-def _inspect(root):
+def _inspect(root, *, _q01_backup=False):
     root = tenth.checked_root(root)
-    path = root/gate.DATABASE
+    path = root/("budget-semantic-q01.sqlite" if _q01_backup else gate.DATABASE)
     review._no_sidecars(path)
     fp = review._fingerprint(path)
     with closing(_read(path)) as db:
         db.execute("PRAGMA query_only=ON")
         db.execute("BEGIN")
         if db.execute("PRAGMA user_version").fetchone()==(10,):
+            require(not _q01_backup,"invalid_q01_backup")
             _v10(db,root)
             state = tenth.inspect(root)
             require(fp==review._fingerprint(path),"source_changed")
