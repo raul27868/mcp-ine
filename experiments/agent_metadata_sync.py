@@ -80,7 +80,7 @@ def assess(payloads,expected,previous):
                     failed_checks=["invalid_metadata"],retry_eligible=False,exact_match=False,spending_authorized=False)
 
 
-def synchronize(payloads,expected,previous,*,evidence_start,authorization_deadline,clock,pause,key_get):
+def synchronize(payloads,expected,previous,*,evidence_start,authorization_deadline,clock,pause,key_get,on_exact=None):
     """Fixture-tested bounded policy. No real transport factory is supplied here.
 
     Only a lag at the immediately preceding confirmed checkpoint permits GET.
@@ -101,6 +101,8 @@ def synchronize(payloads,expected,previous,*,evidence_start,authorization_deadli
         if remaining<timing.ADMISSION_SECONDS:
             return dict(status="insufficient_dispatch_window",key_retry_count=i,trace=trace,ready=False)
         if a["exact_match"]:
+            if on_exact is not None:
+                on_exact(current)  # caller retains raw data only in process memory
             return dict(status="synchronized_exact",key_retry_count=i,trace=trace,ready=True)
         if not a["retry_eligible"]:
             return dict(status="metadata_denied",key_retry_count=i,trace=trace,ready=False)
