@@ -3,13 +3,13 @@ import asyncio
 from contextlib import closing, asynccontextmanager
 import hashlib
 import json
-from pathlib import Path
 import sqlite3
-from tempfile import TemporaryDirectory
 from time import monotonic
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch, AsyncMock
+
+from synthetic_checkpoint import SyntheticCheckpointMixin
 
 from backend.agent.llm_adapter import Prepared, build_body
 from backend.llm.agent_transport import wire_body
@@ -61,12 +61,8 @@ def permission():
     return ninth.permission(first.utc(),monotonic(),ninth.CONSENT)
 
 
-class NinthTests(unittest.TestCase):
-    def setUp(self):
-        temp=TemporaryDirectory(prefix="ine-eighth-draft-")
-        self.addCleanup(temp.cleanup)
-        self.root=Path(temp.name)
-        fixture(self.root)
+class NinthTests(SyntheticCheckpointMixin, unittest.TestCase):
+    fixture_builder = staticmethod(fixture)
 
     def migrate(self):
         return ninth.migrate(self.root,ninth.MIGRATE)

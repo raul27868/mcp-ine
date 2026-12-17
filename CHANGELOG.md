@@ -1,5 +1,9 @@
 # Historial
 
+## Optimización de pruebas T2.3 — checkpoints compartidos por clase
+
+T2.2 validada en VPS por el responsable: 34/34 en 78,290 s, 1063/1063 en 343,071 s. T2.3: extraído SyntheticCheckpointMixin para SequenceTests, LiveSemanticTests, TenthTests y NinthTests; una reconstrucción independiente por clase, copias privadas por prueba, hashes/permisos/enlaces/sidecars y plantilla final verificados. Funciones fixture y aserciones originales intactas; sin caché entre clases o sesiones. 37/37 antes (22,209 s) y después (7,742 s), 1063/1063 después (39,901 s) en entorno local de desarrollo con conexiones de red bloqueadas en Python; pendiente VPS. Sin cambios de runner 0.1.0, ledger v12, código de producción, claves ni inferencias reales.
+
 ## Optimización de pruebas T2.2 — piloto fixture semántica
 
 Solo pruebas: SequenceTests reconstruye una vez el checkpoint sintético Q01 v11 por clase; copia privada independiente por caso, sin sidecars/enlaces, permisos y hashes verificados, plantilla comprobada al cierre. 10/10 antes (12,055 s) y después (4,995 s) en entorno local de desarrollo; 1063/1063 después (57,053 s), con conexiones de red bloqueadas en Python. Pendiente VPS. Runner 0.1.0, ledger v12 y aserciones sin cambios; sin uso de ledger real, clave, MCP ni inferencias.

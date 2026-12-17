@@ -1,14 +1,14 @@
 """Full synthetic history, no actual provider/network or private VPS files."""
 from contextlib import closing
 import json
-from pathlib import Path
 import sqlite3
-from tempfile import TemporaryDirectory
 from time import monotonic
 import unittest
 from unittest.mock import patch
 
 from backend.security.budget import BudgetDenied
+from synthetic_checkpoint import SyntheticCheckpointMixin
+
 from backend.agent.llm_adapter import Prepared, build_body
 from backend.llm.agent_transport import wire_body
 from experiments import agent_semantic_live as live
@@ -65,12 +65,8 @@ def wire(case="Q01",fault=None,proposal_case=None):
     return integration.ScriptedWire(c,g,fault)
 
 
-class LiveSemanticTests(unittest.TestCase):
-    def setUp(self):
-        temp=TemporaryDirectory(prefix="ine-eighth-draft-")
-        self.addCleanup(temp.cleanup)
-        self.root=Path(temp.name)
-        fixture(self.root)
+class LiveSemanticTests(SyntheticCheckpointMixin, unittest.TestCase):
+    fixture_builder = staticmethod(fixture)
 
     def migrate(self,case="Q01"):
         return live.migrate(self.root,case,live.MIGRATE+" "+case)
