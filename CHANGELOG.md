@@ -1,5 +1,10 @@
 # Historial
 
+## F4.4D.3.23 — Décimo runner privado 0.1.0
+- D.3.22 validada en VPS; v9 conciliada, total 593448 nano-USD, reserva histórica 1500000, nueva cero.
+- Migración v9→v10 sin gasto; nueve diarios, observaciones y etapas locales históricas protegidos. Espera GET acotada tras ancla, sin repetir POST ni relajar liquidación.
+- 943/943 pruebas locales (15 nuevas); pendiente validación VPS y permiso independiente. Sin LIVE ni inferencia por el asistente.
+
 ## F4.4D.3.22 — Disponibilidad diferida de generación 0.1.0
 - Noveno intento: propuesta interpret aceptada, 404 en cuatro GET, cero MCP, reserva nueva pendiente de 1500000 nano-USD.
 - Polling offline: hasta siete GET, ventana 90 s y margen local 30 s. Sin POST retry, sin reanudar scope y sin tocar runner real. 928/928 pruebas locales (14 nuevas), 10/10 escenarios; VPS y conciliación real pendientes.
