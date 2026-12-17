@@ -122,6 +122,9 @@ async def flow(call, report, *, proposal_handler=None):
     ctx = QueryContext("python-owner", "population-madrid")
     async def get(tool, params):
         require(tool == REQUIRED[len(report["trace"])], "unexpected_sequence")
+        before_mcp = getattr(proposal_handler, "before_mcp", None)
+        if before_mcp is not None:
+            before_mcp(tool)
         entry = await call(tool, {"params": params})
         classification = diagnose(entry)["classification"]
         report["trace"].append({"tool": tool, "classification": classification})
