@@ -97,8 +97,11 @@ def local_proposal(stage, view):
 
 
 class Handler:
-    """Only the interpret stage can invoke the existing fixture wire driver."""
-    def __init__(self, driver):
+    """Only interpret can invoke the supplied driver; ownership is diagnostic."""
+    def __init__(self, driver, *, interpret_owner="llm_fixture"):
+        if interpret_owner not in ("llm_fixture", "llm_real"):
+            raise AdapterError("invalid_diagnostic_owner")
+        self.interpret_owner = interpret_owner
         self.driver = driver
         self.trace = []
 
@@ -106,7 +109,7 @@ class Handler:
         if (len(self.trace) >= len(c.STAGES) or stage != c.STAGES[len(self.trace)]
                 or ctx.stage != stage or mode != "structured"):
             raise AdapterError("local_stage_mismatch")
-        owner = "llm_fixture" if stage == "interpret" else "python"
+        owner = self.interpret_owner if stage == "interpret" else "python"
         entry = {"stage": stage, "owner": owner, "accepted": False}
         self.trace.append(entry)
         if stage == "interpret":

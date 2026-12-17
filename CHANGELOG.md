@@ -1,5 +1,10 @@
 # Historial
 
+## F4.4D.4.1 — Consolidación y plan de generalización
+- D.3.24 completada y auditada: 7113886 personas, 1 POST, 5 MCP, 5 etapas Python, 20,373 s, coste 28296 nano-USD, total exacto 621744, hold histórico 1500000, v10 cerrado y detenido.
+- Runner décimo 0.1.1: etiqueta interpret real/fixture corregida para trazas futuras, sin modificar evidencia anterior, contrato, transporte ni permiso.
+- Inventario de reutilización y plan D.4.2–D.4.5. 945/945 pruebas locales (2 nuevas), pendiente VPS. Sin migración, gasto ni LIVE.
+
 ## F4.4D.3.23 — Décimo runner privado 0.1.0
 - D.3.22 validada en VPS; v9 conciliada, total 593448 nano-USD, reserva histórica 1500000, nueva cero.
 - Migración v9→v10 sin gasto; nueve diarios, observaciones y etapas locales históricas protegidos. Espera GET acotada tras ancla, sin repetir POST ni relajar liquidación.

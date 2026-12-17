@@ -62,6 +62,41 @@ def permission():
     return tenth.permission(first.utc(),monotonic(),tenth.CONSENT)
 
 
+class OwnerTraceTests(unittest.TestCase):
+    def test_owner_is_real_only_for_production_configuration(self):
+        for root,factory,key,expected in (
+            (tenth.PRIVATE,tenth.verified_connection,"synthetic-not-an-api-key","llm_real"),
+            (Path("/tmp/ine-eighth-draft-fixture"),integration.ScriptedWire({}, {}, None),
+             "fixture-not-a-key","llm_fixture"),
+        ):
+            with self.subTest(expected=expected):
+                # Merely exercise the trace projector; no real driver or I/O.
+                class Driver:
+                    def __init__(self):
+                        self.lease=SimpleNamespace(root=root)
+                        self.factory=factory
+                        self.key=key
+                        self.trace=[]
+                    def __call__(self,*args):
+                        self.trace.append({"downstream_released":True})
+                d=Driver()
+                handler=tenth.Handler(d)
+                handler(SimpleNamespace(stage="interpret"),"interpret","structured","fixture")
+                self.assertEqual(handler.trace,[{"stage":"interpret","owner":expected,"accepted":True}])
+
+    def test_owner_does_not_authorize_continuation(self):
+        class Driver:
+            lease=SimpleNamespace(root=tenth.PRIVATE)
+            factory=staticmethod(tenth.verified_connection)
+            key="synthetic-not-an-api-key"
+            trace=[]
+            def __call__(self,*args): pass
+        h=tenth.Handler(Driver())
+        with self.assertRaisesRegex(tenth.AdapterError,"economic_gate"):
+            h(SimpleNamespace(stage="interpret"),"interpret","structured","fixture")
+        self.assertEqual(h.trace,[{"stage":"interpret","owner":"llm_real","accepted":False}])
+
+
 class TenthTests(unittest.TestCase):
     def setUp(self):
         temp=TemporaryDirectory(prefix="ine-eighth-draft-")
@@ -183,6 +218,7 @@ class TenthTests(unittest.TestCase):
     def test_single_success(self):
         r=self.exercise("total")
         self.assertEqual(r["status"],"answered")
+        self.assertEqual([x["owner"] for x in r["local_stage_trace"]],["llm_fixture"]+["python"]*5)
         self.assertEqual(r["evidence"]["value"],1234)
         self.assertEqual(r["ledger"]["spent_nano_usd"],627240)
         self.assertEqual(r["ledger"]["post_markers"],1)

@@ -49,7 +49,7 @@ from experiments import agent_ninth_query as ninth
 from experiments import agent_generation_wait as waiting
 from urllib.parse import quote as urlquote
 
-VERSION="0.1.0"
+VERSION="0.1.1"
 PRIVATE=gate.PRIVATE
 HISTORY=593448
 HOLD=ninth.HOLD
@@ -574,6 +574,13 @@ class TenthDriver(fourth.FourthDriver):
 
 
 class Handler(deterministic.Handler):
+    def __init__(self,driver):
+        # Trace attribution only: this is not evidence that a POST reached the
+        # provider. Transport and ledger admission are still independently gated.
+        production=(driver.lease.root==PRIVATE and driver.factory is verified_connection
+                    and driver.key!="fixture-not-a-key")
+        super().__init__(driver,interpret_owner="llm_real" if production else "llm_fixture")
+
     def before_mcp(self,tool):
         try:
             self.driver.lease.mcp_attempt(tool)
