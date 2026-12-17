@@ -1,5 +1,8 @@
 # Historial
 
+## Agent deterministic flow 0.1.0 — F4.4D.3.18 — 2026-12-17
+- D.3.17: octavo intento real cerrado y detenido por group_coverage_missing (4 POST conciliados, 3 MCP correctos, 58,325 s, 109752 nano-USD, gasto acumulado 564288, reserva histórica 1500000 intacta, reserva nueva cero). Auditoría agregada terminal pendiente de recibir. D.3.18: deterministic-fixed-v1 offline para la consulta fija revisada: interpretar con LLM (una única llamada), operaciones/tablas/grupos/valores/respuesta por Python con comprobación independiente de propuestas locales, contexto, datos y gate económico. 29/29 escenarios, 3 respuestas sintéticas y 26 abstenciones, 892/892 pruebas locales. No se toca el runner real, ni se migra el ledger, ni se autoriza gasto. La política económica/secuencia de seis POST requiere rediseño explícito antes de integrar la de un POST; el perfil no generaliza a consultas arbitrarias.
+
 ## Agent eighth query 0.2.0 — F4.4D.3.16 — 2026-12-17
 - F4.4D.3.16: runner privado octavo 0.2.0 con delegated-final-v2, plazo común de 180 s, migración v7→v8 conservadora (siete diarios, observaciones v7, gasto 454536 y retención 1500000 nano-USD). El borrador pasó 876 pruebas en VPS; la integración posterior pasó 880/880 pruebas locales (10 del octavo runner). No se ha migrado ni ejecutado en el VPS; sigue pendiente validación allí y permiso específico. Sin garantía de factura máxima, ruta exacta ni ausencia de cargos adicionales.
 
