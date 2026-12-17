@@ -1,5 +1,9 @@
 # Historial
 
+## Optimización de pruebas T2.2 — piloto fixture semántica
+
+Solo pruebas: SequenceTests reconstruye una vez el checkpoint sintético Q01 v11 por clase; copia privada independiente por caso, sin sidecars/enlaces, permisos y hashes verificados, plantilla comprobada al cierre. 10/10 antes (12,055 s) y después (4,995 s) en entorno local de desarrollo; 1063/1063 después (57,053 s), con conexiones de red bloqueadas en Python. Pendiente VPS. Runner 0.1.0, ledger v12 y aserciones sin cambios; sin uso de ledger real, clave, MCP ni inferencias.
+
 ## F4.4D.4.5A.3 y A.4 — Q01 real y permisos sucesivos
 
 Q01 real validada en VPS: 1053 pruebas, v11, contrato válido y coincidencia semántica, 1 POST/0 MCP, coste 51360 nano-USD, total 673104, reserva histórica 1500000 conservada. Generación GET 404/404/200; agregado inicialmente desfasado, auditoría GET posterior exacta (delta 0). Responsable acepta cierre A.3. A.4 v0.1.0: ledger v12 con permisos sucesivos en orden congelado Q17/Q19/Q04/Q07/Q10; una transición a la vez, GET de auditoría exacta previa, copia verificada y archivo inmutable del caso anterior, recibo de transición ligado a hash, comparación con cadena de copias, bloqueo de repetición/saltos/identidad previa y discrepancia semántica o económica. Un POST por caso bajo nueva autorización, 0 MCP, recuperación terminal y auditoría final, sin liberación del plan. 1063/1063 pruebas locales (10 nuevas, incluyendo secuencia completa sintética); pendiente VPS. No se ha ejecutado inferencia, migración ni auditoría real durante el desarrollo. Se mantienen los riesgos residuales y la reserva incierta; no se autoriza gasto colectivo. [Guía](docs/experiments/F4_4D_4_5A_4_SEMANTIC_SEQUENCE.md).
