@@ -1,5 +1,8 @@
 # Historial
 
+## Agent eighth query 0.2.0 — F4.4D.3.16 — 2026-12-17
+- F4.4D.3.16: runner privado octavo 0.2.0 con delegated-final-v2, plazo común de 180 s, migración v7→v8 conservadora (siete diarios, observaciones v7, gasto 454536 y retención 1500000 nano-USD). El borrador pasó 876 pruebas en VPS; la integración posterior pasó 880/880 pruebas locales (10 del octavo runner). No se ha migrado ni ejecutado en el VPS; sigue pendiente validación allí y permiso específico. Sin garantía de factura máxima, ruta exacta ni ausencia de cargos adicionales.
+
 ## F4.4D.3.16 — borrador offline 0.1.1 — 2026-12-17
 - Primera ejecución VPS: 2 pruebas correctas, 4 errores con la misma causa (tabla de observaciones sin columna id). Lectura específica por rowid en tabla activa y archivo; comprobación de orden cronológico en prueba de migración. Pendiente de nueva ejecución offline. Sin cambios productivos.
 

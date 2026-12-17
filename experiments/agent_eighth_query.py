@@ -1,6 +1,6 @@
-"""F4.4D.3.16 DRAFT: eighth private scope, final contract and unified deadline.
+"""F4.4D.3.16: eighth private fixed query, final contract and unified deadline.
 
-Unvalidated draft. Only temporary fixtures may migrate or acquire a lease. No real CLI or network.
+No public server, arbitrary query/model/path, POST retry or reset.
 """
 import argparse
 import asyncio
@@ -40,7 +40,7 @@ from experiments import agent_metadata_adaptation as adapted
 from experiments import agent_wire_integration as integration
 from experiments import agent_timing_rehearsal as timing
 
-VERSION="0.1.1"
+VERSION="0.2.0"
 PRIVATE=gate.PRIVATE
 HISTORY=454536
 HOLD=1500000
@@ -96,9 +96,9 @@ def tables(suffixes):
     return sorted(("calls","control",OBS_TABLE,OBS_ARCHIVE,*ARCHIVE,*(t+"_"+s for s in suffixes for t in ARCHIVE)))
 
 
-def fixture_root(root):
+def checked_root(root):
     root=private_directory(root)
-    require(root.name.startswith("ine-eighth-draft-") and root != PRIVATE,"draft_fixture_only")
+    require(root==PRIVATE or root.name.startswith("ine-eighth-draft-"),"unexpected_root")
     return root
 
 
@@ -193,7 +193,7 @@ def _validate_observations(db,state):
 
 
 def _inspect(root):
-    root=fixture_root(root)
+    root=checked_root(root)
     p=root/gate.DATABASE
     before=review._fingerprint(p)
     review._no_sidecars(p)
@@ -245,7 +245,7 @@ def inspect(root):
 
 def migrate(root,confirmation):
     require(confirmation==MIGRATE,"confirmation_missing")
-    root=fixture_root(root)
+    root=checked_root(root)
     p=root/gate.DATABASE
     b=root/BACKUP
     durable._check_file(root/gate.LOCK)
@@ -396,8 +396,8 @@ class EighthLease(adapted.AdaptedLease):
 
 
 def refresh(key,permit):
-    # Explicit fixture injection in tests; no default connection in draft.
-    raise BudgetDenied("draft_fixture_metadata_required")
+    require(key!="fixture-not-a-key","fixture_metadata_required")
+    return seventh.refresh(key,permit)
 
 
 class DeadlineSession(final_response.FinalSession):
@@ -421,7 +421,10 @@ class EighthDriver(fourth.FourthDriver):
     def __init__(self,lease,permit,key,*,factory=verified_connection,pause=sleep):
         integration.StageDriver.__init__(self,lease)
         require(isinstance(lease,EighthLease) and type(permit) is EighthPermission,"permission_required")
-        require(key=="fixture-not-a-key" and type(factory) is integration.ScriptedWire,"draft_fixture_only")
+        if lease.root==PRIVATE:
+            require(factory is verified_connection and key!="fixture-not-a-key","production_transport_required")
+        else:
+            require(key=="fixture-not-a-key" and type(factory) is integration.ScriptedWire,"fixture_transport_required")
         self.permit,self.key,self.factory,self.pause=permit,key,factory,pause
         self.deadline=monotonic()+time_left(permit)
         self.refresh_trace=[]
@@ -463,12 +466,45 @@ def finish_result(result,permit):
 
 
 def execute():
-    raise BudgetDenied("draft_production_disabled")
+    root=PRIVATE
+    state=inspect(root)
+    require(state["schema_version"]==8 and state["scope_state"]=="fresh" and
+            state["spent_nano_usd"]==HISTORY and state["reserved_nano_usd"]==HOLD,"scope_not_fresh")
+    require(sys.stdin.isatty() and sys.stdout.isatty(),"interactive_terminal_required")
+    args=SimpleNamespace(uv=Path("/opt/mcp-ine/bin/uv"),mcp_dir=Path("/opt/mcp-ine/ine-mcp"),
+                         results_dir=root/"f4-4d3-eighth",timeout=15)
+    args.results_dir.mkdir(mode=0o700,exist_ok=True)
+    private_directory(args.results_dir)
+    require(not os.path.lexists(args.results_dir/"f4-4d3-results.json"),"report_exists")
+    print("OCTAVA consulta fija delegated-final-v2:",first.population.QUESTION)
+    print("180 s desde comprobación manual, evidencia renovada por etapa; agregado inicial exacto, luego prefijos conciliados no regresivos; descuento del desfase del crédito. Reserva histórica incierta 0,0015 USD.")
+    print("Máximo local 0,01 USD NUEVA consulta; 0,0015 por etapa; hasta 6 POST y 5 MCP. No máximo de factura garantizado.")
+    print("Comprueba AHORA workspace, saldo >=0,10 USD, clave dedicada <=2 USD sin renovación, sin BYOK,"
+          " autorrecarga, prestaciones de pago ni concurrencia. Mantén condiciones durante 180 s.")
+    print("Aceptas null/ausencias acotadas NO como cero, reserva anterior sin atribución, ruta exacta,"
+          " límite preventivo de entrada y tarifas adicionales no garantizados; coincidencia de agregado no prueba ausencia de uso concurrente. No repetir POST.")
+    observed=first.utc()
+    mono=monotonic()
+    permit=permission(observed,mono,input("Escribe "+CONSENT+": "))
+    key=read_key(root/"openrouter.key")
+    trace=[]
+    def driver(lease,permit,key):
+        d=EighthDriver(lease,permit,key)
+        trace.append(d)
+        return d
+    result=asyncio.run(first._run(root,permit,key,args=args,driver_factory=driver,lease_factory=EighthLease,
+                                inspect=inspect,history=HISTORY,historical_reserved=HOLD,query_timeout=time_left(permit)))
+    result=finish_result(result,permit)
+    result.update(mode="private-integrated-eighth-query",metadata_residual_accepted=True,prompt_profile=final_response.PROFILE,
+                  historical_hold_nano_usd=HOLD,final_aggregate_checked=False,next_scope_requires_exact_usage=True,stage_refresh_trace=trace[0].refresh_trace if trace else [])
+    try: result["report_saved"]=str(first._save_report(args.results_dir,result))
+    except (OSError,ValueError,TypeError): result["report_save_failed"]=True
+    return result
 
 
 def audit(root,lookup):
     """Terminal GET-only comparison; cannot settle/release or grant a scope."""
-    root=fixture_root(root)
+    root=checked_root(root)
     path=root/gate.DATABASE
     durable._check_file(root/gate.LOCK)
     fd=os.open(root/gate.LOCK,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
@@ -517,12 +553,41 @@ def audit(root,lookup):
         os.close(fd)
 
 
+def audit_key():
+    with wall_deadline(MAX_TIMEOUT):
+        return get_json("key",read_key(PRIVATE/"openrouter.key"),connection_factory=verified_connection)
+
+
+def recover():
+    return first._recover(PRIVATE,lookup=lambda identifier:first._lookup(read_key(PRIVATE/"openrouter.key"),identifier),
+                          lease_factory=EighthLease)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version",action="version",version=VERSION)
-    parser.parse_args()
-    parser.error("draft: production inspect/migrate/execute/recover/audit disabled; use offline tests")
+    g=parser.add_mutually_exclusive_group(required=True)
+    for n in ("inspect","migrate","execute","recover","audit"): g.add_argument("--"+n,action="store_true")
+    args=parser.parse_args()
+    try:
+        if args.execute: result=execute()
+        elif args.recover: result=recover()
+        elif args.audit: result=audit(PRIVATE,audit_key)
+        else:
+            if args.migrate:
+                require(sys.stdin.isatty(),"interactive_required")
+                print("Conserva siete diarios, las observaciones económicas y la reserva incierta; no autoriza gasto.")
+                state=migrate(PRIVATE,input("Escribe "+MIGRATE+": "))
+            else: state=inspect(PRIVATE)
+            result=dict(status="migrated_stopped" if args.migrate else "inspected",ledger=state,
+                        network_calls=0,spending_authorized=False,live_ready=False)
+    except (OSError,ValueError,TypeError,KeyError,sqlite3.Error,BudgetDenied,ProviderError,EOFError,KeyboardInterrupt,ZeroDivisionError):
+        print(json.dumps(dict(status="blocked_or_interrupted",next="inspect_ledger_do_not_repeat_execute",
+                              spending_authorized=False,live_ready=False),indent=2))
+        return 1
+    print(json.dumps(dict(version=VERSION,**{k:v for k,v in result.items() if k!="version"}),indent=2))
+    return int(result["status"] not in ("answered","inspected","migrated_stopped","nothing_pending","settled_stopped","audited_stopped"))
 
 
 if __name__=="__main__":
-    main()
+    raise SystemExit(main())

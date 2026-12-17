@@ -1,4 +1,4 @@
-"""Unexecuted D.3.16 draft tests; only private temporary fixtures and fake HTTP."""
+"""D.3.16 tests; only private temporary fixtures and fake HTTP."""
 import asyncio
 from contextlib import closing, asynccontextmanager
 from datetime import timedelta
@@ -95,8 +95,49 @@ class EighthTests(unittest.TestCase):
             with self.assertRaises(AdapterError): s._time()
         s.close()
 
-    def test_draft_execute_denied(self):
-        with self.assertRaises(BudgetDenied): eighth.execute()
+    def test_execute_denied_before_consent_when_not_fresh(self):
+        with patch.object(eighth,"PRIVATE",self.root),patch.object(eighth,"read_key") as key,patch.object(eighth,"refresh") as refresh:
+            with self.assertRaises(BudgetDenied): eighth.execute()
+            key.assert_not_called()
+            refresh.assert_not_called()
+
+    def test_execute_rejects_bad_consent_before_key(self):
+        self.migrate()
+        with patch.object(eighth,"PRIVATE",self.root),patch.object(eighth.sys.stdin,"isatty",return_value=True),patch.object(eighth.sys.stdout,"isatty",return_value=True),patch("builtins.input",return_value="NO"),patch("builtins.print"),patch.object(eighth,"read_key") as key,patch.object(first,"_run",new_callable=AsyncMock) as run:
+            with self.assertRaises(BudgetDenied): eighth.execute()
+            key.assert_not_called()
+            run.assert_not_called()
+        self.assertEqual(eighth.inspect(self.root)["scope_state"],"fresh")
+
+    def test_execute_fixed_report_and_budget_parameters(self):
+        self.migrate()
+        fake={"status":"answered","response":"fixture","evidence":{"value":1234}}
+        with patch.object(eighth,"PRIVATE",self.root),patch.object(eighth.sys.stdin,"isatty",return_value=True),patch.object(eighth.sys.stdout,"isatty",return_value=True),patch("builtins.input",return_value=eighth.CONSENT),patch("builtins.print"),patch.object(eighth,"read_key",return_value="fixture-not-a-real-key") as key,patch.object(first,"_run",new_callable=AsyncMock,return_value=fake) as run:
+            r=eighth.execute()
+            key.assert_called_once_with(self.root/"openrouter.key")
+            self.assertEqual(run.await_args.args[0],self.root)
+            self.assertEqual(run.await_args.kwargs["history"],454536)
+            self.assertEqual(run.await_args.kwargs["historical_reserved"],1500000)
+            self.assertLessEqual(run.await_args.kwargs["query_timeout"],180)
+            self.assertEqual(r["status"],"answered")
+            self.assertEqual(len(r["scope_notes"]),3)
+            self.assertEqual(Path(r["report_saved"]).parent,self.root/"f4-4d3-eighth")
+
+    def test_finish_after_expiry_does_not_expose_answer(self):
+        with patch.object(eighth,"time_left",return_value=0):
+            r=eighth.finish_result({"status":"answered","response":"fixture","evidence":{"value":1234}},permission())
+        self.assertEqual(r["status"],"abstain")
+        self.assertIsNone(r["response"])
+        self.assertIsNone(r["evidence"])
+        self.assertEqual(r["scope_notes"],[])
+
+    def test_refresh_delegates_to_existing_get_only_path(self):
+        p=permission()
+        with patch.object(seventh,"refresh",return_value=("fixture",None,None)) as refresh:
+            with self.assertRaises(BudgetDenied): eighth.refresh("fixture-not-a-key",p)
+            refresh.assert_not_called()
+            self.assertEqual(eighth.refresh("mocked-nonreal-key",p),("fixture",None,None))
+            refresh.assert_called_once_with("mocked-nonreal-key",p)
 
     def exercise(self,review):
         self.migrate()
@@ -149,6 +190,16 @@ class EighthTests(unittest.TestCase):
         self.assertEqual(r["status"],"answered")
         self.assertEqual(r["evidence"]["value"],1234)
         self.assertEqual(len(r["scope_notes"]),3)
+        before=eighth.inspect(self.root)
+        audit=eighth.audit(self.root,lambda:sync.fixture_payloads(before["spent_nano_usd"])[0])
+        self.assertEqual(audit["relation"],"exact_confirmed_total")
+        self.assertFalse(audit["historical_hold_released"])
+        self.assertTrue(audit["ledger_unchanged"])
+        with patch.object(eighth,"PRIVATE",self.root),patch.object(eighth,"read_key") as key:
+            recovery=eighth.recover()
+            key.assert_not_called()
+        self.assertEqual(recovery["status"],"nothing_pending")
+        self.assertEqual(eighth.inspect(self.root),before)
 
     def test_respond_review_blocks(self):
         r=self.exercise(True)
@@ -161,3 +212,4 @@ class EighthTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
