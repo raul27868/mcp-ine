@@ -12,6 +12,7 @@ from uuid import uuid4
 from backend.config import read_key, private_directory
 from backend.llm.agent_transport import verified_connection
 from backend.llm.openrouter import ProviderError, key_summary
+from backend.llm.metadata_policy import NULLABLE_NONREQUESTED
 from backend.security.budget import Budget, BudgetDenied
 from backend.security.pricing import dollars, NANO
 from backend.security.preflight import Quote, bounds
@@ -70,7 +71,30 @@ def _confirmed(db,state,baseline):
             and state["query_reserved_nano_usd"]==0 and state["reserved_nano_usd"]==HOLD,"prior_scope_not_settled")
     rows=tenth._journal(db)
     require(len(rows)==1 and rows[0][0]=="interpret","prior_journal")
-    cost=tenth._confirmed(rows[0])
+    row=rows[0]
+    if row[1]=="settled":
+        cost=tenth._confirmed(row)
+    else:
+        _,settlement,cost,anchor,gen,identity,semantic,prompt,output,_,_=row
+        require(state["schema_version"]==12 and state["case"] in ORDER[1:]
+                and settlement=="settled_stopped" and identity==1 and semantic==0,
+                "unconfirmed_prior_call")
+        require(type(cost) is int and cost>=0 and anchor is not None
+                and Fraction(anchor)*NANO==cost and gen is not None
+                and type(prompt) is int and 0<prompt<=16000
+                and type(output) is int and 0<output<=1500,"unconfirmed_prior_call")
+        tenth.generation_id(gen)
+        raw,=db.execute("SELECT issues FROM journal").fetchone()
+        try:
+            issues=json.loads(raw)
+        except (ValueError,TypeError):
+            raise BudgetDenied("unconfirmed_prior_issues") from None
+        warnings={"warning:cache_write_usage_unverified",
+                  *("warning:nullable_nonrequested_unverified:"+key for key in NULLABLE_NONREQUESTED)}
+        require(type(issues) is list and all(type(x) is str for x in issues)
+                and issues.count("invalid_proposal_or_usage")==1
+                and all(x=="invalid_proposal_or_usage" or x in warnings for x in issues),
+                "unconfirmed_prior_issues")
     require(cost<=HOLD and state["spent_nano_usd"]==baseline+cost
             and db.execute("SELECT COUNT(*) FROM journal JOIN calls USING(id) WHERE attempted IS NOT NULL AND completion_at IS NOT NULL AND settled_at IS NOT NULL").fetchone()==(1,),"prior_cost_or_markers")
     return cost
