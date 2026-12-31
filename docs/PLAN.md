@@ -234,3 +234,7 @@ A.5.1: [baseline original](experiments/F4_4D_4_5A_5_1_SEMANTIC_PILOT_BASELINE.md
 ### F4.4D.4.5A.5.4 — Implementación y validación offline
 
 [Candidato 0.2.0 y diagnóstico 0.1.0](experiments/F4_4D_4_5A_5_4_SEMANTIC_CANDIDATE_OFFLINE.md) implementados de forma aislada. Manifiesto externo, 6/6 paquetes candidatos, demos 13/13, 22/22, 21/21 y 21/21; 70/70 selectivas locales (20 nuevas), sin modificación de fuentes congeladas ni permisos. Responsable confirma conformidad VPS y avance el 2026-12-31 (sin nueva traza/HEAD adjuntos); A.5.5 solo diseño de segunda serie, sin autorización de ejecución real.
+
+### F4.4D.4.5A.5.5 — Protocolo comparable de segunda serie
+
+[Protocolo preespecificado](experiments/F4_4D_4_5A_5_5_COMPARABLE_PILOT_PROTOCOL.md): seis pares, mismos controles y única diferencia de prompt, objetivo estricto 6/6 semántica y economía, no usar holdout ni repetir intentos. Sucesor contable propuesto sobre copia verificada, v12 intacto; gates A.5.6A offline, B readiness, C permisos individuales, D cierre (todos separados). Pendiente aprobación; ninguna operación real, nuevo permiso o gasto.
