@@ -80,7 +80,7 @@ Q17 y Q04 fueron rechazadas por validación del contrato de salida estructurada 
 
 Muestra pequeña, intencional de desarrollo; una inferencia por caso. El 4/6 es una proporción descriptiva, no una estimación de fiabilidad general, del rendimiento futuro ni de resistencia a inyección. La auditoría exacta no acredita por sí sola la ruta efectiva, ausencia de concurrencia, máximo de factura o validez general de la semántica. Q04/Q07/Q10 siguen pendientes de revisión oficial independiente; Q01 tiene referencia histórica, no oficial nueva.
 
-Pruebas comunicadas: 1063/1063 antes de la modificación de transición; 53/53 selectivas tras ella (68,380 s), conservando optimización de fixtures. En la elaboración documental: pins 6/6, plan reconstruido y demo offline 13/13 con propuestas de fixture; no se ha repetido la suite completa ni leído el ledger real. Validación documental y contraste por responsable pendientes.
+Pruebas comunicadas: 1063/1063 antes de la modificación de transición; 53/53 selectivas tras ella (68,380 s), conservando optimización de fixtures. En la elaboración documental: pins 6/6, plan reconstruido y demo offline 13/13 con propuestas de fixture; no se ha repetido la suite completa ni leído el ledger real. Validación documental y contraste del responsable recibidos el 2026-12-31 (véase abajo).
 
 ## Verificación local no destructiva (VPS)
 
@@ -93,6 +93,15 @@ python3 -m experiments.agent_semantic_sequence --inspect
 ```
 
 El plan y demo son offline; `--inspect` es inspección local de solo lectura (no GET, POST, MCP ni consumo). Comparar hashes de paquete, 13/13 escenarios y campos finales anteriores. No ejecutar `--prepare`, `--execute`, `--audit` ni `--recover`. No publicar ficheros privados ni respuesta cruda; comunicar solo discrepancias y estado resumido. Si no coincide el estado, detener y revisar.
+
+## Contraste local comunicado por el responsable (2026-12-31)
+
+- `--demo`: 13/13 (siete escenarios de fixture concordantes, seis controles negativos bloqueados). Cero evaluaciones reales, MCP, red o POST; `ledger_used=false`, `spending_authorized=false`, `mcp_dispatch_allowed=false`, `live_ready=false`, `inference_enabled=false`.
+- `--inspect`: estado `inspected`, versión 0.1.0, ledger v12, Q10. Coinciden los seis resultados individuales (cuatro `settled` y dos `settled_stopped` con semántica no aceptada), los seis costes, los cinco casos archivados y el hash de paquete de Q10. Los cinco casos archivados presentan auditoría de transición positiva; Q10 tiene `aggregate_audited_for_transition=false` y `next_case=null`, conforme al fin de secuencia.
+- Coinciden el acumulado 911544 nano-USD, la reserva histórica 1500000, la nueva 0, el acumulado previo a Q10 de 862608, el único marcador POST y la única fila del caso actual; scope cerrado/detenido, sin marcadores MCP. La inspección declara cero llamadas de red, `spending_authorized=false` y `live_ready=false`. La auditoría agregada exacta de Q10 procede del informe terminal anterior, no de una nueva auditoría en esta comprobación.
+- No se recibió la salida de `git rev-parse` ni un nuevo manifiesto `--plan` del VPS. No se afirma una nueva verificación de estos dos elementos allí. Contraste de registros comunicados, sin acceso directo al VPS ni al ledger privado desde el desarrollo. No se han repetido los tests de código ni abierto permisos.
+
+Resultado: validación técnica de A.5.1 conforme a la baseline, sin variaciones contables observadas.
 
 ## Siguiente incremento (no autorizado por esta baseline)
 
