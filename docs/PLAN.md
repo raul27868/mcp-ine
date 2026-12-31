@@ -242,3 +242,7 @@ A.5.1: [baseline original](experiments/F4_4D_4_5A_5_1_SEMANTIC_PILOT_BASELINE.md
 ### F4.4D.4.5A.5.6A — Implementación offline
 
 [Runner candidato y sucesor sintético v13](experiments/F4_4D_4_5A_5_6A_CANDIDATE_SUCCESSOR_OFFLINE.md), seis hashes wire, histórico y autoridad de fixture verificados; sin ruta/credencial/activación real. 1113/1113 regresión y 28/28 selectivas finales locales; suite íntegra a repetir antes de habilitación real. Validación VPS comunicada conforme el 2026-12-31: 28/28 (48,914 s), MANIFEST OK. A.5.6A cerrada. A.5.6B requiere autorización específica; bloqueo global real, retiro de entrypoints y recuperación pendientes de diseño operativo y verificación.
+
+### F4.4D.4.5A.5.6B.1 — Diseño operativo y preparación
+
+[Diseño operativo](experiments/F4_4D_4_5A_5_6B_OPERATIONAL_DESIGN.md): autoridad única mediante aislamiento de credencial/identidad dedicada y bloqueo compartido; registro durable, copia/selección detenidas, recuperación exclusivamente terminal, gates R1/R2 acotados y autorizaciones B.2–B.4 separadas. A.5.6B.1 autorizada solo para documentación; pendiente aprobación, ninguna operación real, nuevo permiso o gasto.
