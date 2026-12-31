@@ -237,4 +237,8 @@ A.5.1: [baseline original](experiments/F4_4D_4_5A_5_1_SEMANTIC_PILOT_BASELINE.md
 
 ### F4.4D.4.5A.5.5 — Protocolo comparable de segunda serie
 
-[Protocolo preespecificado](experiments/F4_4D_4_5A_5_5_COMPARABLE_PILOT_PROTOCOL.md): seis pares, mismos controles y única diferencia de prompt, objetivo estricto 6/6 semántica y economía, no usar holdout ni repetir intentos. Sucesor contable propuesto sobre copia verificada, v12 intacto; gates A.5.6A offline, B readiness, C permisos individuales, D cierre (todos separados). Pendiente aprobación; ninguna operación real, nuevo permiso o gasto.
+[Protocolo preespecificado](experiments/F4_4D_4_5A_5_5_COMPARABLE_PILOT_PROTOCOL.md): seis pares, mismos controles y única diferencia de prompt, objetivo estricto 6/6 semántica y economía, no usar holdout ni repetir intentos. Sucesor contable propuesto sobre copia verificada, v12 intacto; gates A.5.6A offline, B readiness, C permisos individuales, D cierre (todos separados). Aprobado por el responsable el 2026-12-31; integrado PR #6 (2d8dbe3). Autorizada A.5.6A offline exclusivamente; ninguna operación real, nuevo permiso o gasto.
+
+### F4.4D.4.5A.5.6A — Implementación offline
+
+[Runner candidato y sucesor sintético v13](experiments/F4_4D_4_5A_5_6A_CANDIDATE_SUCCESSOR_OFFLINE.md), seis hashes wire, histórico y autoridad de fixture verificados; sin ruta/credencial/activación real. 1113/1113 regresión y 28/28 selectivas finales locales; suite íntegra a repetir antes de habilitación real. Validación VPS comunicada conforme el 2026-12-31: 28/28 (48,914 s), MANIFEST OK. A.5.6A cerrada. A.5.6B requiere autorización específica; bloqueo global real, retiro de entrypoints y recuperación pendientes de diseño operativo y verificación.
