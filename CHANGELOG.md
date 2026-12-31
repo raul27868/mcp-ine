@@ -2,7 +2,7 @@
 
 ## F4.4D.4.5A.5.4 — Candidato y diagnóstico offline
 
-Implementados candidato 0.2.0 y diagnóstico 0.1.0 aislados, sufijo aprobado 938 bytes UTF-8, manifiesto externo, 6/6 hashes de paquete históricos/candidatos y schema/preguntas intactos. Demos 13/13, 22/22, 21/21 (referencia) y 21/21 (candidato, mismos dictámenes y detalle previsto). 70/70 tests selectivos locales (20 nuevos), conexiones Python bloqueadas; no filtración, fail-closed y ningún cambio en prompt/contrato/banco/oráculo/runner original. Sin red operativa, LLM, MCP, POST, ledger o gasto. Validación VPS pendiente. [Guía](docs/experiments/F4_4D_4_5A_5_4_SEMANTIC_CANDIDATE_OFFLINE.md).
+Implementados candidato 0.2.0 y diagnóstico 0.1.0 aislados, sufijo aprobado 938 bytes UTF-8, manifiesto externo, 6/6 hashes de paquete históricos/candidatos y schema/preguntas intactos. Demos 13/13, 22/22, 21/21 (referencia) y 21/21 (candidato, mismos dictámenes y detalle previsto). 70/70 tests selectivos locales (20 nuevos), conexiones Python bloqueadas; no filtración, fail-closed y ningún cambio en prompt/contrato/banco/oráculo/runner original. Sin red operativa, LLM, MCP, POST, ledger o gasto. El responsable confirma conformidad VPS y avance el 2026-12-31, sin salida detallada ni SHA adjuntos. [Guía](docs/experiments/F4_4D_4_5A_5_4_SEMANTIC_CANDIDATE_OFFLINE.md).
 
 ## F4.4D.4.5A.5.3 — Diseño de mejoras del prompt y diagnóstico
 

@@ -43,7 +43,7 @@ Demo candidato: 16 rechazos de contrato, 2 discrepancias semánticas y 3 concord
 
 Estos resultados comprueban que la variante genera los paquetes diseñados y que las mismas entradas sintéticas reciben el mismo dictamen. No demuestran que un LLM produzca mejores propuestas ni prueban aceptación de un schema por un proveedor real.
 
-## Contraste en VPS (pendiente)
+## Contraste en VPS (aceptado)
 
 En checkout temporal de la rama de revisión, ejecutar exclusivamente:
 
@@ -60,6 +60,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m experiments.agent_semantic_candidate_v2 --d
 
 Ejecutar con pipefail para detectar fallo de cualquier comando. Esperado: 70 tests OK, manifiesto idéntico byte a byte; demo `scenarios=21`, `matched=21`, `verdicts_unchanged=21`, `diagnostics_matched=21`, `safety_checks_passed=true`; indicadores de permisos bloqueados y cero llamadas reales/red. Comunicar solo resumen y discrepancias. No ejecutar runners reales, --prepare, --audit, --recover ni --execute. No abrir el ledger.
 
+El 2026-12-31 el responsable confirma «Todo O, siguiente paso» tras los tres controles solicitados (70 tests, manifiesto, demo) y autoriza avanzar. Se registra esta aceptación comunicada, sin salida detallada de consola, nuevo SHA del checkout ni duración de pruebas VPS; no se afirma una comprobación independiente de esos datos. No hubo acceso directo al VPS desde desarrollo.
+
 ## Frontera de la fase
 
-Referencia final comunicada del ledger: v12 Q10 cerrado/detenido, acumulado 911544 nano-USD, reserva histórica 1500000, consulta 0; no se ha reconsultado ni modificado ese fichero. No hay sucesor ni nuevo permiso. El candidato queda exclusivamente offline. A.5.4 pendiente de contraste VPS y aceptación explícita. A.5.5 será el diseño de un segundo protocolo comparable, no una autorización de gasto, migración, inferencia ni MCP.
+Referencia final comunicada del ledger: v12 Q10 cerrado/detenido, acumulado 911544 nano-USD, reserva histórica 1500000, consulta 0; no se ha reconsultado ni modificado ese fichero. No hay sucesor ni nuevo permiso. El candidato queda exclusivamente offline. A.5.4 aceptada por el responsable. A.5.5 será el diseño de un segundo protocolo comparable, no una autorización de gasto, migración, inferencia ni MCP.
