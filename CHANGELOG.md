@@ -2,7 +2,7 @@
 
 ## F4.4D.4.5A.5.6A — Runner candidato y sucesor contable offline
 
-Protocolo A.5.5 aprobado e integrado. Builder wire candidato 0.1.0, seis pares de hashes y equivalencia byte a byte salvo sufijo system; sucesor SQLite v13 0.1.0 solo fixture sobre copia verificada de v12 sintético, bloqueo compartido, historial y hold preservados, permisos sintéticos individuales, recibos exactos y bloqueo de replay/incertidumbre. Sin red operativa, MCP, claves, ledger real o gasto. 1113/1113 regresión local previa al último refuerzo aislado y 28/28 selectivas finales con bloqueo de red Python; manifiesto idéntico. Validación VPS pendiente; ningún readiness ni activación real autorizados. [Guía](docs/experiments/F4_4D_4_5A_5_6A_CANDIDATE_SUCCESSOR_OFFLINE.md).
+Protocolo A.5.5 aprobado e integrado. Builder wire candidato 0.1.0, seis pares de hashes y equivalencia byte a byte salvo sufijo system; sucesor SQLite v13 0.1.0 solo fixture sobre copia verificada de v12 sintético, bloqueo compartido, historial y hold preservados, permisos sintéticos individuales, recibos exactos y bloqueo de replay/incertidumbre. Sin red operativa, MCP, claves, ledger real o gasto. 1113/1113 regresión local previa al último refuerzo aislado y 28/28 selectivas finales con bloqueo de red Python; manifiesto idéntico. Validación VPS comunicada conforme: 28/28 (48,914 s) y MANIFEST OK, 2026-12-31. A.5.6A cerrada; ningún readiness ni activación real autorizados. [Guía](docs/experiments/F4_4D_4_5A_5_6A_CANDIDATE_SUCCESSOR_OFFLINE.md).
 
 ## F4.4D.4.5A.5.5 — Diseño de segunda serie comparable
 
