@@ -222,3 +222,7 @@ Q01 real validada en VPS: 1053 pruebas, v11, contrato válido y coincidencia sem
 ## F4.4D.4.5A.5 — Revisión del contrato semántico
 
 A.5.1: [baseline original](experiments/F4_4D_4_5A_5_1_SEMANTIC_PILOT_BASELINE.md) (4/6 semántica, 6/6 auditoría, 0 MCP; contraste VPS comunicado conforme: demo 13/13 e inspección local sin red ni variaciones contables). A.5.2 análisis de incumplimientos; A.5.3 diseño de prompt/diagnóstico; A.5.4 validación offline; A.5.5 diseño segunda serie comparable. No reutilizar permisos agotados ni cambiar el original. Nueva inferencia o intervención económica exige autorización y diseño independiente. Se preserva D.4.5B (referencias oficiales y MCP independiente) y D.4.5C (integración), aún pendientes.
+
+### F4.4D.4.5A.5.2 — Análisis de fallos
+
+[Análisis y reproducciones sintéticas](experiments/F4_4D_4_5A_5_2_SEMANTIC_FAILURE_ANALYSIS.md): 21/21 escenarios offline (8 rechazos terminales, 6 de formato temporal, 2 de otras reglas, 2 discordancias y 3 concordantes), sin reconstrucción de respuestas reales ni cambios en los componentes funcionales. Pendiente VPS y aceptación antes de A.5.3.

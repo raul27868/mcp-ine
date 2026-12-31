@@ -1,5 +1,9 @@
 # Historial
 
+## F4.4D.4.5A.5.2 — Análisis de los incumplimientos del contrato
+
+Q17 `terminal_query_fields` (rama terminal con campos residuales) y Q04 `period_format` (forma/calendario de un periodo); los códigos no identifican las propuestas históricas no conservadas. Nueva reproducción aislada con fixtures: 21/21 y seguridad 21/21; plan 13/13, perfiles 22/22, pins 6/6, sin red, MCP, inferencia, ledger ni permiso. Sin cambio de prompt, schema, validadores, oráculo o runner. Validación VPS y aceptación pendientes. [Análisis](docs/experiments/F4_4D_4_5A_5_2_SEMANTIC_FAILURE_ANALYSIS.md).
+
 ## F4.4D.4.5A.5.1 — Baseline del piloto semántico original
 
 Cierre comunicado A.4: 4/6 éxitos semánticos, 6/6 auditorías económicas exactas, Q17 (`terminal_query_fields`) y Q04 (`period_format`) rechazadas; costes del piloto 289800 nano-USD, media 48300, 0 MCP. Ledger v12 Q10 cerrado/detenido, acumulado 911544, reserva histórica 1500000, reserva nueva 0. Commit de transición `125df82`; 1063/1063 pruebas previas y 53/53 selectivas posteriores comunicadas. Pins 6/6 y demo 13/13 reproducidos offline; resultados de ejecución no reconsultados. Solo documentación, sin alterar código, prompt ni ledger. Contraste VPS comunicado: demo 13/13, cinco casos archivados y Q10, seis costes y estado final coincidentes, cero red y sin gasto autorizado; no se adjuntó nuevo rev-parse ni manifiesto. [Baseline](docs/experiments/F4_4D_4_5A_5_1_SEMANTIC_PILOT_BASELINE.md).
