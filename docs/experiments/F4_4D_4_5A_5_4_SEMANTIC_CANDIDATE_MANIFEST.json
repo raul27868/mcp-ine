@@ -1,0 +1,61 @@
+{
+  "version": "0.2.0",
+  "prompt_revision": "statistical_intent_prompt_v2",
+  "contract_version": "0.1.0",
+  "baseline_plan_version": "0.1.0",
+  "diagnostic_version": "0.1.0",
+  "mode": "offline-candidate-manifest",
+  "status": "prepared_stopped",
+  "frozen_inputs_verified": true,
+  "pilot_cases": 6,
+  "suffix_utf8_bytes": 938,
+  "suffix_sha256": "c6667d727f96deec001171b14c536a7bb0d93f254b5f29461d9e8636fd33d7a9",
+  "candidate_model": "qwen/qwen4-35b-a3b",
+  "candidate_route": "darkbloom/int4",
+  "source_sha256": {
+    "experiments/agent_semantic_candidate_v2.py": "ec65cab383edbe544d9449729d8e881069eb841c8a7fe7ded210d231208d8904",
+    "experiments/agent_semantic_contract_diagnostics.py": "ec42a2caa0f6a564b6b87374b182fda94bd1f664a15e42023ba7fd8d520eb24c"
+  },
+  "cases": [
+    {
+      "case": "Q01",
+      "baseline_packet_sha256": "97bd07a72f0fcd38141ecfd2309db2d823e6fa462278f6e0b1a48d62d324e237",
+      "candidate_packet_sha256": "11cf4cd255a2853762f965e676179c7847a055234da852fbdf61cb012aa9a45c"
+    },
+    {
+      "case": "Q17",
+      "baseline_packet_sha256": "746a038512c44c5a18b39f5a171a2445f6fafc155ce26deb9a0f26f4576f73db",
+      "candidate_packet_sha256": "8d991d192fc5f33f4be80a9dee6ecf44bd200fd3500d2eb31eee19217aceca22"
+    },
+    {
+      "case": "Q19",
+      "baseline_packet_sha256": "2829b507296d8fa9757345ee3203d74322fcae08290fe1a2f1c07f050f35d2d5",
+      "candidate_packet_sha256": "de23f7e0b0ee1214c72ea674278d1c9c8bc9387e59f451494355a281d9538a8a"
+    },
+    {
+      "case": "Q04",
+      "baseline_packet_sha256": "1e618ae31f73c960b5a23a9beeaf25c5c16d0b73732fe5c142a3e6a895bba0ae",
+      "candidate_packet_sha256": "dc1902a43a6e73188ed7fc83f4af2f945406825f2e804f8c369b1fc4b675c9d6"
+    },
+    {
+      "case": "Q07",
+      "baseline_packet_sha256": "588db5d52294a7d8aaae7a3438fc845bce36699834b0b1cdfed5e3e55529def8",
+      "candidate_packet_sha256": "3fd8d8af2f9172573bb7b69b7c86f1b7830c17939cec6a4e4e704356ec46a1da"
+    },
+    {
+      "case": "Q10",
+      "baseline_packet_sha256": "9480d5998143a440bc47920d46bdb4eee96cedde40bd68e320c856ec7f352575",
+      "candidate_packet_sha256": "74840eb45dc0a831b97e3eca6fa91af02a6f90c08c91213529f983f8b84c3cfd"
+    }
+  ],
+  "not_a_wire_request": true,
+  "network_calls": 0,
+  "real_llm_calls": 0,
+  "real_mcp_calls": 0,
+  "post_attempts": 0,
+  "ledger_used": false,
+  "spending_authorized": false,
+  "mcp_dispatch_allowed": false,
+  "live_ready": false,
+  "inference_enabled": false
+}
