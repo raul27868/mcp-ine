@@ -1,0 +1,110 @@
+# F4.4D.4.5A.5.6B.1 — Diseño operativo del sucesor contable y readiness
+
+Fecha: 2026-12-31. Base: `ca97cb64d796b662411ab40152294fbde4f9f816`. Tras [A.5.6A](F4_4D_4_5A_5_6A_CANDIDATE_SUCCESSOR_OFFLINE.md) (PR #7 integrado, 28/28 VPS y MANIFEST OK comunicados), el responsable autoriza **exclusivamente diseño y preparación documental**. No se accede al VPS, no se abre el ledger real, no se lee la clave, no se hace GET/POST/MCP ni se despliega o modifica infraestructura. Propuesta pendiente de aprobación. Mantener el [protocolo A.5.5](F4_4D_4_5A_5_5_COMPARABLE_PILOT_PROTOCOL.md) y el [manifiesto wire](F4_4D_4_5A_5_6A_WIRE_MANIFEST.json), sin cambiar prompt, preguntas, evaluador, caps ni runner original.
+
+## 1. Referencia congelada y límites de la evidencia
+
+| Invariante | Valor de referencia comunicado (no reinspeccionado) |
+|---|---|
+| v12 | Q10; scope cerrado y detenido; 5 casos archivados, 6 liquidados |
+| Secuencia | Q01/Q17/Q19/Q04/Q07/Q10; 4/6 semántica, 6/6 auditorías |
+| Coste | 911544 nano-USD acumulados; 289800 del piloto; hold histórico 1500000; reserva de consulta 0 |
+| Transición | next_case=null; Q10 sin transición posterior; última auditoría exacta comunicada |
+| Candidato | prompt 0.2.0, diagnóstico 0.1.0, mismo contrato 0.1.0 y banco 1.0.0; seis hashes de paquete/wire congelados |
+
+A.5.6A verifica una copia **sintética** que conserva filas y cadena, jamás una copia real. Su revisión de prueba es 40 ceros, su permiso vive en memoria, su clase no reabre tras crash y solo usa ScriptedWire. No convertirla a real sustituyendo key/factory o levantando la comprobación de fixture. Implementar posteriormente un adaptador operativo separado; reutilizar los verificadores y política económica donde corresponda sin relajar controles. No confundir 6/6 sintéticos con mejora del modelo. El valor real v12 es todavía una referencia comunicada; toda discrepancia requiere revisión, no ajuste silencioso.
+
+## 2. Riesgo de doble autoridad y alternativa seleccionada
+
+La inspección de **código**, no de despliegue, identifica estas familias:
+
+| Familia | Evidencia en código / riesgo |
+|---|---|
+| `agent_semantic_sequence`, `agent_semantic_live`, primeras a décima consultas | Mismo ledger/lock convencional; leases y migradores validan schema/estado, pero una ruta paralela o un proceso antiguo no constituye exclusión global. |
+| `openrouter_first_live` | Lector de clave y primer POST propios; no depende del lock de secuencia. |
+| `openrouter_explorer`, `openrouter_first_probe`, `openrouter_first_reconcile`, diagnósticos/metadata/readiness | Lectura directa o parametrizable de credencial, GET y en algunos casos conciliación. No deben quedar disponibles para la autoridad antigua durante esta nueva serie. |
+| `backend.security.cli`, `Budget` | Aceptan ruta; el constructor crea esquema/fichero si falta, stop modifica el scope y reserve legacy depende de control. No utilizar status del CLI como inspector realmente read-only. |
+| Otros clientes/checkout antiguo, procesos, tareas, variables, copias de clave | No inventariados en VPS ni en otros equipos; pueden eludir código/lock. Requiere verificación y declaración del responsable; una auditoría exacta no prueba ausencia de concurrencia. |
+
+**Se propone aislamiento de credencial y autoridad mediante una identidad de sistema dedicada, sin shell/ejecución arbitraria para el operador habitual, con lanzamiento restringido a código versionado y verificado, además de bloqueo común y estado de autoridad persistente.** Es una elección de diseño, no modificación autorizada. Mantener la misma credencial dedicada por comparabilidad económica; no rotarla ni emitir otra para habilitar la segunda serie. El usuario administrador del VPS permanece autoridad de confianza; no se pretende resistencia frente a root malicioso o al proveedor. No basarse únicamente en un flag Python ni en sustituir el fichero canónico, que podrían ser evitados por scripts de la primera inferencia o copias del repo.
+
+- Compartir el inode del lock existente de D.2/D.4 entre la coordinación de mantenimiento y el futuro runner. No crear un segundo lock, alias con otro inode, ni reemplazar el lock por conveniencia. Validar dueño, modo, archivo regular, nlink=1, dispositivo/inode, bloqueo exclusivo no bloqueante y revalidación bajo lock antes de reservar, previo al POST, tras liquidar y al auditar. Si no puede conservarse/reasignarse al mismo inode bajo lock durante el traspaso, **no activar**; rediseño explícito.
+- Antes de traspaso: inventario read-only y acuerdo de exclusividad, ausencia de procesos/sesiones/servicios/tareas que retengan la clave o puedan ejecutar, copias/variables/credenciales compartidas, otros accesos al workspace. No volcar entornos, procesos completos, rutas privadas, claves ni IDs externos al chat/Git. Si no se puede afirmar exclusividad, bloquear; no crear cuenta/clave de reemplazo, no recorrer fuera de infraestructura propia sin permiso.
+- Separar permisos de sistema: cuenta de ejecución sin sesión interactiva ni sudo general, instalación del código en ubicación no escribible por esa cuenta/operador, entorno mínimo sin PYTHONPATH/PYTHONSTARTUP/proxy/TLS debug ni código ajeno, ejecución por lanzador privilegiado controlado y sin argumentos de rutas/credenciales arbitrarias. Administrador autoriza cada operación, no instala servicio público ni autoarranque de inferencias.
+- Candidato preferido para la futura intervención: conservar la cadena v12 en su directorio privado, transferir control de **ese ámbito exclusivo del proyecto** y del mismo lock a la identidad dedicada bajo mantenimiento. Mantener v12/backups bytes idénticos y de solo lectura (modo privado; copia de evidencia independiente protegida por administrador); v13 fichero distinto, privado. Retirar la clave del lugar legacy y hacerla accesible solo al lanzador/identidad dedicada en ámbito privado específico. Verificar continuidad de la misma credencial en memoria con comparación exacta y evidencia local privada de igualdad (si se necesita compromiso durable, HMAC local con secreto aparte, nunca exportar ni la clave ni su digest). No usar etiqueta de clave ni igualdad de usage como prueba de identidad. Si el directorio contiene otros proyectos o no se puede preservar inode/ACL/archivo, no cambiar propiedad ni mover nada; volver al diseño y pedir nueva aprobación.
+- Bloquear por permisos y selección de autoridad todas las rutas antiguas a gasto y mutación. Mantener control legacy=1, v12 terminal, permisos viejos consumidos; no usar scripts legacy bajo la cuenta dedicada, no permitir al usuario anterior recuperar acceso a credencial. La cuenta dedicada solo ejecutará código auditado del commit fijado; una ruta alternativa de Budget no es una autoridad válida. Probar negativamente acceso a clave/ledger y arranque de entrypoints anteriores (incluido primer live sin lock) sin proveedor, en un ensayo controlado, previo a elegir autoridad. Si otro contexto conserva la credencial/copia externa, no es posible garantizar exclusividad: no activar.
+
+## 3. Protocolo de autoridad y activación (propuesta, no comandos ejecutables)
+
+Un registro privado, durable y versionado de autoridad, custodiado por el coordinador administrativo (solo lectura para la identidad ejecutora, cuya escritura se limita a journal/recibos de v13), vincula serie, commit real (no 40 ceros), manifiesto de paquetes y wire, ancla SHA-256 de cadena v12/archivos, fichero e identidad/inode del lock/ledger seleccionado, identidad de ámbito económico, revisión del esquema, estado, nonce de activación y recibos. Sin credenciales ni datos crudos; solo se reportan a chat/Git flags y conteos agregados. No admite estado ausente como autorización, ni funciona desde otro checkout. Verificar contenido contra evidencia anclada y efectiva titularidad; la integridad del registro no se infiere de un booleano proporcionado por el llamante.
+
+| Estado | Acciones / veto |
+|---|---|
+| V12_CLOSED (actual) | Únicamente inspección read-only y, con aprobación independiente, GET de readiness. Sin nuevo permiso. |
+| MAINTENANCE_FROZEN | Tras aprobación explícita para intervención: parar/excluir antiguos escritores y accesos a clave; adquirir mismo lock, verificar identidad, cerrar toda autoridad de gasto; persistir intento de traspaso. El coordinador conserva abierto el descriptor bloqueado durante cambio de dueño/ACL y publicación; no soltarlo antes de validar el estado detenido. Cero POST. |
+| V13_STAGED_STOPPED | Copia byte a byte de v12 y ancla de cadena completa; creación exclusiva de nombre nuevo, transacción de schema v13 que archive Q10 y preserve filas completas de calls, fechas, hold, todos los archivos/receipts anteriores, sin reinicio del contador ni permisos. Verificaciones de esquema, integridad, hashes y estado; scope preparado/detenido sin nonce de permiso válido. Cero POST. |
+| V13_SELECTED_STOPPED | Elegir v13 mediante publicación atómica durable del registro de autoridad bajo lock, tras verificar aislamiento/ownership y retirada de acceso antiguo (incluida clave en memoria y rutas antiguas). Conservar v12 como evidencia no elegible para gasto. La selección y el estado detenido se comprueban antes de liberar lock. Ningún permiso de Q01 implícito. |
+| V13_READINESS_STOPPED | Inspección y nuevo GET-only exacto separadamente aprobados en autoridad seleccionada; validación del código, digest, ancla y control. Si coincide, se puede **solicitar** permiso individual para Q01, no concederlo automáticamente. |
+| V13_BLOCKED | Estado ausente/desconocido, transición incompleta, journal/lock/permiso/identidad/uso/no sidecars no verificables. Mantener todo detenido, conservar evidencia y reservas; no inferencia, no volver a v12, revisión manual. |
+
+Protocolo de publicación: comprobaciones de tipo, dueño, no symlinks/hardlinks, límites de tamaño y permisos; copiar solo archivos verificados bajo lock, comprobar original pre/post y copia exacta, crear staging con exclusión (no sobrescribir), SQLite transacción + integrity_check + journal_mode=delete, sin sidecars. fsync ficheros, cambios de nombres atómicos en el mismo filesystem y fsync directorios; transición durable del coordinador ordenada de modo que un crash en cualquier punto (incluso entre traspaso de propiedad/clave y selección) deje **ninguna** autoridad de gasto utilizable. Verificar de nuevo el inode, hashes y fuente tras publicación. Si hay un registro incompleto o discrepante, no reconstruirlo por intuición ni reabrir el scope. No usar PID como prueba de lock. No borrar backups ni cambiar permisos de infraestructura aún.
+
+Rollback: antes de primera selección, conservar staging/evidencia y detener; cualquier saneamiento de archivos/credencial/ownership requiere decisión separada. Si v13 llegó a selected, **no retornar a v12 para reintentar**, incluso sin POST. Si existe un marker, reserva o gasto de v13, v12 no contiene esa historia. No restaurar un snapshot ni restablecer permisos por recuperar comodidad; solo futura recuperación hacia delante auditada. No liberar hold histórico.
+
+## 4. Readiness GET-only, separado de selección y de inferencia
+
+### R0: verificación offline del incremento operativo (antes de VPS real)
+
+Commit definitivo y manifiestos congelados, seis hashes comparables por igualdad byte a byte salvo system. Tests con fixtures completos, nueva implementación de estado/permiso/receipts/recuperación y bloqueo de procesos simultáneos; ensayo de permisos usando identidades aisladas o entorno equivalente de prueba. Suite completa en la revisión final con red bloqueada, sin cargar clave/ledger real; no reutilizar la cifra 1113 como validación del código futuro. A.5.6A no aporta ese gate.
+
+### R1: inspección local real, sin red ni escritura (permiso independiente)
+
+En checkout limpio verificado, fuera de carpeta privada, comprobar integridad de cadena mediante inspector read-only y lock (sin Budget constructor), original Q10/costes/hold/restos, hash de copia/archivos, permisos/inode, versión/esquema, ausencia de sidecars, ningún proceso activo, inventario de entrypoints y aislamiento propuesto. El inspector original `agent_semantic_sequence --inspect` usa modo read-only y fingerprint; por sí solo no certifica lock global ni inventario. Verificar lock en la envoltura futura; no ejecutar stop/recover/prepare/migrate/status legacy como inspección. Reportar solo estados/cifras y hashes públicos de commit/manifiesto, y flags de integridad; el ancla de evidencia histórica se guarda privada. No leer clave en R1. Si difiere del estado de referencia, parar.
+
+### R2: auditoría y metadatos de preparación GET-only (permiso explícito posterior)
+
+Permitido exclusivamente para misma credencial, modelo y ruta, un lote acotado de **tres GET**: recurso key (una observación), models (catálogo), endpoints del modelo fijado. Reutilizar la primera respuesta en memoria para el auditor de clave y el evaluador de metadatos; no duplicar GET de key en el lote. El cliente `backend.llm.openrouter.get_json` tiene allowlist y GET fijo; reutilizar verificación TLS y límites de respuesta/ruta actuales, tiempo por llamada <=15 s y ventana global <=60 s; no redirects/POST/reintento automático ni recursos adicionales. Auditor actual `agent_semantic_sequence._audit_locked` permite evaluar observación de key desde callback; `agent_deferred_economics.assess` con baseline confirmado y lista de costes vacía exige agregado exacto y reutiliza controles metadata vigentes. La envoltura resultante se implementará y ensayará offline antes de R2. Bajo el mismo lock y después de R1, mantener parados todos los entrypoints; comparar nuevamente huellas del ledger/cadena antes y después. No modificar v12 ni reservas.
+
+| Gate económico | Condición de aceptación |
+|---|---|
+| Identidad y seguridad | Misma credencial en ámbito exclusivo, no de administración/provisioning, sin reset, no caducada (margen original), límite >0 y <=2 USD; responsable verifica workspace, saldo >=0,10 USD, sin BYOK/autorrecarga/extras/concurrencia. |
+| Agregado | usage convertido con aritmética exacta a nano-USD, observado=confirmado=911544, delta=0, V12 intacto, hold=1500000, consulta=0. Tras selección v13 sin nuevos intentos, exigir mismo valor exacto. No inferir liberación de hold. |
+| Ruta/contrato | qwen/qwen4-35b-a3b, darkbloom/int4: únicas etiquetas exactas, provider.only/order, no fallback, require_parameters, schema y parámetros originales; tarifas/capacidades compatibles con controles originales de metadata, warnings solo allowlist previa. |
+| Cap/reserva | Quote exacta con precios máximos 0,03/0,20 USD por millón y extra_upper 0,00072 USD, 16000 entrada y 1500 salida; reserva 1500000. Crédito efectivo >= QUERY_CAP+HOLD=11500000 nano-USD, límites total/día preservados y hold descontado. Cap local por consulta 10000000 no autorización colectiva ni máximo de factura. |
+| Ausencia de cambios | Todos los hashes y scope previos/posteriores iguales; sin ledger writes, POST, MCP; flags detenidos. |
+
+No aceptar precio incompatible, ruta cambiada, metadata desconocida no permitida, delta distinto de cero, uso sub-nano, saldo/expiración/identidad no verificados o evidencia obsoleta. Si GET falla, finalizar detenido, sin segundo lote automático. La evidencia R2 es diagnóstica, **no sustituye la comprobación de frescura por caso**. Repetir R1/R2 con permiso separado tras selección si se aprueba la intervención, antes de C, sin emitir permiso. Documentar metadatos observables y residuales, no respuesta cruda ni credencial. No existe prueba absoluta de no concurrencia ni garantía preventiva del coste real, proveedor o revisión subyacente del modelo.
+
+## 5. Permisos individuales y recuperación tras interrupción (diseño futuro)
+
+En C, autoridad seleccionada y verificada. Un binding persistente por (serie, caso): SHA commit real, versiones, hashes de ambos manifiestos, ancla v12, autoridad/ámbito, packet SHA y wire SHA; nonce de scope irrepetible y permiso individual durable con digest de contexto, fecha y plazo. Consentimiento interactivo inequívoco vinculado a caso/binding, reserva 0,0015 USD y 180 s y aceptación explícita de riesgo residual. No reutilizar aprobaciones de A.4 ni dar permiso en lote. Verificar reloj wall y monotónico, ventana de 60 s de evidencia/confirmación y margen de admisión original 32 s; tras reinicio/expiración el permiso no puede consumirse de nuevo. Mantener cuota global/día, exactitud de quote, una sola reserva, control legacy=1 siempre (también durante lease), scope v13 detenido fuera de lease, no permisos aún. Previo al envío, recalcular body/manifest, comprobar lock/autoridad/historia/identidad y persistir marca única irrevocable (commit SQLite) **antes** del único POST. Sin POST retries; GET de generación solo ID anclado, hasta siete intentos exclusivamente ante 404 dentro de ventana 90 s, margen 30 s y permiso vigente. No construir nuevo intento para resolver incertidumbre. No MCP.
+
+La implementación operativa deberá persistir dictamen local acotado y flag de propuesta evaluable **antes de liquidación**, separado de journal.issues y sin propuesta cruda; vincularlo a id de llamada, generation anchor y wire. El prototipo fixture solo registra veredicto en receipt posterior: falta persistencia previa y reapertura segura. `invalid_proposal_or_usage` no permite tránsito si el uso no está confirmado o no se realizó revisión local. Recibo exacto del agregado durable vinculado a fila de calls, tablas de scope, veredicto y coste acumulado; historia inmutable (incluidas fechas/días y hold). Cualquier recuperación cierra la autorización original.
+
+| Punto de interrupción / discrepancia | Acción permitida tras diagnóstico autorizado; siempre detenido |
+|---|---|
+| Durante traspaso, estado o identidad inciertos | Ningún acceso de gasto; comprobar registro/lock/credencial/copia y continuar solo procedimiento explícito de mantenimiento. No seleccionar por mero fichero presente. |
+| Antes de reserva, permiso emitido o activado | Consumir/cerrar permiso en incidente; no reiniciar, no nuevo intento del caso automáticamente. Registrar caso no ejecutado y serie incompleta si no hay gate. |
+| Reservado, sin marca POST | Conservar reserva conservadora; cerrar bloqueado (blocked_before_attempt); no POST, no liberar automáticamente ni fabricar otra autorización. |
+| Marca POST, sin generation anchor corroborable | Incertidumbre, conservar hold y nueva reserva; no repetir POST ni inventar ID/atribuir uso agregado a un caso. |
+| Anchor durable, liquidación pendiente | Solo nueva autorización de recuperación GET-only del ID exacto; sin POST, sin nueva reserva, sin ampliar plazos originales. En sesión de recuperación independiente, como máximo un GET de generación con deadline <=15 s (sin retry; otro intento de GET exige nueva autorización), conciliación terminal si coste/identidad/uso corroborados; si no, retener reserva. No transición por `recovery_no_continuation` ni por veredicto ausente. |
+| Liquidado, auditoría agregada pendiente | Sin POST ni release; si dictamen y coste quedaron durables, solicitar GET-only de key exacto con ancla de scope (un GET, deadline <=15 s, sin retry); publicar recibo solo si invariantes completos y sin issues de recuperación/uso/identidad. En otro caso serie detenida/incompleta. |
+| Liquidado/auditado, exceso/fallo económico, o manipulación | Preservar cargos/hold y evidencia; bloqueo sin transición. |
+| Caso exacto, fallo exclusivamente de contrato/oráculo | Conservar resultado fallido evaluable, permitir solo preparación del siguiente caso (v12 hold intacto, auditoría exacta, allowlist original); requiere nuevo consentimiento. |
+
+Aplicar la policy de recuperación original como techo, no ampliar allowlist de warnings/issues ni regenerar diagnóstico a partir de conjetura. Sin `live_ready`/gasto en salidas de B; al cierre C, siempre detenido, no exposición pública. No permitir rollback a v12.
+
+## 6. Matriz de gates y autorizaciones pendientes
+
+| Gate | Trabajo autorizado por la aprobación de ese gate, no por el anterior |
+|---|---|
+| B.1 (este PR) | Diseño documental. Sin VPS, proveedor, clave ni ledger. |
+| B.2 | Implementación de protecciones, runner operativo bloqueado y rutas de readiness/recovery; exclusivamente offline y fixtures, pruebas de interrupción/reinicio/lock/UID y 0 red. No ejecutar código operativo. |
+| B.3a / B.3b | Primero R1 local real read-only con permiso específico; luego R2 GET-only máximo 3 GET autorizados. No staging, migración ni activación. |
+| B.4a / B.4b | Aprobar explícitamente intervención de aislamiento/traspaso y creación de copia detenida; luego selección de autoridad tras revisar evidencia. Cualquier cambio de identidad/propiedad/credencial requiere autorización administrativa de alcance explícito. No POST. R1/R2 postselección con sus permisos separados antes de salir de B. |
+| C | Tras aprobación B completa, seis permisos posibles, uno por uno, no inferencias hasta confirmar cada caso/condiciones/hash/importe/180 s/riesgo. |
+| D | Cierre y comparación pareada solo de intentos evaluables y auditados; si incompleta, informar sin imputación ni reintento. |
+
+Mínimos para B.2: tabla de estados durables, crash injection antes/después de cada fsync/transacción/selección/permiso/marker/settlement/recibo, dos procesos incompatibles (mismo inode, intento de reemplazo o ruta alterna), controles de ownership/credencial en fixture, denegación de entrypoints legacy, tests de historial y fechas/caps/hold, permiso expirado/repetido/boot/case/manifest/commit, secuencia y hashes verificables, GET allowlist y límites exactos, nunca POST real/MCP, resúmenes sin datos privados. Revisión externa del diff y suite de seguridad/regresión completa con red bloqueada antes de B.3. Si no se puede implementar/exhibir evidencia de algún gate, no pasar de B.2.
+
+**Estado:** propuesta de diseño. A.5.6A cerrada; A.5.6B.1 pendiente de aprobación e integración. B.2–D bloqueadas. Sin gasto nuevo ni operación real. Mantener los módulos y resultados originales congelados.
