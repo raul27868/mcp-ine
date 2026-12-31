@@ -1,6 +1,6 @@
 # F4.4D.4.5A.5.3 — Diseño versionado de mejoras semánticas
 
-Fecha: 2026-12-31. Autorizado por el responsable. Base: `ec7f12e2476d59d0a6d9eebcdc09ea08d55dfb8a`; [baseline A.5.1](F4_4D_4_5A_5_1_SEMANTIC_PILOT_BASELINE.md) y [análisis A.5.2](F4_4D_4_5A_5_2_SEMANTIC_FAILURE_ANALYSIS.md) cerrados. Diseño para revisión, **no implementación, inferencia ni intervención sobre el ledger**. Las propuestas reales de Q17 y Q04 no se conservan; las hipótesis no son diagnósticos retrospectivos del contenido concreto.
+Fecha: 2026-12-31. Autorizado por el responsable. Base: `ec7f12e2476d59d0a6d9eebcdc09ea08d55dfb8a`; [baseline A.5.1](F4_4D_4_5A_5_1_SEMANTIC_PILOT_BASELINE.md) y [análisis A.5.2](F4_4D_4_5A_5_2_SEMANTIC_FAILURE_ANALYSIS.md) cerrados. Diseño aprobado expresamente por el responsable el 2026-12-31, autorizando integración e inicio de A.5.4 offline. Este documento no implementa, autoriza inferencia ni intervención sobre el ledger. Las propuestas reales de Q17 y Q04 no se conservan; las hipótesis no son diagnósticos retrospectivos del contenido concreto.
 
 ## Decisión experimental
 
@@ -90,4 +90,4 @@ Para códigos fuera de alcance, incluso `semantic_mismatch` o propuestas aceptad
 
 Criterio de aceptación: cumplimiento de todos los grupos, sin nuevas inferencias. Diseñar la segunda serie en A.5.5 manteniendo fijas las seis preguntas, orden, schema, evaluador, condiciones del modelo y controles económicos; el sufijo será la única alteración del input y D1 solo observación. No se estimará la ganancia real de fiabilidad hasta ejecutar una segunda evaluación autorizada. Cualquier ejecución deberá tener permisos nuevos y un diseño económico separado compatible con el ledger final v12 cerrado (911544 nano-USD, reserva histórica 1500000, reserva nueva 0, sin sucesor). No reutilizar, resetear, migrar ni intervenir el ledger actual. D.4.5B (referencias oficiales/MCP) permanece pendiente y no se autoriza aquí.
 
-A.5.3 entrega el diseño, la previsualización offline de paquetes y las condiciones de aceptación. No se han implementado ni probado todavía el envoltorio candidato o D1, ni se ha repetido la suite: es una revisión documental. A.5.4 requiere aprobación explícita del diseño.
+A.5.3 entrega el diseño, la previsualización offline de paquetes y las condiciones de aceptación. No se han implementado ni probado todavía el envoltorio candidato o D1, ni se ha repetido la suite: es una revisión documental. El diseño fue aprobado el 2026-12-31 para iniciar A.5.4 exclusivamente offline.

@@ -229,4 +229,4 @@ A.5.1: [baseline original](experiments/F4_4D_4_5A_5_1_SEMANTIC_PILOT_BASELINE.md
 
 ### F4.4D.4.5A.5.3 — Diseño versionado de mejoras
 
-[Diseño candidato 0.2.0 / diagnóstico 0.1.0](experiments/F4_4D_4_5A_5_3_SEMANTIC_IMPROVEMENT_DESIGN.md): ampliación literal, seis hashes de previsualización, schema/contrato/banco/oráculo y runner original intactos; detalle posterior acotado, sin propuesta cruda ni efecto sobre decisión. Gate A.5.4 de implementación y validación offline. No iniciar ejecución real ni operar sobre el ledger; pendiente aceptación del diseño.
+[Diseño candidato 0.2.0 / diagnóstico 0.1.0](experiments/F4_4D_4_5A_5_3_SEMANTIC_IMPROVEMENT_DESIGN.md): ampliación literal, seis hashes de previsualización, schema/contrato/banco/oráculo y runner original intactos; detalle posterior acotado, sin propuesta cruda ni efecto sobre decisión. Gate A.5.4 de implementación y validación offline. No iniciar ejecución real ni operar sobre el ledger; diseño aprobado por el responsable el 2026-12-31, autorizada A.5.4 offline.

@@ -2,7 +2,7 @@
 
 ## F4.4D.4.5A.5.3 — Diseño de mejoras del prompt y diagnóstico
 
-Candidato offline propuesto 0.2.0: sufijo explícito de vacíos terminales y formatos temporales, 938 bytes UTF-8; previsualización local 6/6 hashes distintos con preguntas/schema intactos y pins originales 6/6. Diagnóstico auxiliar 0.1.0 de posiciones residuales o tipo de fallo temporal, sin texto ni valores crudos, y decisión/códigos originales invariantes. Diseño y gate A.5.4 documentados, no implementados; cero inferencia, red operativa, MCP, acceso al ledger o gasto. [Diseño](docs/experiments/F4_4D_4_5A_5_3_SEMANTIC_IMPROVEMENT_DESIGN.md).
+Candidato offline propuesto 0.2.0: sufijo explícito de vacíos terminales y formatos temporales, 938 bytes UTF-8; previsualización local 6/6 hashes distintos con preguntas/schema intactos y pins originales 6/6. Diagnóstico auxiliar 0.1.0 de posiciones residuales o tipo de fallo temporal, sin texto ni valores crudos, y decisión/códigos originales invariantes. Diseño y gate A.5.4 documentados y aprobados por el responsable el 2026-12-31, aún no implementados; cero inferencia, red operativa, MCP, acceso al ledger o gasto. [Diseño](docs/experiments/F4_4D_4_5A_5_3_SEMANTIC_IMPROVEMENT_DESIGN.md).
 
 ## F4.4D.4.5A.5.2 — Análisis de los incumplimientos del contrato
 
