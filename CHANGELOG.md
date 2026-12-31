@@ -1,5 +1,9 @@
 # Historial
 
+## F4.4D.4.5A.5.1 — Baseline del piloto semántico original
+
+Cierre comunicado A.4: 4/6 éxitos semánticos, 6/6 auditorías económicas exactas, Q17 (`terminal_query_fields`) y Q04 (`period_format`) rechazadas; costes del piloto 289800 nano-USD, media 48300, 0 MCP. Ledger v12 Q10 cerrado/detenido, acumulado 911544, reserva histórica 1500000, reserva nueva 0. Commit de transición `125df82`; 1063/1063 pruebas previas y 53/53 selectivas posteriores comunicadas. Pins 6/6 y demo 13/13 reproducidos offline; resultados de ejecución no reconsultados. Solo documentación, sin alterar código, prompt ni ledger. Validación del responsable pendiente. [Baseline](docs/experiments/F4_4D_4_5A_5_1_SEMANTIC_PILOT_BASELINE.md).
+
 ## Optimización de pruebas T2 — cierre
 
 T2.3: el responsable comunica 1063/1063 pruebas superadas en VPS (244,326 s), sin salida de rev-parse adjunta; autoriza integración y cierre T2. Referencias de suite completa: original 427,156 s, T2.2 343,071 s, T2.3 244,326 s (reducción observada 42,8%; entorno variable). Suite rápida T2.3 interrumpida, sin duración final; incluida en la suite completa aprobada. Integración fast-forward de la rama de trabajo, sin eliminar pruebas ni modificar producción, contrato, runner, ledger o permisos. Pendientes T3–T6 y resultado de Q17; ninguna inferencia ni operación real autorizada por este cierre.
