@@ -2,7 +2,7 @@
 
 ## F4.4D.4.5A.5.2 — Análisis de los incumplimientos del contrato
 
-Q17 `terminal_query_fields` (rama terminal con campos residuales) y Q04 `period_format` (forma/calendario de un periodo); los códigos no identifican las propuestas históricas no conservadas. Nueva reproducción aislada con fixtures: 21/21 y seguridad 21/21; plan 13/13, perfiles 22/22, pins 6/6, sin red, MCP, inferencia, ledger ni permiso. Sin cambio de prompt, schema, validadores, oráculo o runner. Validación VPS y aceptación pendientes. [Análisis](docs/experiments/F4_4D_4_5A_5_2_SEMANTIC_FAILURE_ANALYSIS.md).
+Q17 `terminal_query_fields` (rama terminal con campos residuales) y Q04 `period_format` (forma/calendario de un periodo); los códigos no identifican las propuestas históricas no conservadas. Nueva reproducción aislada con fixtures: 21/21 y seguridad 21/21; plan 13/13, perfiles 22/22, pins 6/6, sin red, MCP, inferencia, ledger ni permiso. Sin cambio de prompt, schema, validadores, oráculo o runner. Contraste VPS comunicado: 21/21 escenarios, coincidencia individual de códigos y seguridad 21/21; sin red, LLM, MCP, POST, ledger ni permisos. [Análisis](docs/experiments/F4_4D_4_5A_5_2_SEMANTIC_FAILURE_ANALYSIS.md).
 
 ## F4.4D.4.5A.5.1 — Baseline del piloto semántico original
 
